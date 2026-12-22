@@ -1,0 +1,89 @@
+/* Design tokens. Colours were checked for WCAG 2.2 AA: text-on-surface ≥ 4.5:1, UI boundaries ≥ 3:1.
+   Accent fills always carry --on-accent text (≈ 6.4:1). Accent-coloured text uses --accent-text. */
+:root {
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-brand: 'Studio', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, 'Noto Sans Mono', monospace;
+
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-base: 1rem; --text-md: 1.0625rem; --text-lg: 1.25rem;
+  --text-xl: 1.5rem; --text-2xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem); --text-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.1rem);
+  --leading-tight: 1.15; --leading-snug: 1.35; --leading-body: 1.6;
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+  --space-6: 2rem; --space-7: 3rem; --space-8: 4rem; --space-9: 6rem;
+
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-pill: 999px;
+  --control-h: 2.5rem; --control-h-sm: 2rem; --touch: 2.75rem;
+  --container: 76rem; --container-narrow: 46rem;
+
+  --dur-fast: 120ms; --dur: 200ms; --dur-slow: 320ms; --ease: cubic-bezier(.2, .7, .2, 1);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+
+  /* Breakpoints (reference; media queries cannot use vars): sm 40rem, md 48rem, lg 64rem, xl 80rem */
+}
+
+:root, [data-theme='light'] {
+  --bg: #FAFAF8;
+  --surface: #FFFFFF;
+  --surface-2: #F3F4F1;
+  --surface-3: #E9ECE8;
+  --text: #191B1B;
+  --text-2: #565C59;
+  --text-3: #6B716E;
+  --border: #E1E5E2;
+  --border-strong: #8C938F;
+  --accent: #F56B3D;
+  --accent-hover: #E35A2C;
+  --accent-soft: #FDE9E1;
+  --accent-text: #B2401A;
+  --on-accent: #191B1B;
+  --focus: #1C6DD0;
+  --success: #1E7A46; --success-soft: #E3F3E9;
+  --warning: #8A5A00; --warning-soft: #FFF3D6;
+  --danger: #B42318; --danger-soft: #FDE8E6;
+  --info: #1F5FAD; --info-soft: #E5EEFA;
+  --shadow-sm: 0 1px 2px rgb(20 24 22 / 6%);
+  --shadow-md: 0 4px 14px rgb(20 24 22 / 8%), 0 1px 3px rgb(20 24 22 / 6%);
+  --shadow-lg: 0 18px 40px rgb(20 24 22 / 12%);
+  --code-bg: #F5F6F3;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #111413;
+  --surface: #191D1B;
+  --surface-2: #202522;
+  --surface-3: #2A302C;
+  --text: #F3F5F3;
+  --text-2: #AAB2AD;
+  --text-3: #959D98;
+  --border: #343B37;
+  --border-strong: #6F7873;
+  --accent: #FF8054;
+  --accent-hover: #FF946E;
+  --accent-soft: #3A2219;
+  --accent-text: #FF9B78;
+  --on-accent: #191B1B;
+  --focus: #6AA7FF;
+  --success: #5CC98A; --success-soft: #16291F;
+  --warning: #F2B84B; --warning-soft: #2E2511;
+  --danger: #FF8A80; --danger-soft: #331A18;
+  --info: #79AFFF; --info-soft: #172338;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-md: 0 6px 18px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 22px 48px rgb(0 0 0 / 45%);
+  --code-bg: #151917;
+  color-scheme: dark;
+}
+
+/* No-JS fallback: follow the OS preference. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #111413; --surface: #191D1B; --surface-2: #202522; --surface-3: #2A302C; --text: #F3F5F3; --text-2: #AAB2AD;
+    --text-3: #959D98; --border: #343B37; --border-strong: #6F7873; --accent: #FF8054; --accent-hover: #FF946E;
+    --accent-soft: #3A2219; --accent-text: #FF9B78; --focus: #6AA7FF; --success: #5CC98A; --success-soft: #16291F;
+    --warning: #F2B84B; --warning-soft: #2E2511; --danger: #FF8A80; --danger-soft: #331A18; --info: #79AFFF; --info-soft: #172338;
+    --code-bg: #151917; color-scheme: dark;
+  }
+}

@@ -1,18 +1,49 @@
 {
   "name": "subtitle-studio",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.js ads.test.js",
-    "serve": "python3 -m http.server 8000",
-    "posttest": "node prepare-seo.js",
-    "test:e2e": "playwright test"
+    "dev": "tsx scripts/dev.ts",
+    "build": "tsx src/build/build.ts --strict",
+    "preview": "node scripts/serve.mjs dist 4173",
+    "serve": "node scripts/serve.mjs dist 8000",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.js ads.test.js && vitest run",
+    "posttest": "npm run build",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test --grep @a11y",
+    "check:i18n": "tsx scripts/check-i18n.ts",
+    "check:seo": "tsx scripts/check-seo.ts",
+    "check:adsense": "tsx scripts/check-adsense-local.ts",
+    "check:adsense:live": "node scripts/check-adsense.mjs",
+    "check:links": "tsx scripts/check-links.ts",
+    "check:performance": "node scripts/check-performance.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && npm run check:i18n && npm run check:seo && npm run check:adsense && npm run check:links",
+    "build:dev": "tsx src/build/build.ts"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.12"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.0"
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@playwright/test": "1.65.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "lucide-static": "^1.95.0",
+    "marked": "^18.4.4",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4"
   }
 }
