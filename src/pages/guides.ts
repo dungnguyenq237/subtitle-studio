@@ -134,7 +134,7 @@ ${groups.map(group => html`<section class="section" aria-labelledby="g-${group.c
   ${g.tools.length ? html`<div><h2>Tools for this task</h2><div class="stack">${g.tools.map(slug => toolCard(ctx, slug, { compact: true }))}</div></div>` : ''}
 </aside>`;
       return {
-        title: `${g.title} | Subtitle Studio`,
+        title: (g.title + ' | Subtitle Studio').length <= 65 ? `${g.title} | Subtitle Studio` : g.title,
         description: g.description,
         ogType: 'article',
         breadcrumbs: crumbs,

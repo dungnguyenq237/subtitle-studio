@@ -24,7 +24,7 @@ interface Term { id: string; term: string; aka?: string; definition: string; too
 const readJson = <T>(name: string): T => JSON.parse(readFileSync(join(CONTENT_DIR, 'pages', name), 'utf8')) as T;
 
 const size = (bytes: number) => bytes < 1024 ? `${bytes} bytes` : `${(bytes / 1024).toFixed(1)} KB`;
-const anchor = (file: string) => 'file-' + file.replace(/\.[^.]+$/, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+const anchor = (file: string) => 'file-' + file.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 /** Markdown inline → plain text (for JSON-LD). */
 const plain = (md: string) => md.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/\\\\/g, '\\');
 

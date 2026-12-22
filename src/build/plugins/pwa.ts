@@ -259,7 +259,7 @@ function offlinePage(ctx: PluginContext): string {
   <h1>You are offline</h1>
   <p class="lead">This page is not saved on this device yet.</p>
   <p data-i18n="offline.notice">${enT('offline.notice')}</p>
-  <p><a class="btn btn--primary" href="">Try again</a></p>
+  <p><a class="btn btn--primary" href=".">Try again</a></p>
   <h2>Tools and pages</h2>
   <p>These open offline if you visited them before on this device:</p>
   ${linkList(ctx.pages, HELP_LINKS)}
