@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "title": "Subtitle Encoding Fixer: Repair Garbled Text, Save as UTF-8",
+    "description": "Fix garbled subtitle characters such as “Tiáº¿ng Viá»‡t”. Compare possible encodings side by side, repair mojibake and save SRT or VTT files as UTF-8."
+  },
+  "h1": "Fix garbled subtitle characters",
+  "intro": "If accented letters show up as symbols, the subtitle file was probably read with the wrong character encoding. Compare likely encodings side by side, repair mojibake and save the file as UTF-8, which modern players expect.",
+  "ui": {
+    "panelTitle": "Encoding",
+    "pasteNote": "Pasted text has already been decoded by your browser, so the original encoding cannot be changed here. Only the mojibake repair applies. To compare encodings, load the original file.",
+    "candidatesTitle": "Possible encodings",
+    "candidatesHint": "Ranked by how plausible the decoded text looks. Choose the one where the preview reads correctly.",
+    "bestGuess": "Best guess",
+    "score": "Score {score}",
+    "replacements": "{count} unreadable",
+    "confidence.high": "High confidence",
+    "confidence.medium": "Medium confidence",
+    "confidence.low": "Low confidence",
+    "manualLabel": "Read the file as",
+    "manualHint": "Vietnamese files from older Windows programs are often Windows-1258. Western European files are often Windows-1252.",
+    "mojibakeLabel": "Fix mojibake",
+    "mojibakeHint": "For text that was decoded with the wrong encoding and then saved, such as “Ã©” instead of “é” or “Tiáº¿ng” instead of “Tiếng”.",
+    "bomLabel": "Add a UTF-8 byte order mark (BOM)",
+    "bomHint": "Leave this off unless an older player or Windows program shows garbled text without it.",
+    "vietnameseTitle": "Vietnamese subtitles",
+    "vietnameseNote": "Unicode (UTF-8) and Windows-1258 files can be decoded here. Files written for VNI or TCVN3 (ABC) legacy fonts are not a character encoding: the letters depend on a special font, and this tool cannot convert them. Use a Vietnamese text converter for those, then come back to save as UTF-8.",
+    "resultTitle": "UTF-8 result",
+    "bomFound": "This file starts with a byte order mark (BOM) for {encoding}. It is removed from the text. Choose below whether to add a UTF-8 BOM to the exported file.",
+    "decodedAs": "Read as {encoding}",
+    "pastedMeta": "Pasted text",
+    "exportAs": "UTF-8 {bom}",
+    "withBom": "with BOM",
+    "withoutBom": "without BOM",
+    "fixesMeta": "{count} mojibake fixes",
+    "mojibakeFixed": "{count} garbled sequences were converted back to the intended characters. Check names and rare words carefully.",
+    "mojibakeNone": "No typical mojibake patterns were found, so the text was not changed.",
+    "lostTitle": "{count} characters cannot be read",
+    "lostTextFile": "They appear as �. Try another encoding above. If every encoding shows them, those characters were already lost when the file was saved and cannot be recovered.",
+    "lostTextPaste": "They appear as �. The original characters were lost before the text reached this page and cannot be recovered. Load the original file if you have it.",
+    "uncertainty": "Encoding detection is an informed guess, not a certainty. Short files and files with few accented letters are the hardest to identify. Read the preview before you download.",
+    "statusLoaded": "{name} loaded. {count} possible encodings found.",
+    "statusMojibake": "{name} looks like it contains mojibake, so Fix mojibake was turned on. Compare the preview with what you expect.",
+    "statusPasted": "Text loaded. Only the mojibake repair can be applied to pasted text.",
+    "statusChosen": "Showing the text read as {encoding}.",
+    "enc.utf-8": "UTF-8 (Unicode)",
+    "enc.utf-16le": "UTF-16 LE (Unicode)",
+    "enc.utf-16be": "UTF-16 BE (Unicode)",
+    "enc.windows-1252": "Windows-1252 (Western European)",
+    "enc.windows-1258": "Windows-1258 (Vietnamese)",
+    "enc.iso-8859-1": "ISO-8859-1 (Latin-1)",
+    "enc.windows-1250": "Windows-1250 (Central European)",
+    "enc.windows-1251": "Windows-1251 (Cyrillic)",
+    "enc.shift_jis": "Shift_JIS (Japanese)",
+    "enc.gb18030": "GB18030 (Simplified Chinese)",
+    "enc.big5": "Big5 (Traditional Chinese)",
+    "enc.euc-kr": "EUC-KR (Korean)"
+  },
+  "steps": [
+    {
+      "title": "Load the original file",
+      "body": "Choose the subtitle file that shows garbled characters. Loading the file, not pasted text, lets the tool read the original bytes."
+    },
+    {
+      "title": "Compare encodings",
+      "body": "Each card shows the file decoded with a different encoding. Choose the one where accented letters look correct, or pick one from the list."
+    },
+    {
+      "title": "Repair mojibake if needed",
+      "body": "If the text was already saved in garbled form, such as “Tiáº¿ng”, turn on **Fix mojibake**."
+    },
+    {
+      "title": "Download as UTF-8",
+      "body": "Check the preview, then download. Add a BOM only if an older player needs one."
+    }
+  ],
+  "example": {
+    "intro": "Vietnamese subtitles saved as UTF-8, opened as Windows-1252 and saved again, before and after the mojibake repair:",
+    "inputLabel": "Garbled",
+    "input": "1\n00:00:01,000 --> 00:00:03,500\nChÃ o buá»•i sÃ¡ng, máº¹ Æ¡i!",
+    "outputLabel": "Repaired",
+    "output": "1\n00:00:01,000 --> 00:00:03,500\nChào buổi sáng, mẹ ơi!"
+  },
+  "sections": [
+    {
+      "heading": "What mojibake is",
+      "body": "A text file is stored as bytes, and the encoding is the rule that turns bytes into letters. If a program reads the bytes with a different rule from the one used to write them, you get mojibake: the wrong letters in place of the right ones.\n\nThe most common case is a UTF-8 file read as Windows-1252. In UTF-8, “é” is stored as two bytes. Windows-1252 reads each byte as its own character, so “é” turns into “Ã©”. If the garbled text is then saved, the file really contains “Ã©”. Choosing another encoding no longer helps, because the garbling is now part of the text. **Fix mojibake** reverses that step for the common patterns."
+    },
+    {
+      "heading": "Why Vietnamese subtitles break so often",
+      "body": "Vietnamese uses many letters with stacked marks (ắ, ề, ữ). In UTF-8 most of them take three bytes, so a wrong decoding garbles nearly every word: “Tiếng Việt” becomes “Tiáº¿ng Viá»‡t”.\n\nOlder Vietnamese files have other sources:\n\n- **Windows-1258** is a real encoding used by older Windows software. This tool can read it.\n- **VNI and TCVN3 (ABC)** were font-based systems. The file contains ordinary Western bytes that only look Vietnamese with a special font installed. They are not encodings, so this tool cannot decode them. Convert them with a dedicated Vietnamese converter first.\n\nThe guide on [fixing Vietnamese subtitle encoding](/guides/fix-vietnamese-subtitle-encoding/) walks through each case."
+    },
+    {
+      "heading": "The byte order mark (BOM), explained",
+      "body": "A BOM is an invisible marker at the very start of a file that says “this is Unicode”. For UTF-8 it is three bytes: `EF BB BF`. Most modern players and websites do not need it, and a few older tools show it as stray characters (`ï»¿`) at the start of the first subtitle. Some older Windows programs and TV players, however, only recognise UTF-8 when the BOM is there.\n\nIf the original file had a BOM, the tool says so and removes it from the text. By default the export has no BOM. Turn the option on only if your player shows garbled text without it."
+    }
+  ],
+  "limitations": [
+    "Characters that were replaced by `?` or `�` before the file reached you are gone. No tool can restore them, because the original information is no longer in the file.",
+    "Detection is a ranked guess. Short files, or files with few non-English letters, can decode plausibly in more than one encoding, so read the preview.",
+    "VNI and TCVN3 (ABC) Vietnamese font-based text is not supported.",
+    "The mojibake repair reverses UTF-8 read as Windows-1252 or Latin-1. Text garbled twice, or through other encodings, may only be partly repaired."
+  ],
+  "faq": [
+    {
+      "q": "Why do my subtitles show “Ã©” or “Ä‘” instead of accented letters?",
+      "a": "The file is UTF-8 but was read as Windows-1252 or Latin-1. If the player does this, saving the file as UTF-8 (optionally with a BOM) usually fixes it. If the garbled text is in the file itself, turn on **Fix mojibake**."
+    },
+    {
+      "q": "Which encoding should I choose for Vietnamese?",
+      "a": "Try UTF-8 first, then Windows-1258. If neither preview reads correctly and the file came from an old Vietnamese program, it may use VNI or TCVN3 fonts, which this tool cannot convert."
+    },
+    {
+      "q": "Can you recover characters shown as question marks?",
+      "a": "No. When a program replaced a character with `?` or `�` and saved the file, the original character was lost. Look for an earlier copy of the file instead."
+    },
+    {
+      "q": "Should I add a BOM?",
+      "a": "Usually not. Add one only if an older player or Windows program still shows garbled text after you save as UTF-8."
+    },
+    {
+      "q": "Why can't I choose an encoding for pasted text?",
+      "a": "By the time text is pasted, your system has already turned the bytes into characters. The original bytes are gone, so only the mojibake repair can help. Load the original file to compare encodings."
+    },
+    {
+      "q": "Is my file uploaded to detect the encoding?",
+      "a": "No. Detection and conversion run in your browser. The file never leaves your device."
+    }
+  ]
+}

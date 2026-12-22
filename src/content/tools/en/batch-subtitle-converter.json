@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Batch Subtitle Converter: Convert Many SRT/VTT Files to ZIP",
+    "description": "Convert up to 500 subtitle files at once between SRT, WebVTT, ASS, SBV, TTML, TXT, CSV and JSON. Shift timing, pick line endings, then download a ZIP file."
+  },
+  "h1": "Convert many subtitle files at once",
+  "intro": "Add a whole folder of subtitles, choose one output format (or a different one per file), optionally shift the timing, and download the results one by one or together as a ZIP. Files are converted one at a time in your browser.",
+  "ui": {
+    "dropHint": "Up to {count} files · {size} per file · {total} in total",
+    "settingsTitle": "Conversion settings",
+    "fmt.srt": "SRT (SubRip)",
+    "fmt.vtt": "WebVTT (.vtt)",
+    "fmt.ass": "ASS (Advanced SubStation)",
+    "fmt.sbv": "SBV (YouTube)",
+    "fmt.ttml": "TTML / DFXP",
+    "fmt.txt": "Plain text transcript",
+    "fmt.csv": "CSV spreadsheet",
+    "fmt.json": "JSON",
+    "offsetLabel": "Shift all timings (ms)",
+    "offsetHint": "Positive values make subtitles appear later; negative values make them appear earlier. 1000 ms = 1 second.",
+    "eolLabel": "Line endings",
+    "eol.lf": "LF (Unix, macOS, web)",
+    "eol.crlf": "CRLF (Windows, older players)",
+    "bomLabel": "Add a UTF-8 byte order mark (BOM)",
+    "bomHint": "Only needed for some older Windows programs and TV players.",
+    "convertAll": "Convert all",
+    "retry": "Retry failed",
+    "fallbackNote": "Background processing is not available in this browser, so files are converted on the page itself. The page may respond slowly during large batches.",
+    "filesTitle": "Files",
+    "col.file": "File",
+    "col.detected": "Detected",
+    "col.target": "Convert to",
+    "col.actions": "Actions",
+    "targetShared": "Shared: {format}",
+    "targetFor": "Output format for {name}",
+    "downloadOne": "Download converted {name}",
+    "downloadShort": "Save",
+    "downloadZip": "Download all successful as ZIP",
+    "clearList": "Clear list",
+    "memoryNote": "Files are processed one at a time and stay in this tab's memory only. Close the tab or clear the list to free that memory.",
+    "status.queued": "Queued",
+    "status.converting": "Converting…",
+    "status.done": "Done · {count} cues · {format}",
+    "status.failed": "Failed",
+    "status.cancelled": "Not converted",
+    "clampedNote": "{count} cues would have started before 0:00 and were moved to 0:00.",
+    "lossNote": "Not kept in this format: {items}",
+    "totals": "{count} files · {size} of {limit} · {done} converted · {failed} failed",
+    "busy": "Wait for the current conversion to finish, or cancel it first.",
+    "added": "{count} files added. Choose the settings, then select Convert all.",
+    "rejected": "{count} files were not added because a batch is limited to {files} files and {size} in total.",
+    "tooManyFiles": "You selected {count} files, but only {max} more can be added to this batch. Select fewer files.",
+    "tooLargeBatch": "These files would bring the batch to {size}, over the {limit} limit. Select fewer files, or convert in several batches.",
+    "badOffset": "Enter the timing shift as a whole number of milliseconds, for example 1500 or -250.",
+    "progress": "Converting {name} ({done} of {total} finished)",
+    "progressDone": "{done} of {total} files processed.",
+    "statusDone": "All {done} files converted. Download them one by one or as a ZIP.",
+    "statusPartial": "{done} files converted, {failed} failed. Each failed file shows the reason. Fix those files and choose Retry failed.",
+    "statusCancelled": "Cancelled. {done} files converted; {skipped} were not processed.",
+    "cancelling": "Cancelling…",
+    "cleared": "File list cleared.",
+    "zipping": "Creating a ZIP of {count} files…",
+    "zipped": "{filename} created with {count} files."
+  },
+  "steps": [
+    { "title": "Add files", "body": "Drop subtitle files or choose several at once: up to 500 files and 50 MB in total. Each file's format and encoding are detected automatically." },
+    { "title": "Choose settings", "body": "Pick the output format, an optional timing shift and line endings. Use the per-file list to give individual files a different format." },
+    { "title": "Convert", "body": "Select **Convert all**. Files are processed one at a time, with a status for each. You can cancel at any time." },
+    { "title": "Download", "body": "Save single files or download everything that converted successfully as one ZIP. Fix any failed file and select **Retry failed**." }
+  ],
+  "example": {
+    "intro": "Three source files converted to WebVTT. Names stay the same apart from the extension. Two files that would end up with the same name get a numbered suffix in the ZIP.",
+    "inputLabel": "Added files",
+    "input": "episode-01.srt\nepisode-02.vtt\nepisode-03.sbv\nepisode-03.srt",
+    "outputLabel": "subtitles-vtt.zip",
+    "output": "episode-01.vtt\nepisode-02.vtt\nepisode-03.vtt\nepisode-03 (2).vtt"
+  },
+  "sections": [
+    {
+      "heading": "How output files are named",
+      "body": "Each output keeps its original name with the new extension, so `movie.en.srt` becomes `movie.en.vtt`. Language codes in the name (`.en`, `.vi`) are kept, and media players use them to match subtitles to a video.\n\nIf two outputs would get the same name, for example `episode-03.srt` and `episode-03.sbv` both converted to VTT, the second becomes `episode-03 (2).vtt`. Characters that are not allowed in file names on Windows or macOS are replaced, and very long names are shortened."
+    },
+    {
+      "heading": "Memory, speed and large batches",
+      "body": "Everything runs in your browser tab, so the limits are there to keep the tab responsive: 500 files, 10 MB per file and 50 MB in total. Files are converted **one at a time** in a background worker, which keeps the page usable while a batch runs. Each converted result is stored as compact UTF-8 data until you download it.\n\nFor very large collections, convert in several batches, and clear the list in between to free memory. Cancelling stops the background worker immediately. Files already converted stay available for download."
+    },
+    {
+      "heading": "Shared timing shift and format details",
+      "body": "The timing shift moves every cue in every file by the same amount. It is useful when a whole season was timed against a version with a different intro. If a shift would move a cue before 0:00, that cue starts at 0:00 and the file's status says so. For drift that grows during a file, use the [Drift Fixer](/subtitle-drift-fixer/) on that file.\n\nSome formats cannot hold everything. Converting ASS to SRT drops styles and positioning, and plain text drops timing. When something is lost, the file's status says what. To check one file in detail first, use the [Subtitle Converter](/subtitle-converter/). If characters come out garbled, run the file through the [Encoding Fixer](/subtitle-encoding-fixer/)."
+    }
+  ],
+  "limitations": [
+    "Limits: 500 files, 10 MB per file and 50 MB per batch. Larger collections need several batches.",
+    "One timing shift applies to every file. Per-file sync and drift correction are separate tools.",
+    "Encoding is detected per file. A file in an unusual legacy encoding may need the [Encoding Fixer](/subtitle-encoding-fixer/) first.",
+    "Folders inside ZIP files are not read. Extract an archive before adding its files."
+  ],
+  "faq": [
+    { "q": "How many files can I convert at once?", "a": "Up to 500 files and 50 MB in total per batch, with each file up to 10 MB. Larger collections can be converted in several batches." },
+    { "q": "Can different files use different output formats?", "a": "Yes. Every file has its own **Convert to** menu. Leave it on **Shared** to use the format chosen in the settings." },
+    { "q": "What happens if one file fails?", "a": "The other files still convert. The failed file shows the reason, such as no readable cues. Fix it, add it again if needed, and select **Retry failed**." },
+    { "q": "Will two files with the same name overwrite each other in the ZIP?", "a": "No. Names that would clash get a numbered suffix such as `episode (2).vtt`, so every file is kept." },
+    { "q": "Should I choose LF or CRLF line endings?", "a": "LF works with web players, YouTube and most modern software. Choose CRLF only for older Windows programs or hardware players that show everything on one line." },
+    { "q": "Are my files uploaded for conversion?", "a": "No. Conversion runs in a background worker inside your browser. Nothing is sent to a server." }
+  ]
+}
