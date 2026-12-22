@@ -178,7 +178,7 @@ async function main() {
   writeFile(join(OUT, 'ads.txt'), ADS_TXT_LINE + '\n');
 
   // Plugins (PWA, OG image, headers…): src/build/plugins/*.ts default export (ctx) => void
-  for (const file of walk(join(ROOT, 'src', 'build', 'plugins'), f => f.endsWith('.ts'))) {
+  for (const file of walk(join(ROOT, 'src', 'build', 'plugins'), f => f.endsWith('.ts') && !/[\\/]_[^\\/]*$/.test(f))) {
     const mod = await import(pathToFileURL(file).href) as { default?: (c: unknown) => unknown };
     if (typeof mod.default === 'function') await mod.default({ outDir: OUT, assets, pages, site: SITE, root: ROOT });
   }

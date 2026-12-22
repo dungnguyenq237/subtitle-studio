@@ -1,8 +1,16 @@
 // No provider request is allowed until the site and consent integration are ready.
+// The V2 source of truth for eligibility is src/advertising/eligibility.ts (page kind, page language,
+// consent state, integration readiness). This legacy loader keeps its v1 API and additionally refuses to
+// mount unless the document's page language is AdSense-supported.
 export function eligible(config, consent) {
   return config.enabled === true && config.siteApproved === true && consent === true
     && /^ca-pub-[0-9]{16}$/.test(config.publisherId)
     && /^[0-9]{10}$/.test(config.slotId);
+}
+// Mirror of the eligible codes in src/advertising/languages.ts (a unit test keeps them in sync).
+export const AD_LANGUAGE_CODES = Object.freeze(['en', 'zh', 'hi', 'es', 'ar', 'fr', 'bn', 'pt', 'id', 'ur', 'ru', 'de', 'ja', 'mr', 'vi', 'te', 'tr', 'ta', 'ko', 'th', 'it', 'gu', 'kn']);
+export function languageEligible(lang) {
+  return typeof lang === 'string' && AD_LANGUAGE_CODES.includes(lang);
 }
 const mounted = new WeakSet();
 let providerPromise;
@@ -19,11 +27,14 @@ function loadProvider(config, doc) {
   });
   return providerPromise;
 }
+function pageLanguage(doc) {
+  try { return doc.documentElement && doc.documentElement.lang; } catch { return undefined; }
+}
 // Integrate with a certified CMP before enabling. Missing/unknown consent fails closed.
 // Call again after a permitted consent change; repeated calls never request duplicate ads.
 export async function mountAd(config, { consent = false, doc = document, win = window } = {}) {
   const slot = doc.querySelector('[data-ad-slot]');
-  if (!slot || !eligible(config, consent) || mounted.has(slot)) return false;
+  if (!slot || !eligible(config, consent) || !languageEligible(pageLanguage(doc)) || mounted.has(slot)) return false;
   mounted.add(slot);
   try {
     await loadProvider(config, doc);

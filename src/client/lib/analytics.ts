@@ -25,8 +25,24 @@ const SAFE_VALUE = /^[a-z0-9_.:+-]{1,40}$/i;
 export interface AnalyticsProvider { send(event: AnalyticsEvent, attributes: SafeAttributes): void }
 let provider: AnalyticsProvider | null = null;
 
+/*
+ * Wiring a provider in future (not done in this build; requires a privacy review, Privacy page update and,
+ * where required, consent from a certified CMP — see src/advertising/consent.ts):
+ * - Prefer a cookieless, privacy-friendly, self-hostable endpoint on our own origin, e.g.
+ *     setAnalyticsProvider({ send: (event, attrs) => navigator.sendBeacon('/api/e', JSON.stringify({ event, ...attrs })) });
+ *   (the service worker never caches non-GET requests, so beacons are unaffected).
+ * - If GA4 is ever chosen: load gtag only after an affirmative consent signal, use Consent Mode, disable
+ *   Google signals and ad personalization, and send({event, attrs}) via gtag('event', event, attrs).
+ *   No measurement ID is committed here; it would come from build configuration after review.
+ * - Never send page URLs containing query strings, file names, subtitle text, translations or project data.
+ *   Only sanitize() output (allow-listed keys, short token values) may leave the device.
+ */
+
 /** Register a provider (none is registered in this build). */
 export function setAnalyticsProvider(p: AnalyticsProvider | null): void { provider = p; }
+
+/** True only when a provider has been registered (never in this build). */
+export function isAnalyticsEnabled(): boolean { return provider !== null; }
 
 export function sanitize(attributes: Record<string, unknown>): SafeAttributes {
   const out: SafeAttributes = {};
