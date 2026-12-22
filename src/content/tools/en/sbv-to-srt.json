@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "SBV to SRT Converter – YouTube Captions to SubRip",
+    "description": "Convert YouTube .sbv caption files to SRT. Rewrites the comma-separated SBV time ranges as SRT timestamps and numbers every cue. Runs locally, no upload."
+  },
+  "h1": "Convert SBV (YouTube) to SRT",
+  "intro": "Turn a SubViewer `.sbv` file, the caption format YouTube Studio has long offered for download, into a standard `.srt` file for video editors, media players and other platforms.",
+  "ui": {
+    "options": "Options",
+    "lineEnding": "Line endings",
+    "lineEndingHint": "Use Windows (CRLF) only for older hardware players or software that requires it.",
+    "lineEndingLf": "Standard (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Before and after",
+    "previewNote": "The first lines of your SBV file next to the first lines of the SRT result.",
+    "wrongFormatTitle": "This is not an SBV file",
+    "wrongFormat": "The text looks like {detected}, not {expected}. It was converted to SRT anyway, so check the result.",
+    "suggestTool": "A better match for this file:",
+    "defaultFilename": "captions",
+    "sampleName": "repotting-video.sbv",
+    "sample": "0:00:00.600,0:00:03.200\nHi everyone, welcome back to the channel.\n\n0:00:03.700,0:00:07.000\nToday: repotting a fiddle-leaf fig\nwithout making a mess.\n\n0:00:07.500,0:00:10.900\nYou'll need fresh soil, a bigger pot,\nand an old newspaper.\n\n0:00:11.300,0:00:14.000\nXin chào các bạn xem từ Việt Nam!\n\n0:01:02.000,0:01:05.400\n[soil rustling]\nThat's it – water it well and wait a week.\n"
+  },
+  "steps": [
+    { "title": "Add the SBV file", "body": "Drop the `.sbv` file you downloaded from YouTube Studio, choose it, or paste its text." },
+    { "title": "Check the timing", "body": "Each SBV time range is converted to an SRT timing line. The cue count and total duration appear above the result." },
+    { "title": "Choose line endings if needed", "body": "Standard line endings suit nearly everything. Pick Windows line endings only for an older device that requires them." },
+    { "title": "Download the .srt file", "body": "Save the SRT file, or continue into the sync tool or editor to adjust it." }
+  ],
+  "example": {
+    "intro": "SBV puts start and end on one line separated by a comma and has no cue numbers. SRT needs a number, an arrow between the times, two-digit hours and a comma before the milliseconds.",
+    "inputLabel": "SBV input",
+    "input": "0:00:00.600,0:00:03.200\nHi everyone, welcome back to the channel.\n\n0:00:03.700,0:00:07.000\nToday: repotting a fiddle-leaf fig\nwithout making a mess.",
+    "outputLabel": "SRT output",
+    "output": "1\n00:00:00,600 --> 00:00:03,200\nHi everyone, welcome back to the channel.\n\n2\n00:00:03,700 --> 00:00:07,000\nToday: repotting a fiddle-leaf fig\nwithout making a mess."
+  },
+  "sections": [
+    {
+      "heading": "About the SBV format",
+      "body": "SBV (SubViewer) is a minimal text format: a time range, the caption text, and a blank line. YouTube Studio offers it as a download option, so many creators end up with `.sbv` files when they export captions they wrote or corrected on YouTube.\n\nThe format has no cue numbers, no styling, no positioning and no header. That simplicity makes conversion to SRT lossless: every piece of information in an SBV file has a place in SRT. Hours are written with a single digit (`0:01:02.000`), so files longer than ten hours are not expected."
+    },
+    {
+      "heading": "Why convert SBV to SRT",
+      "body": "Outside YouTube, SBV support is thin. Most video editors, media players, TVs and other video platforms expect SRT or WebVTT. Common reasons to convert:\n\n- **Re-using YouTube captions** on Vimeo, a course platform, or social video.\n- **Editing in a video editor** that imports SRT but not SBV.\n- **Playing a downloaded video locally** with captions in VLC or on a TV.\n- **Translating** with tools that only accept SRT.\n\nIf the captions need to go on your own website, convert to SRT and then run [SRT to VTT](/srt-to-vtt/), or use the [subtitle converter](/subtitle-converter/) to go to WebVTT in one step. The guide on [adding subtitles to YouTube](/guides/add-subtitles-to-youtube/) covers the reverse trip."
+    },
+    {
+      "heading": "Common problems with SBV files",
+      "body": "- **Malformed time lines.** Hand-edited files sometimes use a dash or arrow instead of the comma between start and end. Lenient parsing reads common variants and lists any block it had to skip.\n- **Overlapping captions.** YouTube's auto-sync can produce captions that overlap by a few milliseconds. They convert as they are; check them with the [quality checker](/subtitle-quality-checker/).\n- **Missing blank lines.** If two captions run together without a blank line, the second time line is treated as text. The warnings point out blocks that look wrong."
+    }
+  ],
+  "limitations": [
+    "SBV carries no styling, so the SRT output has none either; add italics afterwards in the [editor](/subtitle-editor/) if needed.",
+    "Timing errors in the source, such as overlaps, are converted unchanged.",
+    "One file at a time, up to 10 MB, in a current browser with JavaScript enabled."
+  ],
+  "faq": [
+    { "q": "Is my caption file uploaded?", "a": "No. Conversion runs in your browser and the captions stay on your device." },
+    { "q": "Is anything lost when converting SBV to SRT?", "a": "No. SBV only stores timing and text, and SRT can hold both exactly, so the conversion is lossless." },
+    { "q": "Can YouTube use the SRT file?", "a": "Yes. YouTube Studio accepts SRT uploads as well as SBV, so you can upload the converted file back if you edit it elsewhere." },
+    { "q": "Why are there cue numbers in the SRT but not the SBV?", "a": "SRT requires a sequence number before each cue; SBV has none. The converter numbers cues from 1 in time order." },
+    { "q": "How do I convert SRT back to SBV?", "a": "Use the [SRT to SBV converter](/srt-to-sbv/)." }
+  ]
+}

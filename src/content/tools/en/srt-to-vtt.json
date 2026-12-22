@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "SRT to VTT Converter – Free, Private, In Your Browser",
+    "description": "Convert SRT subtitles to WebVTT for HTML5 video. Adds the WEBVTT header, switches commas to dots and keeps millisecond timing. Runs locally, no upload."
+  },
+  "h1": "Convert SRT to WebVTT (VTT)",
+  "intro": "Turn a SubRip `.srt` file into a WebVTT `.vtt` file that HTML5 video players can load with the `<track>` element. Timing, line breaks and basic italic or bold markup are kept.",
+  "ui": {
+    "options": "Options",
+    "keepIds": "Keep cue numbers as identifiers",
+    "keepIdsHint": "Writes each SRT sequence number above its cue. WebVTT does not need them; turn this on if a script or player looks cues up by id.",
+    "previewTitle": "Before and after",
+    "previewNote": "The first lines of your SRT file next to the first lines of the WebVTT result.",
+    "wrongFormatTitle": "This is not an SRT file",
+    "wrongFormat": "The text looks like {detected}, not {expected}. It was converted to WebVTT anyway, so check the result carefully.",
+    "suggestTool": "A better match for this file:",
+    "defaultFilename": "subtitles",
+    "sampleName": "garden-tour.srt",
+    "sample": "1\n00:00:01,200 --> 00:00:04,000\nWelcome to the community garden tour.\n\n2\n00:00:04,500 --> 00:00:07,250\n<i>The tomatoes went in three weeks late this year.</i>\n\n3\n00:00:07,800 --> 00:00:11,000\nBring a hat – the greenhouse gets warm by noon.\nNhớ mang mũ – nhà kính nóng lên vào buổi trưa.\n\n4\n00:00:11,500 --> 00:00:14,120\n<b>Volunteers</b> meet by the tool shed on Saturdays.\n"
+  },
+  "steps": [
+    { "title": "Add your SRT file", "body": "Drop the `.srt` file on the upload area, choose it from your device, or paste the subtitle text. The character encoding is detected automatically, so files saved in older Windows encodings still load correctly." },
+    { "title": "Decide on cue identifiers", "body": "By default the cue numbers are dropped, because WebVTT does not require them. Tick **Keep cue numbers as identifiers** if your player or script addresses cues by id." },
+    { "title": "Check the result", "body": "The WebVTT text appears immediately, with the cue count and total duration. Any problems found in the source, such as a skipped malformed block, are listed above the preview." },
+    { "title": "Download the .vtt file", "body": "Download saves a UTF-8 `.vtt` file with the same base name as your SRT file. You can also copy the text, or continue straight into the sync tool or editor." }
+  ],
+  "example": {
+    "intro": "Three things change: a `WEBVTT` header is added, the comma before the milliseconds becomes a dot, and the sequence numbers are removed (unless you keep them as identifiers).",
+    "inputLabel": "SRT input",
+    "input": "1\n00:00:01,200 --> 00:00:04,000\nWelcome to the community garden tour.\n\n2\n00:00:04,500 --> 00:00:07,250\n<i>The tomatoes went in three weeks late.</i>",
+    "outputLabel": "WebVTT output",
+    "output": "WEBVTT\n\n00:00:01.200 --> 00:00:04.000\nWelcome to the community garden tour.\n\n00:00:04.500 --> 00:00:07.250\n<i>The tomatoes went in three weeks late.</i>"
+  },
+  "sections": [
+    {
+      "heading": "What actually changes between SRT and WebVTT",
+      "body": "SRT and WebVTT look almost identical, which is why a renamed `.srt` file so often fails silently in a browser. The differences that matter:\n\n- **Header.** A WebVTT file must begin with the line `WEBVTT`. Browsers reject the whole file without it.\n- **Decimal separator.** SRT writes `00:01:02,500`; WebVTT requires `00:01:02.500`. A comma makes the timing line invalid.\n- **Cue numbers.** SRT requires a sequence number before every cue. In WebVTT that line is an optional *identifier*, and it can be any text.\n- **Markup.** `<i>`, `<b>` and `<u>` work in both formats. SRT's unofficial `<font color>` tag is not part of WebVTT; colours in WebVTT are applied with CSS instead.\n\nThe timestamps themselves are copied exactly, so a cue that starts at 4.5 seconds in the SRT file starts at 4.5 seconds in the VTT file. Nothing is rounded."
+    },
+    {
+      "heading": "Using the VTT file with the HTML5 <track> element",
+      "body": "Place the converted file next to your video and reference it from a `<track>` element:\n\n```html\n<video controls>\n  <source src=\"talk.mp4\" type=\"video/mp4\">\n  <track kind=\"subtitles\" srclang=\"en\" label=\"English\" src=\"captions.vtt\" default>\n</video>\n```\n\n- `kind=\"subtitles\"` is for translations of the dialogue; use `kind=\"captions\"` when the text also describes sounds for viewers who are deaf or hard of hearing.\n- `srclang` is the language of the text and `label` is what viewers see in the player's caption menu.\n- `default` turns the track on automatically. Leave it out to make captions opt-in.\n\nYou can add several `<track>` elements, one per language. For a step-by-step walkthrough see the guide on [converting SRT to WebVTT](/guides/convert-srt-to-webvtt/)."
+    },
+    {
+      "heading": "Why captions still do not show: CORS and the text/vtt MIME type",
+      "body": "If the file converts cleanly but the player shows nothing, the cause is usually the web server rather than the file:\n\n- **Same origin.** Browsers only load a track from the same origin as the page. If the `.vtt` file is on a CDN or another domain, that server must send an `Access-Control-Allow-Origin` header and the `<video>` element needs a `crossorigin` attribute.\n- **MIME type.** Serve the file as `text/vtt`. Some servers send `.vtt` files as `application/octet-stream` or `text/plain`, and certain browsers then ignore the track.\n- **Local files.** Opening the page straight from disk (`file://`) blocks tracks in most browsers. Test through a local web server instead.\n- **Encoding.** The file this tool writes is UTF-8, which WebVTT requires, so accented and non-Latin text such as Vietnamese displays correctly."
+    }
+  ],
+  "limitations": [
+    "SRT `<font color>` and `{\\an8}` positioning tags have no direct WebVTT equivalent; they are reported before you download and may be dropped.",
+    "Cue settings such as `line:` or `position:` are not added. Edit the VTT file afterwards if you need captions placed somewhere other than the bottom.",
+    "One file at a time, up to 10 MB. For many files use the [batch converter](/batch-subtitle-converter/).",
+    "Needs a current browser with JavaScript enabled. The conversion itself works offline once the page has loaded."
+  ],
+  "faq": [
+    { "q": "Is my subtitle file uploaded anywhere?", "a": "No. The file is read and converted by JavaScript in your browser tab. Nothing is sent to a server, and the text is gone when you close the tab." },
+    { "q": "Can I just rename .srt to .vtt?", "a": "No. Browsers reject a file without the `WEBVTT` header, and timing lines that use commas are invalid in WebVTT. Renaming works in a few forgiving desktop players, but not in HTML5 video." },
+    { "q": "Will the timing shift after conversion?", "a": "No. Timestamps are copied to the millisecond; only the separator changes from a comma to a dot. If the captions were already early or late, fix that with the [subtitle sync tool](/subtitle-sync/)." },
+    { "q": "Should I keep the cue numbers?", "a": "Usually not. Players ignore them. Keep them only if your JavaScript uses `track.cues.getCueById()` or a workflow expects them." },
+    { "q": "Does it work with YouTube or Vimeo?", "a": "Both accept WebVTT uploads, and both also accept SRT directly, so conversion is optional there. WebVTT is required mainly for your own HTML5 player." },
+    { "q": "How do I convert the other way?", "a": "Use the [VTT to SRT converter](/vtt-to-srt/). It removes the header, renumbers the cues and reports WebVTT-only features that SRT cannot hold." }
+  ]
+}

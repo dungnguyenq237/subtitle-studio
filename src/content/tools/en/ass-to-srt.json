@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "ASS to SRT Converter – SubStation Alpha to SubRip",
+    "description": "Convert ASS or SSA subtitles to SRT. Handles commas in dialogue, \\N breaks and italics, and lists the styles, positions and effects that SRT cannot keep."
+  },
+  "h1": "Convert ASS / SSA to SRT",
+  "intro": "Turn Advanced SubStation Alpha (`.ass`) or SubStation Alpha (`.ssa`) subtitles into plain SubRip (`.srt`) that almost every player, editor and upload form accepts. You see exactly which styling is lost before you download.",
+  "ui": {
+    "options": "Options",
+    "stripFormatting": "Remove italic, bold and underline",
+    "stripFormattingHint": "By default {\\i1}, {\\b1} and {\\u1} become <i>, <b> and <u>. Tick this for completely plain text.",
+    "voicePrefix": "Add actor names as speaker labels",
+    "voicePrefixHint": "Writes the Name field of each line as \"Linh: \" before the text. Leave off if the field holds production notes.",
+    "lineEnding": "Line endings",
+    "lineEndingHint": "Use Windows (CRLF) only for older hardware players or software that requires it.",
+    "lineEndingLf": "Standard (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Before and after",
+    "previewNote": "The start of the [Events] section of your file next to the first lines of the SRT result.",
+    "wrongFormatTitle": "This is not an ASS or SSA file",
+    "wrongFormat": "The text looks like {detected}, not {expected}. It was converted to SRT anyway, so check the result.",
+    "suggestTool": "A better match for this file:",
+    "defaultFilename": "subtitles",
+    "sampleName": "night-market.ass",
+    "sample": "[Script Info]\nTitle: Night market walk\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2,1,2,40,40,40,1\nStyle: Sign,Georgia,52,&H0000E5FF,&H000000FF,&H00202020,&H64000000,1,0,0,0,100,100,0,0,1,2,0,8,40,40,60,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nComment: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,Timing checked against rough cut v3\nDialogue: 0,0:00:01.20,0:00:04.00,Default,Linh,0,0,0,,The stalls open at six, close at midnight.\nDialogue: 0,0:00:04.50,0:00:07.80,Default,Linh,0,0,0,,Try the grilled corn first,\\Nthen the sugarcane juice.\nDialogue: 0,0:00:08.20,0:00:11.00,Default,Sam,0,0,0,,{\\i1}Is it always this busy?{\\i0}\nDialogue: 1,0:00:08.20,0:00:11.00,Sign,,0,0,0,,{\\pos(960,120)}NIGHT MARKET – CHỢ ĐÊM\nDialogue: 0,0:00:11.50,0:00:15.00,Default,Linh,0,0,0,,Only on weekends.\\NChỉ vào cuối tuần thôi.\n"
+  },
+  "steps": [
+    {
+      "title": "Load the ASS or SSA file",
+      "body": "Drop the `.ass` or `.ssa` file, choose it, or paste the script text. Files from Aegisub, fansub releases and video editors all work."
+    },
+    {
+      "title": "Decide on formatting and names",
+      "body": "Italic, bold and underline are converted to SRT tags by default. Optionally write the actor **Name** field as a speaker label."
+    },
+    {
+      "title": "Read the loss report",
+      "body": "Fonts, colours, positions, karaoke and other effects cannot exist in SRT. The warnings list each kind with the number of affected lines."
+    },
+    {
+      "title": "Download the .srt file",
+      "body": "Lines are sorted by start time, numbered from 1 and written with millisecond timestamps."
+    }
+  ],
+  "example": {
+    "intro": "Commas inside the dialogue are kept (only the first nine commas of an ASS line separate fields), `\\N` becomes a real line break, `{\\i1}` becomes `<i>`, and the `{\\pos}` override is removed and reported.",
+    "inputLabel": "ASS input ([Events])",
+    "input": "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.20,0:00:04.00,Default,Linh,0,0,0,,The stalls open at six, close at midnight.\nDialogue: 0,0:00:04.50,0:00:07.80,Default,Linh,0,0,0,,Try the grilled corn first,\\Nthen the sugarcane juice.\nDialogue: 0,0:00:08.20,0:00:11.00,Default,Sam,0,0,0,,{\\i1}Is it always this busy?{\\i0}\nDialogue: 1,0:00:08.20,0:00:11.00,Sign,,0,0,0,,{\\pos(960,120)}NIGHT MARKET",
+    "outputLabel": "SRT output",
+    "output": "1\n00:00:01,200 --> 00:00:04,000\nThe stalls open at six, close at midnight.\n\n2\n00:00:04,500 --> 00:00:07,800\nTry the grilled corn first,\nthen the sugarcane juice.\n\n3\n00:00:08,200 --> 00:00:11,000\n<i>Is it always this busy?</i>\n\n4\n00:00:08,200 --> 00:00:11,000\nNIGHT MARKET"
+  },
+  "sections": [
+    {
+      "heading": "How ASS dialogue lines are read",
+      "body": "Each line in the `[Events]` section has ten comma-separated fields: layer, start, end, style, name, three margins, effect and text. Because the text field comes last, everything after the ninth comma belongs to the dialogue, so a line like `The stalls open at six, close at midnight.` keeps its comma.\n\nOther details handled during conversion:\n\n- `\\N` (and the rarer `\\n`) becomes a real line break, and `\\h` (hard space) becomes an ordinary space.\n- Times in ASS use centiseconds (`0:00:04.50`). They are written to SRT as `00:00:04,500` without any rounding.\n- `Comment:` lines are skipped; only `Dialogue:` lines become subtitles.\n- Lines on different layers that play at the same time, such as dialogue plus a sign, become separate overlapping SRT cues."
+    },
+    {
+      "heading": "What SRT cannot keep",
+      "body": "ASS is a typesetting format; SRT is plain text with a few tags. When you convert, these are removed and reported:\n\n- **Styles** defined in `[V4+ Styles]`: font, size, colours, outline, shadow and margins. The player's own subtitle style is used instead.\n- **Positioning and movement**: `{\\pos}`, `{\\move}`, `{\\an}` alignment overrides and per-line margins.\n- **Effects**: karaoke (`{\\k}`), fades, rotation, blur, clipping and drawings.\n- **Colour overrides** such as `{\\c&H00E5FF&}`.\n\nKept: the text, line breaks, timing and the basic emphasis tags italic, bold and underline. Signs and on-screen text translations survive as ordinary cues, but they appear at the bottom like dialogue, so you may want to shorten or remove them in the [editor](/subtitle-editor/)."
+    },
+    {
+      "heading": "When to convert, and when to keep ASS",
+      "body": "Convert to SRT when the subtitles must work everywhere: TVs, phones, video editors, streaming uploads and older players that ignore ASS styling. Keep the original `.ass` file when you play the video in a player that renders ASS properly, such as VLC or mpv, because typeset signs and song lyrics lose most of their meaning in plain text.\n\nGoing the other way, the [SRT to ASS converter](/srt-to-ass/) adds a single clean style. The comparison guide [SRT vs WebVTT vs ASS](/guides/srt-vs-webvtt-vs-ass/) explains which format suits which job."
+    }
+  ],
+  "limitations": [
+    "Fonts, colours, positioning, karaoke and animation effects are removed; the loss report lists them.",
+    "Typeset signs become ordinary bottom-of-screen cues and can clutter the result.",
+    "Drawing commands (`{\\p1}`) are removed together with their vector data.",
+    "One file at a time, up to 10 MB, in a current browser with JavaScript enabled."
+  ],
+  "faq": [
+    {
+      "q": "Is my subtitle file uploaded?",
+      "a": "No. The script is parsed and converted in your browser. Nothing leaves your device."
+    },
+    {
+      "q": "Does it work with SSA (v4) files as well as ASS (v4+)?",
+      "a": "Yes. Both `[V4 Styles]` and `[V4+ Styles]` scripts are read; the dialogue lines use the same structure."
+    },
+    {
+      "q": "Why do some cues overlap in the SRT?",
+      "a": "ASS can show several lines at once, for example dialogue at the bottom and a sign at the top. They stay as separate cues with the same timing. Most players stack them; you can merge or delete them in the editor."
+    },
+    {
+      "q": "What happens to karaoke timing?",
+      "a": "Karaoke syllable tags (`{\\k}`) are removed and the full line is kept as one subtitle. The loss report shows how many lines had karaoke."
+    },
+    {
+      "q": "Can I keep the colours?",
+      "a": "Not in standard SRT. If colour matters, convert to [WebVTT](/srt-to-vtt/) and style it with CSS, or keep the ASS file."
+    }
+  ]
+}

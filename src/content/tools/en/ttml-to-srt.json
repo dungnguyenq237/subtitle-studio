@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "TTML to SRT Converter – DFXP and XML Captions to SRT",
+    "description": "Convert TTML or DFXP (XML) caption files to SRT. Reads begin/end and offset times, <br/> line breaks and italic spans; reports styling and regions lost."
+  },
+  "h1": "Convert TTML / DFXP to SRT",
+  "intro": "Turn XML-based Timed Text (`.ttml`, `.dfxp`, `.xml`) caption files, common in broadcast and streaming workflows, into simple `.srt` subtitles that players and editors accept everywhere.",
+  "ui": {
+    "options": "Options",
+    "stripFormatting": "Remove italic, bold and underline",
+    "stripFormattingHint": "By default italic and bold spans become <i> and <b>. Tick this for completely plain text.",
+    "voicePrefix": "Add speaker names as labels",
+    "voicePrefixHint": "When the file identifies speakers, writes them as \"Name: \" before the text.",
+    "lineEnding": "Line endings",
+    "lineEndingHint": "Use Windows (CRLF) only for older hardware players or software that requires it.",
+    "lineEndingLf": "Standard (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Before and after",
+    "previewNote": "The <body> of your TTML file next to the first lines of the SRT result.",
+    "wrongFormatTitle": "This is not a TTML or DFXP file",
+    "wrongFormat": "The text looks like {detected}, not {expected}. It was converted to SRT anyway, so check the result.",
+    "suggestTool": "A better match for this file:",
+    "defaultFilename": "captions",
+    "sampleName": "ferry-timetable.ttml",
+    "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<tt xmlns=\"http://www.w3.org/ns/ttml\" xmlns:tts=\"http://www.w3.org/ns/ttml#styling\" xml:lang=\"en\">\n  <head>\n    <styling>\n      <style xml:id=\"s1\" tts:color=\"white\" tts:fontFamily=\"proportionalSansSerif\"/>\n    </styling>\n    <layout>\n      <region xml:id=\"bottom\" tts:origin=\"10% 80%\" tts:extent=\"80% 15%\"/>\n    </layout>\n  </head>\n  <body>\n    <div>\n      <p xml:id=\"c1\" begin=\"00:00:01.000\" end=\"00:00:03.500\" region=\"bottom\" style=\"s1\">The ferry leaves every forty minutes.</p>\n      <p xml:id=\"c2\" begin=\"00:00:04.000\" end=\"00:00:07.250\" region=\"bottom\">Tickets are sold at the kiosk<br/>next to the pier.</p>\n      <p xml:id=\"c3\" begin=\"00:00:07.750\" end=\"00:00:10.000\" region=\"bottom\"><span tts:fontStyle=\"italic\">Last boat at 22:10.</span></p>\n      <p xml:id=\"c4\" begin=\"10.5s\" end=\"13s\" region=\"bottom\">Chuyến cuối lúc 22:10.</p>\n    </div>\n  </body>\n</tt>\n"
+  },
+  "steps": [
+    { "title": "Add the TTML or DFXP file", "body": "Drop a `.ttml`, `.dfxp` or `.xml` caption file, choose it, or paste the XML. The file is recognised by its content, not only its extension." },
+    { "title": "Choose formatting options", "body": "Italic, bold and underline spans are kept as SRT tags by default. Tick the option to remove them for plain text." },
+    { "title": "Check what was dropped", "body": "Regions, colours, fonts and other TTML styling cannot be stored in SRT. The warnings list them with counts, along with any paragraphs that could not be read." },
+    { "title": "Download the .srt file", "body": "Each timed paragraph becomes one numbered SRT cue." }
+  ],
+  "example": {
+    "intro": "Each `<p>` with `begin` and `end` becomes a cue. `<br/>` turns into a line break and an italic `<span>` becomes `<i>`. Offset times such as `10.5s` are converted too.",
+    "inputLabel": "TTML input",
+    "input": "<body>\n  <div>\n    <p begin=\"00:00:04.000\" end=\"00:00:07.250\" region=\"bottom\">Tickets are sold at the kiosk<br/>next to the pier.</p>\n    <p begin=\"00:00:07.750\" end=\"00:00:10.000\"><span tts:fontStyle=\"italic\">Last boat at 22:10.</span></p>\n    <p begin=\"10.5s\" end=\"13s\">Chuyến cuối lúc 22:10.</p>\n  </div>\n</body>",
+    "outputLabel": "SRT output",
+    "output": "1\n00:00:04,000 --> 00:00:07,250\nTickets are sold at the kiosk\nnext to the pier.\n\n2\n00:00:07,750 --> 00:00:10,000\n<i>Last boat at 22:10.</i>\n\n3\n00:00:10,500 --> 00:00:13,000\nChuyến cuối lúc 22:10."
+  },
+  "sections": [
+    {
+      "heading": "TTML, DFXP and their relatives",
+      "body": "**TTML** (Timed Text Markup Language) is a W3C standard for captions written in XML. **DFXP** (Distribution Format Exchange Profile) is the name of an early TTML profile, and many tools still export `.dfxp` files; structurally they are the same kind of document, and this tool reads both.\n\nYou are likely to meet TTML when captions come from broadcast systems, streaming platform exports, professional captioning vendors or older Flash-era video players. Industry profiles such as SMPTE-TT, EBU-TT and IMSC are also built on TTML; their timing and text convert in the same way, while profile-specific metadata is dropped."
+    },
+    {
+      "heading": "How timing is read",
+      "body": "TTML allows several ways to express time, and real files mix them:\n\n- **Clock time**: `begin=\"00:00:04.000\"` or `00:00:04.25`.\n- **Offset time**: `begin=\"10.5s\"`, `\"1500ms\"` or `\"2m\"`.\n- **Duration** instead of an end time: `begin=\"4s\" dur=\"3.25s\"`.\n- **Frames and ticks**: `00:00:04:12` (frames) or `\"40000000t\"` (ticks), interpreted with the frame rate or tick rate declared on the `<tt>` element.\n\nAll results are rounded to whole milliseconds, which is SRT's precision. If a paragraph's timing cannot be read, it is skipped and listed in the warnings rather than guessed."
+    },
+    {
+      "heading": "What SRT keeps and what it cannot",
+      "body": "Kept: the text, line breaks from `<br/>`, timing, and italic, bold and underline from `tts:fontStyle`, `tts:fontWeight` and `tts:textDecoration`.\n\nRemoved and reported:\n\n- **Regions and positioning** (`tts:origin`, `tts:extent`, `tts:textAlign`). Captions placed at the top of the screen in TTML appear at the bottom in most SRT players.\n- **Colours, fonts and backgrounds** from `<style>` elements and inline `tts:` attributes.\n- **Metadata** in `<head>`, such as titles, agents and copyright notices.\n- **Element identifiers** (`xml:id`); SRT cues are renumbered from 1.\n\nIf the captions are destined for a web player, converting to [WebVTT](/subtitle-converter/) keeps more positioning information. For files that fail to open at all, see [troubleshooting unsupported subtitle formats](/guides/troubleshoot-unsupported-subtitle-formats/)."
+    }
+  ],
+  "limitations": [
+    "Regions, colours, fonts and other TTML styling are removed; the loss report lists each kind.",
+    "Animated styling (`<set>`) and nested timing beyond paragraphs and their parents are simplified to one cue per paragraph.",
+    "Image-based subtitles (profiles that reference PNG images) contain no text and cannot be converted.",
+    "One file at a time, up to 10 MB, in a current browser with JavaScript enabled."
+  ],
+  "faq": [
+    { "q": "Is my TTML file uploaded?", "a": "No. The XML is parsed in your browser and the captions stay on your device." },
+    { "q": "What is the difference between TTML and DFXP?", "a": "DFXP is an early profile of TTML. Files with either extension use the same XML structure, and this converter handles both." },
+    { "q": "My file ends in .xml. Will it work?", "a": "Yes, if it is a TTML document (a `<tt>` root element). The format is detected from the content." },
+    { "q": "Why are some captions now at the bottom instead of the top?", "a": "SRT has no standard positioning, so TTML regions are dropped. Players show every cue in their default position." },
+    { "q": "Does it handle frame-based timestamps?", "a": "Yes. Frame and tick values are converted using the frame rate and tick rate declared in the file; when none is declared, the TTML defaults apply." }
+  ]
+}

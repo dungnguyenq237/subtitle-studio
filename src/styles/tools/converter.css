@@ -1,0 +1,22 @@
+/* Converter tool pages (srt-to-vtt, subtitle-converter, remove-timestamps…). Builds on components.css. */
+.converter-format:empty { display: none; }
+.converter-preview .before-after { margin-top: var(--space-3); }
+.converter-preview pre { max-height: 20rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-show-for][hidden] { display: none; }
+
+/* Colour option: native swatch plus its hex value as text (meaning never conveyed by colour alone). */
+.converter-color { display: flex; align-items: center; gap: var(--space-3); }
+.converter-color__input { inline-size: 3rem; block-size: var(--control-h); padding: 2px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; }
+.converter-color__input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.converter-color__value { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-2); }
+
+/* Capability matrix */
+.converter-matrix-wrap { max-height: none; margin-block: var(--space-3); }
+.converter-matrix td, .converter-matrix th { vertical-align: top; }
+.converter-matrix tbody th { position: static; text-transform: none; letter-spacing: 0; font-size: var(--text-sm); color: var(--text); background: var(--surface); white-space: normal; min-width: 9rem; }
+.converter-matrix td { min-width: 7.5rem; }
+.cap { display: inline-flex; gap: 0.35em; align-items: baseline; font-weight: 600; white-space: nowrap; }
+.cap--y { color: var(--success, var(--text)); }
+.cap--p { color: var(--warning, var(--text)); }
+.cap--n { color: var(--text-2); }
+.cap__note { display: block; margin-top: 0.15rem; font-size: var(--text-xs); color: var(--text-2); }

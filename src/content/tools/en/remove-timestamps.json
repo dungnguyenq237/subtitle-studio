@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Remove Timestamps from Subtitles and Transcripts",
+    "description": "Strip timestamps and cue numbers from SRT, VTT and other subtitle files, or [00:01:02] stamps from transcripts. Numbers in the dialogue stay. Runs locally."
+  },
+  "h1": "Remove timestamps from subtitles and transcripts",
+  "intro": "Paste a subtitle file or a timestamped transcript and get just the words back. Timing lines, cue numbers and inline stamps like `[00:01:02]` are removed; numbers that are part of what people said are left alone.",
+  "ui": {
+    "dropHint": "Subtitle files (SRT, VTT, ASS, SBV, TTML) or transcripts with timestamps · up to {size}",
+    "options": "Options",
+    "keepBlankLines": "Keep blank lines",
+    "keepBlankLinesHint": "Keeps the empty lines between subtitles or paragraphs. Off gives one compact line per caption.",
+    "stripFormatting": "Remove formatting tags",
+    "stripFormattingHint": "Removes <i>, <b>, <font> and ASS {\\…} tags so only plain words remain.",
+    "previewTitle": "Before and after",
+    "previewNote": "The first lines of your text with and without timestamps.",
+    "nothingLeft": "No text remained after removing timestamps. Check that the file contains dialogue.",
+    "detectedSubtitle": "{format} subtitles",
+    "detectedTranscript": "Transcript",
+    "statLines": "{count} lines",
+    "statRemoved": "{count} lines removed",
+    "statWords": "{count} words",
+    "defaultFilename": "transcript",
+    "sampleName": "small-town-radio-ep12.txt",
+    "sample": "[00:00:00] Host: Welcome to episode 12 of Small Town Radio.\n[00:00:06] Host: Today we talk about the 1998 flood and the bridge that survived it.\n[00:00:15] Guest: I was nine. We watched the water from the school roof for 3 days.\n\n[00:01:02] Host: How long did the cleanup take?\n[00:01:05] Guest: About four months. The bakery on 5th Street reopened first.\n[00:01:12] Guest: Tiệm bánh mì là nơi mở cửa lại đầu tiên.\n"
+  },
+  "steps": [
+    { "title": "Add text or a file", "body": "Drop a subtitle file (SRT, VTT, ASS, SBV or TTML) or a transcript exported from a meeting, podcast or speech-to-text app. You can also paste the text directly." },
+    { "title": "Choose the layout", "body": "Keep blank lines to preserve the gaps between captions or paragraphs, or turn the option off for compact text." },
+    { "title": "Compare before and after", "body": "The preview shows the original next to the cleaned text, with counts of remaining and removed lines, so you can confirm nothing important went missing." },
+    { "title": "Copy or download", "body": "Copy the text or save it as a UTF-8 `.txt` file." }
+  ],
+  "example": {
+    "intro": "Bracketed timestamps at the start of each line are removed. The speaker labels, and numbers like 12, 1998 and 5th Street, stay because they are part of the content.",
+    "inputLabel": "Transcript with timestamps",
+    "input": "[00:00:00] Host: Welcome to episode 12 of Small Town Radio.\n[00:00:06] Host: Today we talk about the 1998 flood.\n[00:01:05] Guest: The bakery on 5th Street reopened first.",
+    "outputLabel": "Cleaned text",
+    "output": "Host: Welcome to episode 12 of Small Town Radio.\nHost: Today we talk about the 1998 flood.\nGuest: The bakery on 5th Street reopened first."
+  },
+  "sections": [
+    {
+      "heading": "Which timestamps are removed",
+      "body": "The tool recognises two kinds of input and handles each differently.\n\n**Subtitle files.** In SRT, WebVTT, SBV, ASS and TTML the timing has a fixed place: the sequence number and `-->` line in SRT, the timing line and header in WebVTT, the time range in SBV, the fields of each `Dialogue:` line in ASS, and the `begin`/`end` attributes in TTML. Those parts are removed and the caption text is kept.\n\n**Transcripts.** Exports from meeting recorders, podcast tools and speech-to-text services usually put a stamp at the start of each line or turn, for example:\n\n- `[00:01:02] Text` or `(01:02) Text`\n- `00:01:02 Speaker: Text`\n- `01:02 - Text`\n\nThese stamps are removed wherever they introduce a line."
+    },
+    {
+      "heading": "Numbers in the dialogue are protected",
+      "body": "A naive find-and-replace that deletes every number, or every `hh:mm:ss` pattern, also destroys content: years, prices, addresses, scores and times people mention (\"the last boat leaves at 22:10\"). This tool removes a timestamp only where it acts as a timestamp, at the start of a line or as a subtitle timing line, and leaves numbers in the middle of a sentence untouched.\n\nAlways skim the before-and-after preview anyway. A transcript where a line genuinely begins with a time (\"10:30 is when we open\") can look exactly like a stamp."
+    },
+    {
+      "heading": "When to use this instead of a converter",
+      "body": "Use **Remove Timestamps** when the input is a transcript with stamps written into the text, or when you are not sure what format a file is in and just want the words.\n\nUse [SRT to TXT](/srt-to-txt/) or [VTT to TXT](/vtt-to-txt/) when you start from a proper subtitle file and want more control: joining lines into paragraphs, keeping or dropping speaker names, or removing the repeated lines of auto-generated captions. The guide [removing timestamps from subtitles](/guides/remove-timestamps-from-subtitles/) compares the approaches."
+    }
+  ],
+  "limitations": [
+    "A line that genuinely begins with a spoken time (for example \"10:30 works for me\") can be mistaken for a stamp; check the preview.",
+    "Timestamps in the middle of a line are kept, to avoid removing times that are part of the dialogue.",
+    "Rolling auto-caption duplicates are not merged here; use [VTT to TXT](/vtt-to-txt/) for those.",
+    "One file at a time, up to 10 MB, in a current browser with JavaScript enabled."
+  ],
+  "faq": [
+    { "q": "Is my text uploaded anywhere?", "a": "No. The timestamps are removed by code running in your browser; the text never leaves your device." },
+    { "q": "Will it delete numbers that are part of the text?", "a": "No. Only stamps at the start of a line and subtitle timing lines are removed. Years, prices and times mentioned in a sentence stay." },
+    { "q": "Does it work with Zoom, Teams or podcast transcripts?", "a": "Yes, as long as the timestamps sit at the start of each line or speaker turn, which is how most transcript exports are laid out." },
+    { "q": "What happens to speaker names?", "a": "They are kept. Only the timestamp in front of the name is removed." },
+    { "q": "Can I put the timestamps back later?", "a": "No. Timing information is discarded. Keep your original file if you might need the timing again." }
+  ]
+}

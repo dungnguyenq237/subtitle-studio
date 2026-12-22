@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": "Subtitle Converter – SRT, VTT, ASS, SBV, TTML, TXT, CSV",
+    "description": "Convert subtitles between SRT, WebVTT, ASS, SSA, SBV, TTML/DFXP, TXT, CSV and JSON. Detects the format, warns about lost styling and runs in your browser."
+  },
+  "h1": "Subtitle Converter",
+  "intro": "Convert a subtitle file from any common format to any other. The source format is detected automatically, only sensible targets are offered, and anything the target format cannot store is listed before you download.",
+  "ui": {
+    "options": "Conversion",
+    "sourceHint": "Detected from the file content. Override it if detection is wrong.",
+    "targetHint": "Formats that cannot represent your file are disabled.",
+    "fmtSrt": "SRT (SubRip)",
+    "fmtVtt": "WebVTT (.vtt)",
+    "fmtAss": "ASS (Advanced SubStation Alpha)",
+    "fmtSsa": "SSA (SubStation Alpha)",
+    "fmtSbv": "SBV (YouTube SubViewer)",
+    "fmtTtml": "TTML (Timed Text XML)",
+    "fmtDfxp": "DFXP (TTML profile)",
+    "fmtTxt": "Plain text (.txt)",
+    "fmtCsv": "Spreadsheet (.csv)",
+    "fmtJson": "JSON (.json)",
+    "keepIds": "Keep cue identifiers",
+    "keepIdsHint": "Writes SRT numbers or WebVTT ids above each cue. Players do not need them.",
+    "stripFormatting": "Remove italic, bold and underline",
+    "stripFormattingHint": "Leave off to keep basic emphasis where the target format supports it.",
+    "keepSpeakers": "Keep speaker names",
+    "mergeParagraphs": "Join lines into paragraphs",
+    "dedupeRolling": "Remove rolling-caption duplicates",
+    "lineEnding": "Line endings",
+    "lineEndingHint": "Use Windows (CRLF) only for older hardware players or software that requires it.",
+    "lineEndingLf": "Standard (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "bom": "Add UTF-8 byte order mark (BOM)",
+    "bomHint": "Helps some older Windows players and spreadsheet apps detect UTF-8. Leave off for web use.",
+    "previewTitle": "Before and after",
+    "previewNote": "The first lines of your file next to the first lines of the converted result.",
+    "matrixTitle": "What each format can store",
+    "matrixIntro": "Converting into a format with fewer features drops information. This table shows the features of each subtitle format; the converter warns you about anything it has to leave out.",
+    "matrixCaption": "Subtitle format capability matrix: features by format",
+    "matrixFeature": "Feature",
+    "matrixFootnote": "Partial means the format or common players support it only in a limited or non-standard way. CSV and JSON are data exports with timing and text, intended for spreadsheets and scripts.",
+    "capTiming": "Timing",
+    "capMultiline": "Multiple lines per cue",
+    "capBasic": "Italic, bold, underline",
+    "capStyle": "Colours and fonts",
+    "capPosition": "Positioning",
+    "capSpeaker": "Speaker / voice",
+    "capIds": "Cue identifiers",
+    "capComments": "Comments",
+    "capYes": "Yes",
+    "capPartial": "Partial",
+    "capNo": "No",
+    "noteMs": "milliseconds",
+    "noteCs": "centiseconds",
+    "noteClock": "clock, offset, frames or ticks",
+    "noteTags": "<i> <b> <u> tags",
+    "noteOverride": "{\\i1} {\\b1} overrides",
+    "noteTts": "tts: style attributes",
+    "noteFont": "<font> tag, player-dependent",
+    "noteCss": "via CSS and STYLE blocks",
+    "noteStyles": "named styles and overrides",
+    "noteAn": "{\\an8} codes in some players",
+    "noteSettings": "cue settings and regions",
+    "notePos": "\\pos, \\move, alignment",
+    "noteRegions": "regions",
+    "noteVoice": "<v> voice tags",
+    "noteNameField": "Name field",
+    "noteAgent": "ttm:agent, profile-dependent",
+    "noteAsText": "only as text in the line",
+    "noteSeq": "sequence numbers only",
+    "noteAnyId": "any text",
+    "noteXmlId": "xml:id",
+    "noteNote": "NOTE blocks",
+    "noteCommentEvt": "Comment events",
+    "noteXmlComment": "XML comments",
+    "noteBreakN": "\\N breaks",
+    "noteBr": "<br/>",
+    "defaultFilename": "subtitles",
+    "sampleName": "museum-audio-guide.vtt",
+    "sample": "WEBVTT\n\nSTYLE\n::cue(v[voice=\"Guide\"]) { color: #ffe08a; }\n\nNOTE Draft 4 – check the dates with the archive team\n\nroom-1\n00:00:01.000 --> 00:00:04.500\n<v Guide>Welcome to the east wing.\nThis room holds maps from 1820 to 1910.\n\nroom-1b\n00:00:05.000 --> 00:00:08.200 line:10% align:center\n<v Guide><i>Please do not touch the glass cases.</i>\n\nroom-2\n00:00:08.800 --> 00:00:12.000\n<v Visitor>Are the maps originals?\n\nroom-2b\n00:00:12.400 --> 00:00:16.000\n<v Guide>Most are. The copies have a <b>blue label</b>.\nBản sao có nhãn màu xanh.\n"
+  },
+  "steps": [
+    { "title": "Add a subtitle file", "body": "Drop a file in any supported format, choose it, or paste the text. The format is detected from the content and shown under **Source format**; change it if the detection is wrong." },
+    { "title": "Pick the output format", "body": "Choose SRT, WebVTT, ASS, SBV, TTML, plain text, CSV or JSON. Targets that cannot represent your file are disabled." },
+    { "title": "Adjust the details", "body": "Options appear for the chosen format: identifiers for WebVTT, layout for plain text, and line endings or a byte order mark for picky software. Your choices are remembered in this browser." },
+    { "title": "Review and download", "body": "Read the loss warnings, check the preview and download the file with the correct extension." }
+  ],
+  "example": {
+    "intro": "Converting WebVTT to SRT: the STYLE and NOTE blocks, cue settings and text identifiers are removed (and reported), voice tags are dropped, and cues are renumbered.",
+    "inputLabel": "WebVTT input",
+    "input": "WEBVTT\n\nNOTE Draft 4\n\nroom-1\n00:00:01.000 --> 00:00:04.500\n<v Guide>Welcome to the east wing.\n\nroom-1b\n00:00:05.000 --> 00:00:08.200 line:10%\n<v Guide><i>Please do not touch the glass.</i>",
+    "outputLabel": "SRT output",
+    "output": "1\n00:00:01,000 --> 00:00:04,500\nWelcome to the east wing.\n\n2\n00:00:05,000 --> 00:00:08,200\n<i>Please do not touch the glass.</i>"
+  },
+  "sections": [
+    {
+      "heading": "Choosing a target format",
+      "body": "- **SRT** is the safe default: almost every player, editor, TV and upload form reads it.\n- **WebVTT** is required for HTML5 `<track>` captions on websites and keeps positioning and speaker voices.\n- **ASS** is for styled subtitles: fonts, colours, positions and typesetting, mostly in VLC, mpv and video encoders.\n- **SBV** is YouTube's simple caption format, with timing and text only.\n- **TTML** suits broadcast and streaming workflows that require XML captions.\n- **TXT** gives a transcript without timing; **CSV** opens in a spreadsheet for review or translation; **JSON** is for developers who process cues in code.\n\nThe guide [SRT vs WebVTT vs ASS](/guides/srt-vs-webvtt-vs-ass/) compares the three main formats in more depth."
+    },
+    {
+      "heading": "Why some information gets lost",
+      "body": "Subtitle formats were designed for different jobs, so they do not store the same things. Converting from a richer format (ASS, WebVTT, TTML) to a simpler one (SRT, SBV, TXT) means some details have nowhere to go. Typical examples:\n\n- ASS fonts, colours and `{\\pos}` placements disappear in SRT.\n- WebVTT voice tags and cue settings disappear in SRT.\n- All formatting disappears in SBV and TXT.\n\nNothing is dropped silently. The warning above the result names each kind of loss and how many cues it affects, so you can choose a different target or fix the file before publishing. The guide on [preserving subtitle formatting](/guides/preserve-subtitle-formatting/) explains which routes keep the most."
+    },
+    {
+      "heading": "Line endings, byte order marks and encodings",
+      "body": "Output is always UTF-8, which handles every language, including Vietnamese, Chinese and Arabic. Two optional switches exist for older software:\n\n- **Windows (CRLF) line endings.** Some hardware players and old Windows tools expect them. Modern software reads either.\n- **UTF-8 BOM.** A byte order mark at the start of the file helps some older Windows players and spreadsheet applications recognise UTF-8, so accented characters do not turn into symbols. Web players do not need it.\n\nIf the input itself shows garbled characters, repair it first with the [encoding fixer](/subtitle-encoding-fixer/). To convert many files at once, use the [batch converter](/batch-subtitle-converter/)."
+    }
+  ],
+  "limitations": [
+    "Styling, positioning and metadata are only kept when the target format can store them; everything else is reported and dropped.",
+    "Image-based subtitle formats (DVD/Blu-ray SUB/IDX, PGS) and MicroDVD frame-based `.sub` files are not supported.",
+    "Plain text input has no timing, so each line gets a default duration; adjust it afterwards in the [editor](/subtitle-editor/).",
+    "One file at a time, up to 10 MB, in a current browser with JavaScript enabled."
+  ],
+  "faq": [
+    { "q": "Is my file uploaded to a server?", "a": "No. Detection, conversion and download all happen in your browser. The subtitle text never leaves your device." },
+    { "q": "Why is an output format greyed out?", "a": "Some combinations make no sense for the detected source; those targets are disabled. If the source format was detected incorrectly, choose it manually under **Source format**." },
+    { "q": "The format was detected wrongly. What can I do?", "a": "Select the correct format in **Source format**. Detection relies on the file content, so very short or unusual files can be ambiguous." },
+    { "q": "Which format should I use for my website?", "a": "WebVTT. HTML5 video players only load WebVTT through the `<track>` element. See [SRT to VTT](/srt-to-vtt/) for the details." },
+    { "q": "Can I open the CSV export in Excel or Google Sheets?", "a": "Yes. Cells are quoted, and values that would start a formula are prefixed so the spreadsheet treats them as text. Turn on the BOM option if Excel shows accented letters incorrectly." },
+    { "q": "Is there a dedicated tool for my conversion?", "a": "For the most common pairs, yes: [SRT to VTT](/srt-to-vtt/), [VTT to SRT](/vtt-to-srt/), [ASS to SRT](/ass-to-srt/) and others offer options tuned to that pair." }
+  ]
+}

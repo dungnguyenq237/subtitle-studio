@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "VTT to SRT Converter – WebVTT to SubRip Online",
+    "description": "Convert WebVTT captions to SRT. Removes cue settings and NOTE blocks, renumbers cues and can turn voice tags into speaker names. Private, in your browser."
+  },
+  "h1": "Convert WebVTT (VTT) to SRT",
+  "intro": "Turn a `.vtt` caption file into a SubRip `.srt` file for video editors, media players and upload forms that only accept SRT. Cues are renumbered and anything SRT cannot hold is listed before you download.",
+  "ui": {
+    "options": "Options",
+    "voicePrefix": "Turn voice tags into speaker names",
+    "voicePrefixHint": "Writes <v Mai> as \"Mai: \" at the start of the cue. Without this, voice names are dropped because SRT has no voice field.",
+    "stripFormatting": "Remove italic, bold and underline",
+    "stripFormattingHint": "Leave off to keep <i>, <b> and <u>, which most players display.",
+    "lineEnding": "Line endings",
+    "lineEndingHint": "Use Windows (CRLF) only for older hardware players or software that requires it.",
+    "lineEndingLf": "Standard (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Before and after",
+    "previewNote": "The first lines of your WebVTT file next to the first lines of the SRT result.",
+    "wrongFormatTitle": "This is not a WebVTT file",
+    "wrongFormat": "The text looks like {detected}, not {expected}. It was converted to SRT anyway, so check the result carefully.",
+    "suggestTool": "A better match for this file:",
+    "defaultFilename": "subtitles",
+    "sampleName": "soldering-workshop.vtt",
+    "sample": "WEBVTT - Workshop recording\n\nNOTE Recorded at the maker space, rough cut 2\n\nintro\n00:00:00.500 --> 00:00:03.000\n<v Mai>Today we're soldering a simple LED badge.\n\nstep-1\n00:00:03.400 --> 00:00:06.800 align:start position:10%\n<v Jonas>First, check that the iron tip is <i>clean and shiny</i>.\n\nstep-2\n00:00:07.200 --> 00:00:10.500 line:0\n<v Mai>Hold each joint for about two seconds,\nthen let it cool on its own.\n\n00:00:11.000 --> 00:00:13.750\n<b>Safety glasses on</b> before you trim the leads.\nĐeo kính bảo hộ trước khi cắt chân linh kiện.\n"
+  },
+  "steps": [
+    { "title": "Load the WebVTT file", "body": "Drop a `.vtt` file, choose one from your device or paste the caption text. Files exported from YouTube, Zoom, Vimeo and HTML5 players all work." },
+    { "title": "Choose how speakers are handled", "body": "If the captions use voice tags such as `<v Mai>`, keep **Turn voice tags into speaker names** on to write them as `Mai: ` in the text. Otherwise the names are dropped." },
+    { "title": "Review what SRT cannot keep", "body": "Cue settings, NOTE comments, STYLE blocks and text identifiers have no place in SRT. They are listed above the result with the number of affected cues." },
+    { "title": "Download the .srt file", "body": "Cues are numbered from 1 and timings use the comma separator SRT requires. Pick Windows line endings only if an older player insists on them." }
+  ],
+  "example": {
+    "intro": "The header, the NOTE block and the cue settings disappear, text identifiers become sequence numbers, and `.` becomes `,` in the timestamps. With speaker names enabled, the voice tag becomes a prefix.",
+    "inputLabel": "WebVTT input",
+    "input": "WEBVTT\n\nNOTE Recorded at the maker space\n\nintro\n00:00:00.500 --> 00:00:03.000\n<v Mai>Today we're soldering an LED badge.\n\nstep-1\n00:00:03.400 --> 00:00:06.800 align:start\n<v Jonas>Check that the tip is <i>clean</i>.",
+    "outputLabel": "SRT output",
+    "output": "1\n00:00:00,500 --> 00:00:03,000\nMai: Today we're soldering an LED badge.\n\n2\n00:00:03,400 --> 00:00:06,800\nJonas: Check that the tip is <i>clean</i>."
+  },
+  "sections": [
+    {
+      "heading": "What is kept and what is lost",
+      "body": "WebVTT can describe much more than SRT, so this direction is the one where information can disappear. The converter keeps:\n\n- **Timing**, to the millisecond.\n- **Line breaks** inside each cue.\n- **Italic, bold and underline** (`<i>`, `<b>`, `<u>`), which SRT players widely support.\n\nIt cannot carry over:\n\n- **Cue settings** like `align:start`, `line:0` or `position:10%`. SRT has no positioning syntax, so every cue returns to the player's default position.\n- **NOTE, STYLE and REGION blocks.** Comments and CSS are removed.\n- **Classes and ruby text** such as `<c.yellow>` or `<ruby>`. The text stays; the markup goes.\n- **Text identifiers** like `intro` or `step-1`. SRT needs plain numbers, so cues are renumbered 1, 2, 3…\n\nEach of these is reported with a count before you download, so you know exactly what changed."
+    },
+    {
+      "heading": "Speaker voices in SRT",
+      "body": "WebVTT marks who is speaking with voice tags: `<v Jonas>Check the tip.` Players can style each voice differently, and screen readers can announce them. SRT has no such field.\n\nWith **Turn voice tags into speaker names** enabled, the name is written into the text as `Jonas: Check the tip.`, which is the usual convention for SRT captions aimed at viewers who are deaf or hard of hearing. Turn it off for translation subtitles where speaker names would be clutter; the names are then dropped and reported as lost."
+    },
+    {
+      "heading": "When you need SRT instead of WebVTT",
+      "body": "WebVTT is the format of the web, but much of the video world still expects SubRip:\n\n- **Video editors.** Many editing apps import SRT captions more reliably than WebVTT. See the guides for [Premiere Pro](/guides/import-subtitles-into-premiere-pro/) and [CapCut](/guides/import-subtitles-into-capcut/).\n- **TVs and hardware players** reading subtitles from a USB stick usually recognise only `.srt` next to the video file.\n- **Older desktop software** and some subtitle databases accept SRT only.\n\nIf you downloaded auto-generated captions and only need the words, the [VTT to TXT converter](/vtt-to-txt/) is a better fit: it also removes the repeated lines typical of rolling captions."
+    }
+  ],
+  "limitations": [
+    "Positioning, regions, CSS styling and NOTE comments cannot be represented in SRT and are removed (each is reported).",
+    "Rolling auto-generated captions keep their overlapping, repeated lines; clean them up in the [subtitle repair tool](/subtitle-repair/) or the editor.",
+    "One file at a time, up to 10 MB. Use the [batch converter](/batch-subtitle-converter/) for folders of files.",
+    "Requires a current browser with JavaScript enabled."
+  ],
+  "faq": [
+    { "q": "Is the file uploaded to a server?", "a": "No. Conversion happens entirely in your browser. The caption text never leaves your device." },
+    { "q": "Why are my cue names replaced by numbers?", "a": "SRT requires a sequence number before every cue, counting up from 1. WebVTT identifiers like `intro` are not valid there, so the cues are renumbered in time order." },
+    { "q": "Where did the caption positions go?", "a": "SRT has no standard way to position captions, so WebVTT cue settings such as `line:0` are removed and listed in the warnings. Players show the cues at their default position, usually the bottom centre." },
+    { "q": "Do italics survive the conversion?", "a": "Yes. `<i>`, `<b>` and `<u>` are kept unless you tick the option to remove them. Other WebVTT tags, such as classes, are removed and the text inside them is kept." },
+    { "q": "My VTT file has a BOM or Windows line endings. Is that a problem?", "a": "No. Byte order marks and CRLF line endings are handled automatically when the file is read." },
+    { "q": "Can I convert SRT back to VTT later?", "a": "Yes, with the [SRT to VTT converter](/srt-to-vtt/). Anything removed in this conversion, such as cue settings, will not come back." }
+  ]
+}

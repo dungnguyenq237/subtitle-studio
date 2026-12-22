@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "SRT to SBV Converter – SubRip to YouTube SubViewer",
+    "description": "Convert SRT subtitles to the SBV caption format used by YouTube Studio. Removes cue numbers and tags and writes SBV time ranges. Private, in your browser."
+  },
+  "h1": "Convert SRT to SBV",
+  "intro": "Turn a SubRip `.srt` file into a SubViewer `.sbv` file, the plain caption format that YouTube Studio reads and writes. Cue numbers and formatting tags are removed because SBV does not support them.",
+  "ui": {
+    "options": "Options",
+    "lineEnding": "Line endings",
+    "lineEndingHint": "Standard line endings work for YouTube. Use Windows (CRLF) only if another tool requires it.",
+    "lineEndingLf": "Standard (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Before and after",
+    "previewNote": "The first lines of your SRT file next to the first lines of the SBV result.",
+    "wrongFormatTitle": "This is not an SRT file",
+    "wrongFormat": "The text looks like {detected}, not {expected}. It was converted to SBV anyway, so check the result.",
+    "suggestTool": "A better match for this file:",
+    "defaultFilename": "captions",
+    "sampleName": "bike-repair-tip.srt",
+    "sample": "1\n00:00:00,000 --> 00:00:02,800\nQuick tip before we start.\n\n2\n00:00:03,100 --> 00:00:06,450\nIf the chain slips, check the <i>rear derailleur</i>\nbefore buying new parts.\n\n3\n00:00:06,900 --> 00:00:10,200\nA quarter turn on the barrel adjuster\nis often all it needs.\n\n4\n00:00:10,600 --> 00:00:13,900\n<b>Mẹo nhỏ:</b> vặn nhẹ từng chút một.\n"
+  },
+  "steps": [
+    { "title": "Add the SRT file", "body": "Drop the `.srt` file, choose it, or paste SRT text." },
+    { "title": "Review the warnings", "body": "Italic, bold and other tags cannot be stored in SBV. If your file uses them, a warning lists how many cues are affected." },
+    { "title": "Check the preview", "body": "Each cue now starts with a single `start,end` time line, without a number." },
+    { "title": "Download and upload", "body": "Save the `.sbv` file and upload it in YouTube Studio under Subtitles, choosing the option to upload a file with timing." }
+  ],
+  "example": {
+    "intro": "The sequence number line disappears, the start and end times are joined with a comma using single-digit hours and a dot before the milliseconds, and tags are removed.",
+    "inputLabel": "SRT input",
+    "input": "1\n00:00:00,000 --> 00:00:02,800\nQuick tip before we start.\n\n2\n00:00:03,100 --> 00:00:06,450\nIf the chain slips, check the <i>rear derailleur</i>\nbefore buying new parts.",
+    "outputLabel": "SBV output",
+    "output": "0:00:00.000,0:00:02.800\nQuick tip before we start.\n\n0:00:03.100,0:00:06.450\nIf the chain slips, check the rear derailleur\nbefore buying new parts."
+  },
+  "sections": [
+    {
+      "heading": "Do you actually need SBV?",
+      "body": "YouTube Studio accepts SRT, WebVTT and several other formats directly, so for a plain upload you can often skip this conversion. SBV is still useful when:\n\n- A workflow or colleague expects the same format YouTube exports, so files can be compared or merged line by line.\n- You use a tool that was built around YouTube's SBV exports.\n- You want captions with no markup at all, because YouTube shows formatting tags inconsistently.\n\nThe guide [adding subtitles to YouTube](/guides/add-subtitles-to-youtube/) compares the upload options."
+    },
+    {
+      "heading": "What changes in the conversion",
+      "body": "- **Cue numbers are removed.** SBV identifies captions only by their position and time.\n- **Time lines are rewritten.** `00:00:03,100 --> 00:00:06,450` becomes `0:00:03.100,0:00:06.450`. Millisecond precision is kept.\n- **Formatting is removed.** SBV has no tags, so `<i>`, `<b>`, `<u>` and `<font>` are stripped and their text kept. Positioning codes like `{\\an8}` are removed too.\n- **Line breaks inside a cue stay.** YouTube displays them as separate caption lines.\n\nCues are written in time order. If your SRT file had cues out of order, the output is sorted."
+    },
+    {
+      "heading": "Before uploading to YouTube",
+      "body": "YouTube's caption display has its own limits. A few checks save a round of corrections:\n\n- Keep lines short; roughly 42 characters per line reads comfortably on phones.\n- Avoid more than two lines per caption.\n- Make sure no caption is shorter than about a second.\n\nThe [subtitle quality checker](/subtitle-quality-checker/) flags long lines, fast reading speeds and overlapping captions before you upload."
+    }
+  ],
+  "limitations": [
+    "Italic, bold, underline, colours and positioning are removed because SBV cannot store them; a warning shows how many cues were affected.",
+    "Speaker voices and identifiers are not represented; speaker labels written in the text are kept.",
+    "One file at a time, up to 10 MB, in a current browser with JavaScript enabled."
+  ],
+  "faq": [
+    { "q": "Is my file uploaded to convert it?", "a": "No. The SBV file is created in your browser. Nothing is sent to this site or to YouTube until you upload it yourself." },
+    { "q": "Why did my italics disappear?", "a": "SBV is plain text and has no way to mark italics. The words are kept; the tags are removed and reported." },
+    { "q": "Can I upload SRT to YouTube instead?", "a": "Yes. YouTube Studio accepts SRT directly. Convert to SBV only if your workflow needs the SBV format specifically." },
+    { "q": "Will long videos over an hour work?", "a": "Yes. SBV writes hours as a single digit, which covers videos up to ten hours." },
+    { "q": "How do I convert an SBV file back to SRT?", "a": "Use the [SBV to SRT converter](/sbv-to-srt/)." }
+  ]
+}

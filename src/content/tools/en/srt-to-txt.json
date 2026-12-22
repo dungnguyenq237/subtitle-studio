@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "SRT to TXT – Extract a Clean Transcript from Subtitles",
+    "description": "Turn an SRT subtitle file into plain text. Drops numbers and timestamps, can remove tags, keep speaker names and join lines into paragraphs. No upload."
+  },
+  "h1": "Convert SRT to plain text (TXT)",
+  "intro": "Extract the dialogue from a SubRip file as readable text: no sequence numbers, no timestamps, no tags. Use it for transcripts, show notes, translation or proofreading.",
+  "ui": {
+    "options": "Options",
+    "stripFormatting": "Remove formatting tags",
+    "stripFormattingHint": "Removes <i>, <b>, <u>, <font> and similar tags so only the words remain.",
+    "mergeParagraphs": "Join lines into paragraphs",
+    "mergeParagraphsHint": "Joins cues into flowing sentences instead of one subtitle per line. Best for reading and quoting.",
+    "keepSpeakers": "Keep speaker names",
+    "keepSpeakersHint": "Keeps labels written in capitals, such as \"ANNA:\", at the start of a line. Turn off for a text without names.",
+    "blankLineBetween": "Blank line between subtitles",
+    "blankLineBetweenHint": "Separates subtitles with an empty line. Ignored when lines are joined into paragraphs.",
+    "previewTitle": "Before and after",
+    "previewNote": "The first lines of your SRT file next to the first lines of the extracted text.",
+    "wrongFormatTitle": "This is not an SRT file",
+    "wrongFormat": "The text looks like {detected}, not {expected}. The text was extracted anyway, so check the result.",
+    "suggestTool": "A better match for this file:",
+    "defaultFilename": "transcript",
+    "sampleName": "planning-call.srt",
+    "sample": "1\n00:00:00,800 --> 00:00:03,400\nANNA: Thanks for joining the weekly\nplanning call.\n\n2\n00:00:03,600 --> 00:00:06,900\nWe'll start with the library move,\nthen the budget.\n\n3\n00:00:09,300 --> 00:00:12,100\nTOM: The shelves arrive on <i>Tuesday</i>,\nnot Monday.\n\n4\n00:00:12,400 --> 00:00:15,800\nANNA: Good. Then we can unpack\nthe reference section first.\n\n5\n00:00:18,200 --> 00:00:21,000\nLAN: Tôi sẽ gửi danh sách sách mới\ntrước thứ Sáu.\n"
+  },
+  "steps": [
+    {
+      "title": "Add the SRT file",
+      "body": "Drop the subtitle file, choose it, or paste SRT text. Encoding is detected automatically."
+    },
+    {
+      "title": "Pick a layout",
+      "body": "Keep one subtitle per line to preserve the original segmentation, add blank lines between subtitles for easy scanning, or join everything into paragraphs for reading."
+    },
+    {
+      "title": "Choose what to keep",
+      "body": "Formatting tags are removed by default. Speaker labels such as `ANNA:` stay unless you untick **Keep speaker names**."
+    },
+    {
+      "title": "Download or copy",
+      "body": "Save the result as a UTF-8 `.txt` file or copy it straight into a document, email or translation tool."
+    }
+  ],
+  "example": {
+    "intro": "With **Join lines into paragraphs** turned on, sentences that were split across subtitles are rejoined. A new paragraph starts where a sentence ends and the next subtitle follows after a pause of more than two seconds.",
+    "inputLabel": "SRT input",
+    "input": "1\n00:00:00,800 --> 00:00:03,400\nANNA: Thanks for joining the weekly\nplanning call.\n\n2\n00:00:03,600 --> 00:00:06,900\nWe'll start with the library move,\nthen the budget.\n\n3\n00:00:09,300 --> 00:00:12,100\nTOM: The shelves arrive on <i>Tuesday</i>,\nnot Monday.",
+    "outputLabel": "Text output",
+    "output": "ANNA: Thanks for joining the weekly planning call. We'll start with the library move, then the budget.\n\nTOM: The shelves arrive on Tuesday, not Monday."
+  },
+  "sections": [
+    {
+      "heading": "One line per subtitle or flowing paragraphs?",
+      "body": "Subtitles are cut into short pieces to fit the screen and the reading speed, not to follow sentences. A single sentence is often spread across two or three subtitles, each broken over two lines. How you want that back depends on the job:\n\n- **One subtitle per line** keeps the original segmentation. Choose it when the text will be translated and re-inserted later, or when someone needs to find a line again in the video.\n- **Blank line between subtitles** is the same, with extra space for annotating or reviewing a printout.\n- **Paragraphs** rebuild the sentences. Choose it for transcripts, blog posts, meeting notes or anything people will read as prose.\n\nThe line breaks inside a subtitle are always joined with a space, because they exist only to fit the screen."
+    },
+    {
+      "heading": "What happens to tags and speaker names",
+      "body": "SRT files often contain HTML-like tags (`<i>`, `<b>`, `<font color=\"#ffff00\">`) and occasionally positioning codes like `{\\an8}`. With **Remove formatting tags** enabled, all of them go and the words inside stay. Turn it off only if you are passing the text to a tool that understands those tags.\n\nCaptions for viewers who are deaf or hard of hearing usually start lines with a speaker label like `TOM:`. These are kept by default because they make a transcript much easier to follow. Untick **Keep speaker names** when you need dialogue only, for example to count words or feed a translation memory.\n\nSound descriptions such as `[door slams]` are part of the text and are kept as written."
+    },
+    {
+      "heading": "Typical uses for an SRT transcript",
+      "body": "- **Translation.** Send the text to a translator, then bring the translation back into the timing with the [subtitle translator](/subtitle-translator/).\n- **Proofreading.** Spelling mistakes are much easier to spot in continuous text than in a subtitle editor.\n- **Accessibility and SEO.** A transcript next to a video helps people who cannot play audio and makes the content searchable.\n- **Quotes and notes.** Copy a passage from a lecture or interview without the timing clutter.\n\nIf your source is a WebVTT file from YouTube or another platform, use [VTT to TXT](/vtt-to-txt/), which also removes the duplicated lines of rolling captions. For text that has timestamps written inline, like `[00:01:02]`, use [Remove Timestamps](/remove-timestamps/)."
+    }
+  ],
+  "limitations": [
+    "Paragraph breaks are based on sentence-ending punctuation and pauses between subtitles; captions written without full stops may produce very long paragraphs.",
+    "Speaker labels can only be removed when they are written in capitals at the start of a line (for example `TOM:`); other names are kept as ordinary text.",
+    "Timing is not included in the text. Keep the SRT file if you may need to re-sync later.",
+    "One file at a time, up to 10 MB, in a current browser with JavaScript enabled."
+  ],
+  "faq": [
+    {
+      "q": "Is my file sent to a server?",
+      "a": "No. The text is extracted in your browser and never uploaded."
+    },
+    {
+      "q": "Can I keep the timestamps in the text?",
+      "a": "This tool removes them by design. If you want a table with times, convert to CSV with the [subtitle converter](/subtitle-converter/) instead."
+    },
+    {
+      "q": "Why are some sentences still split?",
+      "a": "Without **Join lines into paragraphs**, each subtitle stays on its own line, so a sentence that spans two subtitles spans two lines. Turn the option on to rejoin them."
+    },
+    {
+      "q": "Will numbers in the dialogue be removed?",
+      "a": "No. Only the sequence number line and the timing line of each subtitle are removed. Numbers spoken in the dialogue stay."
+    },
+    {
+      "q": "Does it handle non-English subtitles?",
+      "a": "Yes. The output is UTF-8, so Vietnamese, Japanese, Arabic and other scripts are kept exactly. If accents look broken in the original file, fix it first with the [encoding fixer](/subtitle-encoding-fixer/)."
+    }
+  ]
+}

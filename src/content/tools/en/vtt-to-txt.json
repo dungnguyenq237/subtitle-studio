@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "VTT to TXT – Clean Text from WebVTT and Auto Captions",
+    "description": "Extract plain text from WebVTT captions. Removes headers, cue settings and inline timing tags, and collapses the repeated lines of rolling auto-captions."
+  },
+  "h1": "Convert WebVTT (VTT) to plain text",
+  "intro": "Get readable text out of a `.vtt` caption file, including the messy rolling captions produced by automatic speech recognition. Headers, cue settings, NOTE blocks and word-timing tags are removed.",
+  "ui": {
+    "options": "Options",
+    "dedupeRolling": "Remove rolling-caption duplicates",
+    "dedupeRollingHint": "Auto-generated captions repeat each line as the next one scrolls in. This keeps every line once.",
+    "mergeParagraphs": "Join lines into paragraphs",
+    "mergeParagraphsHint": "Joins the text into flowing sentences instead of one caption line per row.",
+    "keepSpeakers": "Keep speaker names",
+    "keepSpeakersHint": "Writes voice tags such as <v Mai> as \"Mai:\". Turn off for text without names.",
+    "stripFormatting": "Remove formatting tags",
+    "stripFormattingHint": "Removes <i>, <b>, <c> classes and similar tags so only the words remain.",
+    "previewTitle": "Before and after",
+    "previewNote": "The first lines of your caption file next to the first lines of the extracted text.",
+    "wrongFormatTitle": "This is not a WebVTT file",
+    "wrongFormat": "The text looks like {detected}, not {expected}. The text was extracted anyway, so check the result.",
+    "suggestTool": "A better match for this file:",
+    "defaultFilename": "transcript",
+    "sampleName": "shelf-build-auto-captions.vtt",
+    "sample": "WEBVTT\nKind: captions\nLanguage: en\n\n00:00:00.000 --> 00:00:02.400 align:start position:0%\nokay<00:00:00.480><c> so</c><00:00:00.720><c> the</c><00:00:00.960><c> first</c><00:00:01.300><c> thing</c><00:00:01.600><c> we</c><00:00:01.900><c> do</c>\n\n00:00:02.400 --> 00:00:05.200 align:start position:0%\nokay so the first thing we do\nis<00:00:02.900><c> measure</c><00:00:03.400><c> the</c><00:00:03.700><c> board</c><00:00:04.200><c> twice</c>\n\n00:00:05.200 --> 00:00:07.900 align:start position:0%\nis measure the board twice\nand mark the cut with a pencil\n\n00:00:07.900 --> 00:00:10.600 align:start position:0%\nand mark the cut with a pencil\nthen clamp it to the bench\n\nNOTE speaker switches to Vietnamese here\n\n00:00:10.600 --> 00:00:13.000 align:start position:0%\nthen clamp it to the bench\nrồi kẹp chặt nó vào bàn\n"
+  },
+  "steps": [
+    { "title": "Add the VTT file", "body": "Drop a `.vtt` file, choose it, or paste the captions. Auto-generated captions downloaded from video platforms work, including ones with word-level timing tags." },
+    { "title": "Remove duplicates", "body": "Keep **Remove rolling-caption duplicates** on for automatic captions, where every line appears twice as the text scrolls. Turn it off for hand-made captions." },
+    { "title": "Choose the layout", "body": "Leave one caption line per row, or tick **Join lines into paragraphs** for text that reads like an article." },
+    { "title": "Copy or download", "body": "Save a UTF-8 `.txt` file or copy the text into your notes, editor or translation tool." }
+  ],
+  "example": {
+    "intro": "Rolling captions show each line twice: once at the bottom, then again at the top while the next line appears. With duplicate removal, each line is kept once and the inline `<00:00:00.480><c>` word-timing tags disappear.",
+    "inputLabel": "WebVTT input (auto-captions)",
+    "input": "WEBVTT\nKind: captions\nLanguage: en\n\n00:00:00.000 --> 00:00:02.400 align:start position:0%\nokay<00:00:00.480><c> so</c><00:00:00.720><c> the</c><00:00:00.960><c> first</c> thing we do\n\n00:00:02.400 --> 00:00:05.200 align:start position:0%\nokay so the first thing we do\nis measure the board twice\n\n00:00:05.200 --> 00:00:07.900 align:start position:0%\nis measure the board twice\nand mark the cut with a pencil",
+    "outputLabel": "Text output",
+    "output": "okay so the first thing we do\nis measure the board twice\nand mark the cut with a pencil"
+  },
+  "sections": [
+    {
+      "heading": "Why auto-generated VTT files look so messy",
+      "body": "Automatic captions are built for live display, not for reading as a document. Three habits make the raw file hard to use:\n\n- **Rolling lines.** The player shows two lines at a time and scrolls them up. To do that, each cue repeats the previous line above the new one, so every sentence appears twice in the file.\n- **Word timing.** Tags like `<00:00:01.300><c> thing</c>` tell the player when to reveal each word. They are useful on screen and noise everywhere else.\n- **Header metadata.** Lines such as `Kind: captions` and `Language: en` sit under the `WEBVTT` header and are not dialogue.\n\nThis tool removes all three. Duplicate removal only drops a line when it exactly repeats the line just before it, so a phrase the speaker genuinely says twice in different places is kept."
+    },
+    {
+      "heading": "What gets removed and what stays",
+      "body": "Removed: the `WEBVTT` header and its metadata lines, cue identifiers, timestamps, cue settings (`align:start position:0%`), `NOTE`, `STYLE` and `REGION` blocks, word-timing tags and, by default, formatting tags.\n\nKept: every word of dialogue, sound descriptions written as text (such as `[music]`), and speaker names from `<v>` voice tags, written as `Name:` unless you turn that off.\n\nLine breaks are normalised: Windows and old Mac line endings become standard line breaks, and empty caption lines are dropped."
+    },
+    {
+      "heading": "Auto-captions still need a human pass",
+      "body": "Speech recognition rarely adds punctuation or capital letters reliably, and it mishears names and technical terms. After extracting the text:\n\n- Read it once against the video for misheard words.\n- Add sentence punctuation before using **Join lines into paragraphs**, or the paragraphs will run long.\n- If you want subtitles rather than a transcript, convert the cleaned captions with [VTT to SRT](/vtt-to-srt/) and fix timing in the [editor](/subtitle-editor/).\n\nThe guide on [extracting a transcript from subtitles](/guides/extract-transcript-from-subtitles/) walks through the whole clean-up."
+    }
+  ],
+  "limitations": [
+    "Duplicate removal targets exact consecutive repeats; captions that rephrase while scrolling may leave partial overlaps.",
+    "Automatic captions often lack punctuation, so joined paragraphs can be long until you add full stops.",
+    "Timestamps are not included. Keep the original VTT if you need timing later.",
+    "One file at a time, up to 10 MB, in a current browser with JavaScript enabled."
+  ],
+  "faq": [
+    { "q": "Is the caption file uploaded?", "a": "No. Everything happens in your browser tab; the captions are never sent anywhere." },
+    { "q": "Why does my text have every line twice?", "a": "That is how rolling captions are stored. Turn on **Remove rolling-caption duplicates** and each line will appear once." },
+    { "q": "Can it also handle hand-made VTT files?", "a": "Yes. Turn off duplicate removal for those; it rarely changes anything, but it makes sure intentional repeats are kept." },
+    { "q": "What happens to speaker names?", "a": "Voice tags such as `<v Mai>` become `Mai:` at the start of the line. Untick **Keep speaker names** to drop them." },
+    { "q": "Can I get the text from an SRT file instead?", "a": "Use [SRT to TXT](/srt-to-txt/), which has the same layout options. For transcripts with inline stamps like `[00:01:02]`, use [Remove Timestamps](/remove-timestamps/)." }
+  ]
+}
