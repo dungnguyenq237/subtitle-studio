@@ -79,3 +79,16 @@ for(const width of [390,1280])test(`delayed font keeps the ${width}px hero stabl
  console.log('[performance:delayed-font]',{cls});
  expect(cls).toBeLessThanOrEqual(.02);
 });
+
+test('delay guide calculates the signed offset and rejects invalid times', async ({ page }) => {
+  await page.goto(base + 'subtitle-delay.html?lang=en');
+  const result = page.locator('#offset-form output');
+  await expect(result).toBeVisible();
+  await expect(result).toHaveText('-2');
+  await page.locator('#desired-time').fill('00:00:06,125');
+  await expect(result).toHaveText('0.125');
+  await page.locator('#current-time').fill('00:61:00.000');
+  await expect(result).toHaveText('Invalid timestamp value.');
+  await page.locator('#current-time').fill('25:00:00.000');
+  await expect(result).toHaveText('Choose an offset between -86400 and 86400 seconds.');
+});

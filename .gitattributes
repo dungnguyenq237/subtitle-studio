@@ -1,0 +1,3 @@
+assets/examples/*.srt text eol=lf
+assets/examples/*.vtt text eol=lf
+ads.txt text eol=lf

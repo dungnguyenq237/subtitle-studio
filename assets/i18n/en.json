@@ -380,7 +380,7 @@
   "k378": "WAITING FOR SOURCE",
   "k379": "Warm hug",
   "k380": "We check for overlapping cues and lines over 42 characters.",
-  "k381": "We currently run no analytics or advertising scripts, and the application does not set tracking cookies or save your input in browser storage. Advertising is disabled. If advertising is introduced, we will update this notice and provide the applicable privacy choices before enabling it. Uploaded text and generated content will not be passed as advertising targeting data.",
+  "k381": "We currently run no analytics or advertising scripts, and the application does not set tracking cookies or save your input in browser storage. Advertising is disabled. If advertising is introduced, we will update this notice and provide the applicable privacy choices before enabling it. Subtitle text and generated content will not be passed as advertising targeting data.",
   "k382": "We'll bring the paper.",
   "k383": "WebVTT / .vtt",
   "k384": "WebVTT NOTE, STYLE and REGION blocks are omitted. Positioning settings after a timing line, such as line or position values, are omitted with a warning. Original cue identifiers are replaced by sequential numbers. Consequently, converting to SRT and back is not a lossless backup of a fully styled WebVTT document.",
@@ -443,5 +443,6 @@
   "k441": "↗",
   "k442": "−",
   "k443": "−2",
-  "k444": "Answer key"
+  "k444": "Answer key",
+  "preferences": "Your browser saves your language and theme locally. Clear site data to remove these preferences."
 }
