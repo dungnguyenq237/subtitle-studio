@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "title": "Convertir SRT a SBV: SubRip a SubViewer de YouTube",
+    "description": "Convierte subtítulos SRT al formato SBV que usa YouTube Studio. Quita números de entrada y etiquetas y escribe rangos de tiempo SBV. Privado, en tu navegador."
+  },
+  "h1": "Convertir SRT a SBV",
+  "intro": "Convierte un archivo SubRip `.srt` en un archivo SubViewer `.sbv`, el formato de subtítulos simple que YouTube Studio lee y escribe. Los números de entrada y las etiquetas de formato se eliminan porque SBV no los admite.",
+  "ui": {
+    "options": "Opciones",
+    "lineEnding": "Finales de línea",
+    "lineEndingHint": "Los finales de línea estándar sirven para YouTube. Usa Windows (CRLF) solo si otra herramienta lo exige.",
+    "lineEndingLf": "Estándar (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Antes y después",
+    "previewNote": "Las primeras líneas de tu archivo SRT junto a las primeras líneas del resultado SBV.",
+    "wrongFormatTitle": "Esto no es un archivo SRT",
+    "wrongFormat": "El texto parece {detected}, no {expected}. Se convirtió a SBV de todos modos, así que revisa el resultado.",
+    "suggestTool": "Una opción más adecuada para este archivo:",
+    "defaultFilename": "captions",
+    "sampleName": "bike-repair-tip.srt",
+    "sample": "1\n00:00:00,000 --> 00:00:02,800\nQuick tip before we start.\n\n2\n00:00:03,100 --> 00:00:06,450\nIf the chain slips, check the <i>rear derailleur</i>\nbefore buying new parts.\n\n3\n00:00:06,900 --> 00:00:10,200\nA quarter turn on the barrel adjuster\nis often all it needs.\n\n4\n00:00:10,600 --> 00:00:13,900\n<b>Mẹo nhỏ:</b> vặn nhẹ từng chút một.\n"
+  },
+  "steps": [
+    {
+      "title": "Añade el archivo SRT",
+      "body": "Suelta el archivo `.srt`, elígelo o pega el texto SRT."
+    },
+    {
+      "title": "Revisa los avisos",
+      "body": "La cursiva, la negrita y otras etiquetas no se pueden guardar en SBV. Si tu archivo las usa, un aviso indica cuántas entradas se ven afectadas."
+    },
+    {
+      "title": "Comprueba la vista previa",
+      "body": "Cada entrada empieza ahora con una única línea de tiempo `inicio,fin`, sin número."
+    },
+    {
+      "title": "Descarga y sube",
+      "body": "Guarda el archivo `.sbv` y súbelo en YouTube Studio, en Subtítulos, eligiendo la opción de subir un archivo con tiempos."
+    }
+  ],
+  "example": {
+    "intro": "Desaparece la línea del número de secuencia, los tiempos de inicio y fin se unen con una coma usando horas de un dígito y un punto antes de los milisegundos, y se eliminan las etiquetas.",
+    "inputLabel": "Entrada SRT",
+    "input": "1\n00:00:00,000 --> 00:00:02,800\nQuick tip before we start.\n\n2\n00:00:03,100 --> 00:00:06,450\nIf the chain slips, check the <i>rear derailleur</i>\nbefore buying new parts.",
+    "outputLabel": "Salida SBV",
+    "output": "0:00:00.000,0:00:02.800\nQuick tip before we start.\n\n0:00:03.100,0:00:06.450\nIf the chain slips, check the rear derailleur\nbefore buying new parts."
+  },
+  "sections": [
+    {
+      "heading": "¿Realmente necesitas SBV?",
+      "body": "YouTube Studio acepta directamente SRT, WebVTT y varios formatos más, así que para una subida normal a menudo puedes omitir esta conversión. SBV sigue siendo útil cuando:\n\n- Un flujo de trabajo o un compañero espera el mismo formato que exporta YouTube, para comparar o combinar archivos línea a línea.\n- Usas una herramienta creada en torno a las exportaciones SBV de YouTube.\n- Quieres subtítulos sin ningún marcado, porque YouTube muestra las etiquetas de formato de forma irregular.\n\nLa guía [añadir subtítulos a YouTube](/guides/add-subtitles-to-youtube/) compara las opciones de subida."
+    },
+    {
+      "heading": "Qué cambia en la conversión",
+      "body": "- **Se eliminan los números de entrada.** SBV identifica los subtítulos solo por su posición y su tiempo.\n- **Se reescriben las líneas de tiempo.** `00:00:03,100 --> 00:00:06,450` pasa a `0:00:03.100,0:00:06.450`. Se conserva la precisión de milisegundos.\n- **Se elimina el formato.** SBV no tiene etiquetas, así que `<i>`, `<b>`, `<u>` y `<font>` se quitan y se conserva su texto. Los códigos de posición como `{\\an8}` también se eliminan.\n- **Los saltos de línea dentro de una entrada se conservan.** YouTube los muestra como líneas de subtítulo separadas.\n\nLas entradas se escriben en orden temporal. Si tu archivo SRT tenía entradas desordenadas, la salida se ordena."
+    },
+    {
+      "heading": "Antes de subir a YouTube",
+      "body": "La visualización de subtítulos de YouTube tiene sus propios límites. Unas pocas comprobaciones ahorran una ronda de correcciones:\n\n- Mantén las líneas cortas; unos 42 caracteres por línea se leen cómodamente en móviles.\n- Evita más de dos líneas por subtítulo.\n- Asegúrate de que ningún subtítulo dure menos de un segundo aproximadamente.\n\nEl [control de calidad de subtítulos](/es/subtitle-quality-checker/) señala líneas largas, velocidades de lectura altas y subtítulos solapados antes de subirlos."
+    }
+  ],
+  "limitations": [
+    "La cursiva, la negrita, el subrayado, los colores y el posicionamiento se eliminan porque SBV no puede guardarlos; un aviso indica cuántas entradas se vieron afectadas.",
+    "No se representan las voces de los hablantes ni los identificadores; las etiquetas de hablante escritas en el texto se conservan.",
+    "Un archivo a la vez, de hasta 10 MB, en un navegador actual con JavaScript activado."
+  ],
+  "faq": [
+    {
+      "q": "¿Se sube mi archivo para convertirlo?",
+      "a": "No. El archivo SBV se crea en tu navegador. No se envía nada a este sitio ni a YouTube hasta que lo subas tú."
+    },
+    {
+      "q": "¿Por qué desaparecieron mis cursivas?",
+      "a": "SBV es texto plano y no tiene forma de marcar cursivas. Las palabras se conservan; las etiquetas se eliminan y se notifican."
+    },
+    {
+      "q": "¿Puedo subir SRT a YouTube directamente?",
+      "a": "Sí. YouTube Studio acepta SRT directamente. Convierte a SBV solo si tu flujo de trabajo necesita específicamente el formato SBV."
+    },
+    {
+      "q": "¿Funcionan los vídeos largos de más de una hora?",
+      "a": "Sí. SBV escribe las horas con un solo dígito, lo que cubre vídeos de hasta diez horas."
+    },
+    {
+      "q": "¿Cómo convierto un archivo SBV de nuevo a SRT?",
+      "a": "Usa el [conversor de SBV a SRT](/es/sbv-to-srt/)."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Convertir TTML a SRT: subtítulos DFXP y XML a SRT",
+    "description": "Convierte archivos de subtítulos TTML o DFXP (XML) a SRT. Lee tiempos begin/end y de desplazamiento, saltos <br/> y cursivas; informa de estilos y regiones perdidos."
+  },
+  "h1": "Convertir TTML / DFXP a SRT",
+  "intro": "Convierte archivos de subtítulos Timed Text basados en XML (`.ttml`, `.dfxp`, `.xml`), habituales en flujos de emisión y streaming, en subtítulos `.srt` simples que reproductores y editores aceptan en todas partes.",
+  "ui": {
+    "options": "Opciones",
+    "stripFormatting": "Quitar cursiva, negrita y subrayado",
+    "stripFormattingHint": "De forma predeterminada, los spans en cursiva y negrita pasan a <i> y <b>. Márcalo para obtener texto completamente plano.",
+    "voicePrefix": "Añadir nombres de hablante como etiquetas",
+    "voicePrefixHint": "Cuando el archivo identifica a los hablantes, los escribe como \"Nombre: \" antes del texto.",
+    "lineEnding": "Finales de línea",
+    "lineEndingHint": "Usa Windows (CRLF) solo para reproductores físicos antiguos o programas que lo exijan.",
+    "lineEndingLf": "Estándar (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Antes y después",
+    "previewNote": "El <body> de tu archivo TTML junto a las primeras líneas del resultado SRT.",
+    "wrongFormatTitle": "Esto no es un archivo TTML ni DFXP",
+    "wrongFormat": "El texto parece {detected}, no {expected}. Se convirtió a SRT de todos modos, así que revisa el resultado.",
+    "suggestTool": "Una opción más adecuada para este archivo:",
+    "defaultFilename": "captions",
+    "sampleName": "ferry-timetable.ttml",
+    "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<tt xmlns=\"http://www.w3.org/ns/ttml\" xmlns:tts=\"http://www.w3.org/ns/ttml#styling\" xml:lang=\"en\">\n  <head>\n    <styling>\n      <style xml:id=\"s1\" tts:color=\"white\" tts:fontFamily=\"proportionalSansSerif\"/>\n    </styling>\n    <layout>\n      <region xml:id=\"bottom\" tts:origin=\"10% 80%\" tts:extent=\"80% 15%\"/>\n    </layout>\n  </head>\n  <body>\n    <div>\n      <p xml:id=\"c1\" begin=\"00:00:01.000\" end=\"00:00:03.500\" region=\"bottom\" style=\"s1\">The ferry leaves every forty minutes.</p>\n      <p xml:id=\"c2\" begin=\"00:00:04.000\" end=\"00:00:07.250\" region=\"bottom\">Tickets are sold at the kiosk<br/>next to the pier.</p>\n      <p xml:id=\"c3\" begin=\"00:00:07.750\" end=\"00:00:10.000\" region=\"bottom\"><span tts:fontStyle=\"italic\">Last boat at 22:10.</span></p>\n      <p xml:id=\"c4\" begin=\"10.5s\" end=\"13s\" region=\"bottom\">Chuyến cuối lúc 22:10.</p>\n    </div>\n  </body>\n</tt>\n"
+  },
+  "steps": [
+    {
+      "title": "Añade el archivo TTML o DFXP",
+      "body": "Suelta un archivo de subtítulos `.ttml`, `.dfxp` o `.xml`, elígelo o pega el XML. El archivo se reconoce por su contenido, no solo por su extensión."
+    },
+    {
+      "title": "Elige las opciones de formato",
+      "body": "Los spans de cursiva, negrita y subrayado se conservan como etiquetas SRT de forma predeterminada. Marca la opción para quitarlos y obtener texto plano."
+    },
+    {
+      "title": "Comprueba qué se descartó",
+      "body": "Las regiones, los colores, las fuentes y otros estilos TTML no se pueden guardar en SRT. Los avisos los enumeran con recuentos, junto con los párrafos que no se pudieron leer."
+    },
+    {
+      "title": "Descarga el archivo .srt",
+      "body": "Cada párrafo con tiempo pasa a ser una entrada SRT numerada."
+    }
+  ],
+  "example": {
+    "intro": "Cada `<p>` con `begin` y `end` pasa a ser una entrada. `<br/>` se convierte en un salto de línea y un `<span>` en cursiva pasa a `<i>`. También se convierten tiempos de desplazamiento como `10.5s`.",
+    "inputLabel": "Entrada TTML",
+    "input": "<body>\n  <div>\n    <p begin=\"00:00:04.000\" end=\"00:00:07.250\" region=\"bottom\">Tickets are sold at the kiosk<br/>next to the pier.</p>\n    <p begin=\"00:00:07.750\" end=\"00:00:10.000\"><span tts:fontStyle=\"italic\">Last boat at 22:10.</span></p>\n    <p begin=\"10.5s\" end=\"13s\">Chuyến cuối lúc 22:10.</p>\n  </div>\n</body>",
+    "outputLabel": "Salida SRT",
+    "output": "1\n00:00:04,000 --> 00:00:07,250\nTickets are sold at the kiosk\nnext to the pier.\n\n2\n00:00:07,750 --> 00:00:10,000\n<i>Last boat at 22:10.</i>\n\n3\n00:00:10,500 --> 00:00:13,000\nChuyến cuối lúc 22:10."
+  },
+  "sections": [
+    {
+      "heading": "TTML, DFXP y sus parientes",
+      "body": "**TTML** (Timed Text Markup Language) es un estándar del W3C para subtítulos escritos en XML. **DFXP** (Distribution Format Exchange Profile) es el nombre de uno de los primeros perfiles de TTML, y muchas herramientas aún exportan archivos `.dfxp`; estructuralmente son el mismo tipo de documento, y esta herramienta lee ambos.\n\nEs probable que encuentres TTML cuando los subtítulos vengan de sistemas de emisión, exportaciones de plataformas de streaming, proveedores profesionales de subtitulado o reproductores de vídeo de la era Flash. Perfiles del sector como SMPTE-TT, EBU-TT e IMSC también se basan en TTML; su tiempo y su texto se convierten del mismo modo, mientras que los metadatos específicos del perfil se descartan."
+    },
+    {
+      "heading": "Cómo se lee el tiempo",
+      "body": "TTML permite varias formas de expresar el tiempo, y los archivos reales las mezclan:\n\n- **Hora de reloj**: `begin=\"00:00:04.000\"` o `00:00:04.25`.\n- **Tiempo de desplazamiento**: `begin=\"10.5s\"`, `\"1500ms\"` o `\"2m\"`.\n- **Duración** en lugar de hora de fin: `begin=\"4s\" dur=\"3.25s\"`.\n- **Fotogramas y ticks**: `00:00:04:12` (fotogramas) o `\"40000000t\"` (ticks), interpretados con la tasa de fotogramas o de ticks declarada en el elemento `<tt>`.\n\nTodos los resultados se redondean a milisegundos enteros, que es la precisión de SRT. Si el tiempo de un párrafo no se puede leer, se omite y se enumera en los avisos en lugar de adivinarlo."
+    },
+    {
+      "heading": "Qué conserva SRT y qué no puede",
+      "body": "Se conserva: el texto, los saltos de línea de `<br/>`, el tiempo, y la cursiva, la negrita y el subrayado de `tts:fontStyle`, `tts:fontWeight` y `tts:textDecoration`.\n\nSe elimina y se notifica:\n\n- **Regiones y posicionamiento** (`tts:origin`, `tts:extent`, `tts:textAlign`). Los subtítulos colocados arriba en TTML aparecen abajo en la mayoría de reproductores SRT.\n- **Colores, fuentes y fondos** de elementos `<style>` y atributos `tts:` en línea.\n- **Metadatos** en `<head>`, como títulos, agentes y avisos de copyright.\n- **Identificadores de elemento** (`xml:id`); las entradas SRT se renumeran desde 1.\n\nSi los subtítulos van a un reproductor web, convertir a [WebVTT](/es/subtitle-converter/) conserva más información de posicionamiento. Para archivos que no se abren en absoluto, consulta [solución de problemas de formatos de subtítulos no compatibles](/guides/troubleshoot-unsupported-subtitle-formats/)."
+    }
+  ],
+  "limitations": [
+    "Las regiones, los colores, las fuentes y otros estilos TTML se eliminan; el informe de pérdidas enumera cada tipo.",
+    "Los estilos animados (`<set>`) y el tiempo anidado más allá de los párrafos y sus padres se simplifican a una entrada por párrafo.",
+    "Los subtítulos basados en imágenes (perfiles que hacen referencia a imágenes PNG) no contienen texto y no se pueden convertir.",
+    "Un archivo a la vez, de hasta 10 MB, en un navegador actual con JavaScript activado."
+  ],
+  "faq": [
+    {
+      "q": "¿Se sube mi archivo TTML?",
+      "a": "No. El XML se analiza en tu navegador y los subtítulos se quedan en tu dispositivo."
+    },
+    {
+      "q": "¿Cuál es la diferencia entre TTML y DFXP?",
+      "a": "DFXP es un perfil temprano de TTML. Los archivos con cualquiera de las dos extensiones usan la misma estructura XML, y este conversor gestiona ambos."
+    },
+    {
+      "q": "Mi archivo termina en .xml. ¿Funcionará?",
+      "a": "Sí, si es un documento TTML (con un elemento raíz `<tt>`). El formato se detecta por el contenido."
+    },
+    {
+      "q": "¿Por qué algunos subtítulos están ahora abajo en lugar de arriba?",
+      "a": "SRT no tiene posicionamiento estándar, así que las regiones TTML se descartan. Los reproductores muestran cada entrada en su posición predeterminada."
+    },
+    {
+      "q": "¿Gestiona marcas de tiempo basadas en fotogramas?",
+      "a": "Sí. Los valores de fotogramas y ticks se convierten con la tasa de fotogramas y de ticks declarada en el archivo; si no se declara ninguna, se aplican los valores predeterminados de TTML."
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "title": "Control de calidad: velocidad de lectura y longitud de línea",
+    "description": "Revisa subtítulos: velocidad de lectura (CPS, PPM), líneas largas, exceso de líneas, entradas cortas o largas, huecos pequeños y solapamientos. Exporta CSV o JSON."
+  },
+  "h1": "Revisa la velocidad de lectura y el formato de los subtítulos",
+  "intro": "Mide caracteres por segundo, longitud de línea, duración, huecos y solapamientos de cada entrada según los umbrales que elijas. Haz clic en un problema para ir a la entrada y exporta el informe como CSV o JSON.",
+  "ui": {
+    "thresholdsTitle": "Umbrales",
+    "presetLabel": "Preajuste",
+    "presetHint": "Los preajustes son pautas editoriales habituales, no las reglas de una plataforma concreta.",
+    "preset.general": "General (17 CPS / 42 CPL)",
+    "preset.children": "Infantil / más lento (13 CPS / 37 CPL)",
+    "preset.fast": "Ritmo rápido (20 CPS)",
+    "preset.custom": "Personalizado",
+    "presetApplied": "Umbrales ajustados a {name}.",
+    "th.maxCps": "Máximo de caracteres por segundo",
+    "th.maxCpl": "Máximo de caracteres por línea",
+    "th.maxLines": "Máximo de líneas por entrada",
+    "th.minDurationMs": "Duración mínima (ms)",
+    "th.maxDurationMs": "Duración máxima (ms)",
+    "th.minGapMs": "Hueco mínimo entre entradas (ms)",
+    "th.maxWpm": "Máximo de palabras por minuto",
+    "restoreDefaults": "Restaurar valores predeterminados",
+    "thresholdNote": "Los límites adecuados dependen del idioma, el público y la plataforma. El recuento de caracteres significa algo distinto en chino, japonés o coreano que en español, y los niños o quienes aprenden un idioma necesitan subtítulos más lentos. Si entregas a una plataforma, usa los límites de su guía de estilo. Los umbrales se guardan solo en este navegador.",
+    "summaryTitle": "Resumen",
+    "stat.totalCues": "Entradas",
+    "stat.totalDuration": "Duración total",
+    "stat.averageDuration": "Duración media",
+    "stat.longest": "Entrada más larga",
+    "stat.shortest": "Entrada más corta",
+    "stat.averageCps": "CPS medio",
+    "stat.maxCps": "CPS más alto",
+    "stat.averageWpm": "PPM medio",
+    "stat.maxLineLength": "Línea más larga (caracteres)",
+    "stat.maxLines": "Máximo de líneas en una entrada",
+    "stat.overlaps": "Solapamientos",
+    "stat.emptyCues": "Entradas vacías",
+    "overGuideline": "Por encima del límite",
+    "cueDuration": "#{cue} · {duration}",
+    "parseWarnings": "Algunas partes del archivo necesitaron corrección al leerlo",
+    "suggestionsTitle": "Sugerencias de accesibilidad",
+    "suggest.speakers": "No se encontraron etiquetas de hablante. Cuando un hablante está fuera de pantalla o es difícil de identificar, las personas sordas o con dificultades auditivas necesitan una etiqueta como “ANNA:” o “[Anna]”.",
+    "suggest.speakerDashes": "Se usan guiones de diálogo, pero no nombres de hablante. Los guiones sirven cuando ambos hablantes se ven. Añade nombres cuando un hablante esté fuera de pantalla.",
+    "suggest.sounds": "No se encontraron descripciones de sonidos, como [door slams] o ♪. En subtítulos para personas sordas o con dificultades auditivas (SDH), describe los sonidos y la música que importan para la historia.",
+    "suggest.speed": "{count} entradas ({percent}%) superan {limit} CPS. Acorta el texto o dales más tiempo aprovechando los huecos que las rodean.",
+    "suggest.lineBreaks": "Algunas entradas tienen líneas de más de {cpl} caracteres o más de {lines} líneas. Divide las líneas en límites naturales de frase para que cada línea se lea como una unidad.",
+    "suggest.short": "{count} entradas duran menos que la duración mínima. Las entradas muy breves pasan antes de que los espectadores puedan leerlas, aunque el texto sea corto.",
+    "suggest.gaps": "Algunas entradas se tocan o se solapan. Un pequeño hueco entre entradas ayuda a los espectadores a notar que el subtítulo ha cambiado.",
+    "suggest.caps": "{count} entradas están escritas sobre todo en mayúsculas. Los pasajes largos en mayúsculas son más difíciles de leer. Reserva las mayúsculas para etiquetas de hablante o énfasis breve.",
+    "suggest.none": "No se encontraron carencias de accesibilidad evidentes. Aun así, mira los subtítulos con el vídeo para comprobar el tiempo y el significado.",
+    "exportLabel": "Exportar informe:",
+    "exportCsv": "CSV",
+    "exportJson": "JSON",
+    "problemsTitle": "Entradas con problemas",
+    "filterLabel": "Mostrar",
+    "filterAllPlain": "Todos los problemas",
+    "filterAll": "Todos los problemas ({count})",
+    "problemCount": "{count} problemas. Selecciona uno para resaltar la entrada en la tabla.",
+    "noProblems": "Ninguna entrada supera los umbrales actuales.",
+    "moreProblems": "+{count} más. Filtra por tipo o exporta el CSV para verlos todos.",
+    "cueNumber": "Entrada {cue}",
+    "severity.info": "Nota",
+    "severity.warning": "Aviso",
+    "severity.error": "Error",
+    "kind.cps": "Velocidad de lectura",
+    "kind.cpl": "Longitud de línea",
+    "kind.lines": "Demasiadas líneas",
+    "kind.short": "Demasiado corta",
+    "kind.long": "Demasiado larga",
+    "kind.gap": "Hueco pequeño",
+    "kind.overlap": "Solapamiento",
+    "kind.empty": "Entrada vacía",
+    "kind.wpm": "Palabras por minuto",
+    "kind.unordered": "Fuera de orden",
+    "issueMsg.cps": "{value} caracteres por segundo (límite {limit})",
+    "issueMsg.cpl": "línea de {value} caracteres (límite {limit})",
+    "issueMsg.lines": "{value} líneas (límite {limit})",
+    "issueMsg.short": "se muestra {value} (mínimo {limit})",
+    "issueMsg.long": "se muestra {value} (máximo {limit})",
+    "issueMsg.gap": "{value} tras la entrada anterior (mínimo {limit})",
+    "issueMsg.overlap": "se solapa con la entrada anterior en {value}",
+    "issueMsg.empty": "la entrada tiene tiempo pero no texto",
+    "issueMsg.wpm": "{value} palabras por minuto (límite {limit})",
+    "issueMsg.unordered": "empieza antes que la entrada anterior",
+    "tableCaption": "Entradas con tipos de problema",
+    "issuesColumn": "Problemas",
+    "cueOk": "OK",
+    "tableRange": "Entradas {from}–{to} de {total}",
+    "prevCues": "Entradas anteriores",
+    "nextCues": "Entradas siguientes",
+    "selectedCue": "Entrada {cue} en {start}: {count} problemas.",
+    "statusIssues": "{count} problemas en {cues} de {total} entradas.",
+    "statusClean": "Las {total} entradas están dentro de los umbrales actuales.",
+    "statusExported": "Informe descargado.",
+    "noCues": "No se encontraron entradas de subtítulos en este archivo.",
+    "csvColumns": "cue,start,end,duration_ms,type,severity,value,limit,message"
+  },
+  "steps": [
+    {
+      "title": "Carga los subtítulos",
+      "body": "Suelta un archivo de subtítulos, pega texto o carga el archivo de ejemplo. No se sube nada."
+    },
+    {
+      "title": "Elige los umbrales",
+      "body": "Empieza con un preajuste o introduce tus propios límites de velocidad de lectura, longitud de línea, número de líneas, duración y huecos."
+    },
+    {
+      "title": "Revisa las entradas con problemas",
+      "body": "Filtra la lista por tipo de problema y selecciona un elemento para resaltar esa entrada en la tabla."
+    },
+    {
+      "title": "Exporta y corrige",
+      "body": "Descarga el informe como CSV o JSON y luego corrige las entradas en el [Editor de subtítulos](/es/subtitle-editor/)."
+    }
+  ],
+  "example": {
+    "intro": "Esta entrada tiene 40 caracteres (con espacios y puntuación) y se muestra durante 2 segundos, es decir, 20 caracteres por segundo. Eso está muy por encima de una pauta de 17 CPS.",
+    "inputLabel": "Entrada",
+    "input": "7\n00:00:18,600 --> 00:00:20,600\nFour for the small, seven for the large.",
+    "outputLabel": "Fila del informe (CSV)",
+    "output": "cue,start,end,duration_ms,type,severity,value,limit,message\n7,\"00:00:18,600\",\"00:00:20,600\",2000,cps,warning,20,17,20 characters per second (limit 17)"
+  },
+  "sections": [
+    {
+      "heading": "Cómo se calculan los caracteres por segundo",
+      "body": "Los caracteres por segundo (CPS) son el número de caracteres que el espectador tiene que leer dividido entre el tiempo que la entrada está en pantalla.\n\n1. Se quitan las etiquetas de formato como `<i>`, para contar solo el texto visible.\n2. Se cuentan los caracteres restantes. Letras, dígitos, espacios y signos de puntuación cuentan. Los saltos de línea no.\n3. Se divide entre la duración en segundos (hora de fin menos hora de inicio).\n\nEjemplo práctico: “Four for the small, seven for the large.” tiene 40 caracteres. Mostrada de 00:00:18.600 a 00:00:20.600 (2,0 segundos), va a 40 ÷ 2,0 = **20 CPS**. Para quedar por debajo de 17 CPS, la entrada necesita unos 2,4 segundos, o un texto más corto como “Four small, seven large.” (24 caracteres, 12 CPS).\n\nLas palabras por minuto (PPM) son una medida más aproximada basada en el número de palabras. El CPS suele ser más fiable porque la longitud de las palabras varía mucho."
+    },
+    {
+      "heading": "Por qué 17 CPS y 42 caracteres por línea son pautas habituales",
+      "body": "Estos números son reglas generales muy usadas en las guías de estilo de subtitulado, no estándares universales.\n\n- **Unos 42 caracteres por línea** vienen del ancho de pantalla. Con un tamaño de fuente legible, aproximadamente esa cantidad de caracteres latinos cabe a lo ancho de un encuadre 16:9 dentro de los márgenes de seguridad. Dos líneas es el máximo habitual, para que el subtítulo no tape la imagen.\n- **Unos 15–17 CPS para adultos, menos para niños** refleja la velocidad a la que la mayoría de espectadores puede leer sin dejar de mirar la imagen. A veces se aceptan límites más rápidos (alrededor de 20 CPS) en contenido adulto de ritmo rápido donde recortar palabras haría perder significado.\n- **La duración mínima (unos 5/6 de segundo) y un pequeño hueco (unos 2 fotogramas)** ayudan a los espectadores a notar que ha aparecido un subtítulo nuevo.\n\nLas plataformas, las cadenas y los festivales publican sus propios límites, y varían según el idioma. El chino, el japonés y el coreano usan recuentos de caracteres mucho más bajos, porque cada carácter lleva más información. Usa los preajustes como punto de partida e introduce los límites de la guía de estilo de tu cliente cuando la tengas."
+    },
+    {
+      "heading": "Accesibilidad más allá de la velocidad de lectura",
+      "body": "Un tiempo legible es solo una parte de los subtítulos accesibles. Los subtítulos para personas sordas o con dificultades auditivas (SDH) también identifican a los hablantes fuera de pantalla y describen sonidos importantes, como un teléfono que suena, música o una puerta que se cierra de golpe. El panel de sugerencias comprueba estas señales y señala patrones como pasajes largos en mayúsculas. No puede saber si una descripción de sonido es exacta o necesaria, así que mira el resultado con el vídeo. La guía sobre [crear subtítulos accesibles](/guides/create-accessible-captions/) lo explica con más detalle."
+    }
+  ],
+  "limitations": [
+    "El recuento de caracteres sigue el texto tal como está escrito. Para chino, japonés, coreano y otras escrituras, usa límites de una guía de estilo de ese idioma.",
+    "El control mide números. No juzga la calidad de la traducción, el tiempo respecto al habla ni si los saltos de línea caen en frases naturales.",
+    "Las sugerencias de accesibilidad son comprobaciones de patrones (etiquetas de hablante, descripciones de sonido entre corchetes, mayúsculas). Son avisos para revisar, no una auditoría de cumplimiento.",
+    "El navegador no acepta archivos de más de 10 MB."
+  ],
+  "faq": [
+    {
+      "q": "¿Cuál es un buen límite de caracteres por segundo?",
+      "a": "Muchas guías de estilo usan unos 15–17 CPS para espectadores adultos y 12–13 CPS para niños. El contenido adulto de ritmo rápido a veces permite unos 20. Usa el límite que especifique tu plataforma o cliente cuando lo haya."
+    },
+    {
+      "q": "¿Se cuentan los espacios y la puntuación?",
+      "a": "Sí. Los espacios y la puntuación requieren tiempo de lectura, así que se incluyen. Las etiquetas de formato como `<i>` y los saltos de línea no se cuentan."
+    },
+    {
+      "q": "¿Por qué mis subtítulos en japonés o chino aparecen marcados por todas partes?",
+      "a": "Los umbrales predeterminados están pensados para idiomas escritos con el alfabeto latino. Cada carácter CJK lleva más información, así que las pautas para esos idiomas usan límites mucho más bajos. Introduce los límites de una guía de estilo de tu idioma."
+    },
+    {
+      "q": "¿Una entrada marcada es un error?",
+      "a": "No necesariamente. Una exclamación breve o un intercambio rápido puede ser aceptable en contexto. El control muestra dónde mirar; tú decides qué cambiar."
+    },
+    {
+      "q": "¿Puedo abrir el informe en una hoja de cálculo?",
+      "a": "Sí. La exportación CSV se abre en Excel, LibreOffice y Google Sheets. Las celdas que empiezan con caracteres como `=` se escapan para que no puedan ejecutarse como fórmulas."
+    },
+    {
+      "q": "¿Se guardan mis ajustes de umbrales en algún sitio?",
+      "a": "Solo en el almacenamiento local de este navegador, para que sigan ahí la próxima vez. El texto de tus subtítulos no se guarda."
+    }
+  ]
+}

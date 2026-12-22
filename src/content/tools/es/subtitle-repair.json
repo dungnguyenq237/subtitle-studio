@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "title": "Reparar subtítulos: arregla archivos SRT y VTT dañados",
+    "description": "Encuentra y corrige numeración, puntuación de marcas de tiempo, duplicados, entradas vacías y solapamientos. Revisa cada cambio, deshaz y descarga el resultado."
+  },
+  "h1": "Reparar archivos de subtítulos dañados",
+  "intro": "Carga un archivo SRT, WebVTT u otro de subtítulos para ver los problemas que impiden que los reproductores lo lean. Las correcciones seguras vienen preseleccionadas. Todo lo que cambia el significado espera tu decisión, y puedes revisar cada cambio antes de descargar.",
+  "ui": {
+    "issuesTitle": "Problemas encontrados",
+    "summary": "{count} problemas: {safe} se pueden corregir automáticamente, {judgment} requieren tu criterio.",
+    "clean": "No se encontraron problemas de estructura. El archivo debería cargarse en la mayoría de reproductores.",
+    "safeTitle": "Correcciones automáticas seguras",
+    "safeHint": "Cambian solo el formato, no lo que leen los espectadores ni cuándo lo ven. Están seleccionadas por ti.",
+    "judgmentTitle": "Requiere tu criterio",
+    "judgmentHint": "Podrían cambiar el tiempo o eliminar texto. Nada de esto se aplica si no lo marcas. Lee la explicación y revisa antes las entradas.",
+    "neverDelete": "El texto nunca se elimina en silencio. Las entradas duplicadas o vacías solo se eliminan cuando marcas esa corrección, y la vista de cambios de abajo muestra exactamente qué líneas cambiaron.",
+    "apply": "Aplicar correcciones seleccionadas",
+    "resetFixes": "Deshacer todas las correcciones",
+    "reportLabel": "Informe de reparación:",
+    "reportTxt": "TXT",
+    "reportJson": "JSON",
+    "resultTitle": "Archivo reparado",
+    "diffTitle": "Cambios respecto al original",
+    "diffSummary": "{removed} líneas eliminadas, {added} líneas añadidas. Las líneas eliminadas llevan − y están tachadas; las añadidas llevan +.",
+    "diffRemoved": "Eliminado:",
+    "diffAdded": "Añadido:",
+    "diffNone": "El texto es idéntico al original.",
+    "diffSkipped": "{count} líneas sin cambios",
+    "diffTruncated": "Solo se muestran las primeras {count} líneas de cambios. Descarga el archivo para revisar el resto.",
+    "diffTooLarge": "Hay demasiados cambios para mostrarlos línea a línea. Descarga el archivo reparado y compáralo en un editor de texto.",
+    "issueCount": "{count} encontrados",
+    "whereCues": "Entradas {list}",
+    "whereLines": "Líneas {list}",
+    "appliedCount": "{count} correcciones aplicadas",
+    "remainingCount": "{count} pendientes",
+    "remainingTitle": "Aún requiere tu criterio",
+    "reviewNotice": "Revisa los cambios y reproduce el archivo con tu vídeo antes de publicarlo.",
+    "noneSelected": "Selecciona al menos una corrección para aplicar.",
+    "statusClean": "Se cargó {name}. No se encontraron problemas de estructura.",
+    "statusFound": "Se cargó {name}. Se encontraron {count} problemas.",
+    "statusApplied": "{count} correcciones aplicadas. Quedan {remaining} problemas.",
+    "statusUndone": "Se deshizo la última reparación.",
+    "statusReset": "Se deshicieron todas las correcciones. Se muestra el archivo original.",
+    "statusReport": "Se descargó el informe de reparación.",
+    "replacementHint": "El archivo contiene caracteres de sustitución (�), por lo que puede haberse leído con una codificación equivocada. Prueba primero el Corrector de codificación.",
+    "reportTitle": "Informe de reparación de Subtitle Studio",
+    "reportFile": "Archivo",
+    "reportDate": "Creado",
+    "reportApplied": "Correcciones aplicadas",
+    "reportRemaining": "Problemas pendientes",
+    "reportNone": "Ninguno",
+    "reportJudgment": "requiere criterio",
+    "reportNote": "Los números de entrada se refieren al orden de las entradas en el archivo. Este informe no incluye texto de subtítulos.",
+    "kind.missing-number": "Números de entrada ausentes",
+    "kind.duplicate-number": "Números duplicados o fuera de secuencia",
+    "kind.timing-punctuation": "Puntuación incorrecta en marcas de tiempo",
+    "kind.extra-whitespace": "Espacios y líneas en blanco de más",
+    "kind.duplicate-cue": "Entradas duplicadas",
+    "kind.empty-cue": "Entradas vacías",
+    "kind.unordered": "Entradas fuera de orden temporal",
+    "kind.malformed-timestamp": "Marcas de tiempo mal formadas",
+    "kind.overlap": "Entradas solapadas",
+    "kind.invalid-duration": "Hora de fin anterior a la de inicio",
+    "kind.too-short": "Entradas mostradas muy poco tiempo",
+    "kind.too-long": "Entradas mostradas demasiado tiempo",
+    "kind.mojibake": "Caracteres ilegibles (mojibake)",
+    "kind.broken-line-breaks": "Saltos de línea incorrectos",
+    "kindHelp.missing-number": "Los bloques SRT deben empezar con un número de secuencia. Algunos reproductores omiten los bloques que no lo tienen. Al corregir, todas las entradas se renumeran desde 1.",
+    "kindHelp.duplicate-number": "Los números repetidos u omitidos confunden a los analizadores estrictos. Renumerar no cambia el texto ni el tiempo.",
+    "kindHelp.timing-punctuation": "SRT usa una coma antes de los milisegundos (00:01:05,250). Un punto, o una marca de tiempo al estilo WebVTT dentro de un archivo SRT, puede hacer que los reproductores estrictos rechacen la entrada.",
+    "kindHelp.extra-whitespace": "Espacios finales, espacios dobles y líneas en blanco de más dentro de una entrada. Las líneas en blanco de más pueden dividir una entrada en dos.",
+    "kindHelp.duplicate-cue": "Entradas con el mismo texto y tiempo, a menudo por copiar y pegar o por unir archivos. Al corregir se conserva una copia. Comprueba que la repetición no fuera intencionada.",
+    "kindHelp.empty-cue": "Entradas con tiempo pero sin texto. No muestran nada, pero algunos reproductores y plataformas las rechazan. Al corregir se eliminan.",
+    "kindHelp.unordered": "Las entradas no están en orden de hora de inicio. Muchos reproductores leen las entradas en orden, así que las posteriores pueden no aparecer nunca. Al corregir se ordena por hora de inicio, lo que también cambia los números de entrada.",
+    "kindHelp.malformed-timestamp": "Una línea de tiempo no se pudo leer con exactitud, por ejemplo por falta de flecha o un número incorrecto de dígitos. La reparación usa su mejor interpretación. Comprueba estas entradas con el vídeo.",
+    "kindHelp.overlap": "Una entrada empieza antes de que termine la anterior. Puede ser intencionado con dos hablantes. Al corregir se acorta la entrada anterior para que ya no se solapen.",
+    "kindHelp.invalid-duration": "La hora de fin es igual o anterior a la de inicio, así que la entrada nunca se puede mostrar. Se desconoce el tiempo correcto. Comprueba la entrada con el vídeo tras corregir.",
+    "kindHelp.too-short": "Se muestra muy poco tiempo para poder leerla. Al corregir se alarga la hora de fin donde haya espacio antes de la siguiente entrada.",
+    "kindHelp.too-long": "Permanece en pantalla mucho después de que probablemente haya terminado el habla. Al corregir se acorta la hora de fin. Comprueba que no corte una línea larga.",
+    "kindHelp.mojibake": "Texto como “Ã©” o “Tiáº¿ng” donde deberían ir letras con acento. Suele significar que un archivo UTF-8 se leyó con una codificación equivocada y se volvió a guardar. La corrección revierte solo los patrones habituales.",
+    "kindHelp.broken-line-breaks": "Un salto de línea divide una palabra o frase donde no debería. Al corregir se unen las líneas. Comprueba que la longitud de línea siga siendo legible."
+  },
+  "steps": [
+    {
+      "title": "Carga el archivo de subtítulos",
+      "body": "Suelta el archivo, elígelo, pega el texto o prueba el archivo de ejemplo. El archivo se queda en tu navegador."
+    },
+    {
+      "title": "Revisa los problemas",
+      "body": "Las correcciones de formato seguras vienen preseleccionadas. Los problemas de **Requiere tu criterio** quedan sin marcar hasta que leas la explicación y decidas."
+    },
+    {
+      "title": "Aplica y compara",
+      "body": "Aplica las correcciones seleccionadas y luego revisa la vista de cambios. Usa **Deshacer** para retroceder una reparación cada vez."
+    },
+    {
+      "title": "Descarga",
+      "body": "Descarga el archivo reparado y, si necesitas un registro, el informe de reparación. Enumera los problemas aplicados y pendientes por número de entrada."
+    }
+  ],
+  "example": {
+    "intro": "Una entrada con un punto en la marca de tiempo, sin número de secuencia y con espacios de más, antes y después de las correcciones seguras:",
+    "inputLabel": "Entrada dañada",
+    "input": "1\n00:00:03,400 --> 00:00:05.900\nIt left early again.\n\n00:00:06,100 --> 00:00:08,000\nThen we walk   along the bridge.  ",
+    "outputLabel": "Salida reparada",
+    "output": "1\n00:00:03,400 --> 00:00:05,900\nIt left early again.\n\n2\n00:00:06,100 --> 00:00:08,000\nThen we walk along the bridge."
+  },
+  "sections": [
+    {
+      "heading": "Cómo se ve cada problema y por qué los reproductores lo rechazan",
+      "body": "Un archivo de subtítulos puede verse bien en un editor de texto y aun así fallar en un reproductor. La mayoría de reproductores usan analizadores estrictos que se detienen en el primer bloque que no pueden leer.\n\n- **Puntuación de las marcas de tiempo.** SRT espera `00:01:05,250`. Un punto (`00:01:05.250`) es el estilo WebVTT. Algunos reproductores SRT lo aceptan y otros descartan la entrada.\n- **Marcas de tiempo mal formadas.** Los minutos y segundos deben estar entre 00 y 59, y los milisegundos tienen tres dígitos. `00:01:65,250` no es una hora válida, y la falta de la flecha `-->` deja el bloque ilegible.\n- **Fin antes del inicio.** Una entrada necesita una duración positiva. Si el fin es anterior al inicio, la entrada nunca se puede mostrar. Intercambiar los dos tiempos es una suposición, así que comprueba la entrada con el vídeo.\n- **Líneas en blanco dentro de una entrada.** Una línea en blanco termina un bloque SRT, así que una línea en blanco suelta divide una entrada en dos y la segunda mitad no tiene tiempo.\n- **Numeración.** Muchos reproductores ignoran los números. Las herramientas estrictas y algunos editores rechazan archivos con números ausentes o duplicados."
+    },
+    {
+      "heading": "Por qué algunas correcciones requieren tu criterio",
+      "body": "Las correcciones de formato son seguras porque no cambian lo que leen los espectadores ni cuándo lo ven. Otros problemas tienen más de una respuesta correcta:\n\n- Dos entradas que se solapan pueden ser dos personas hablando a la vez.\n- Una entrada repetida puede ser una línea repetida a propósito.\n- Una entrada vacía puede ser un marcador de posición que alguien aún tiene que rellenar.\n- Una entrada mostrada muy poco tiempo puede ser un corte que necesita un tiempo nuevo, no solo una hora de fin más tardía.\n\nLa herramienta explica cada caso, muestra los números de entrada afectados y no cambia nada hasta que lo marcas. Para problemas de tiempo, reproduce el resultado con el vídeo, por ejemplo en el [Editor de subtítulos](/es/subtitle-editor/)."
+    },
+    {
+      "heading": "Después de la reparación",
+      "body": "Reparar corrige la estructura. No juzga la legibilidad. Ejecuta el [Control de calidad](/es/subtitle-quality-checker/) para encontrar entradas demasiado rápidas para leer, líneas demasiado largas y huecos demasiado cortos. Si todo el archivo va de forma constante adelantado o atrasado, usa [Sincronizar subtítulos](/es/subtitle-sync/). Si las propias letras salen ilegibles, usa el [Corrector de codificación](/es/subtitle-encoding-fixer/) antes de reparar."
+    }
+  ],
+  "limitations": [
+    "La reparación no puede conocer el tiempo correcto de una entrada con una marca de tiempo no válida o ilegible. Usa la interpretación más cercana, así que comprueba esas entradas con el vídeo.",
+    "La reparación de mojibake revierte el caso habitual de texto UTF-8 leído como Windows-1252 o Latin-1. Los caracteres ya guardados como `?` o `�` no se pueden recuperar.",
+    "Los estilos y el posicionamiento que admite el formato de origen se conservan cuando es posible, pero los archivos ASS con mucho estilo se reparan mejor en un editor ASS específico.",
+    "El navegador no acepta archivos de más de 10 MB."
+  ],
+  "faq": [
+    {
+      "q": "¿Borrará la reparación alguno de mis subtítulos?",
+      "a": "No, salvo que lo elijas. Las correcciones seguras solo cambian numeración, puntuación y espaciado. Eliminar entradas duplicadas o vacías aparece en **Requiere tu criterio**, queda sin marcar por defecto y se muestra en la vista de cambios."
+    },
+    {
+      "q": "Mi reproductor dice que el archivo SRT no es válido. ¿Por dónde empiezo?",
+      "a": "Carga el archivo aquí y aplica las correcciones seguras. La puntuación incorrecta de las marcas de tiempo, los números ausentes y las líneas en blanco sueltas dentro de las entradas son las causas más habituales. Si el texto se ve ilegible, corrige primero la codificación con el [Corrector de codificación](/es/subtitle-encoding-fixer/)."
+    },
+    {
+      "q": "¿Por qué las entradas solapadas no se corrigen automáticamente?",
+      "a": "Un solapamiento puede ser intencionado, por ejemplo cuando dos personas hablan a la vez. Acortar la entrada anterior solo es correcto cuando el solapamiento es un error, así que la herramienta deja esa decisión en tus manos."
+    },
+    {
+      "q": "¿Puedo deshacer una reparación?",
+      "a": "Sí. **Deshacer** retrocede una reparación aplicada cada vez, y **Deshacer todas las correcciones** vuelve al archivo original. El original nunca se modifica en tu dispositivo."
+    },
+    {
+      "q": "¿Qué contiene el informe de reparación?",
+      "a": "El nombre del archivo, la fecha y cada tipo de problema aplicado y pendiente con los números de entrada afectados. No incluye texto de subtítulos, así que puedes compartirlo con un compañero o cliente."
+    },
+    {
+      "q": "¿Funciona con archivos WebVTT y ASS?",
+      "a": "Sí. La detección y la reparación funcionan con cualquier formato que el sitio pueda leer. El archivo reparado se escribe de nuevo en el mismo formato cuando es posible."
+    }
+  ]
+}

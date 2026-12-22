@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Quitar marcas de tiempo de subtítulos y transcripciones",
+    "description": "Quita marcas de tiempo y números de entrada de archivos SRT, VTT y otros, o marcas [00:01:02] de transcripciones. Los números del diálogo se conservan. En local."
+  },
+  "h1": "Quitar marcas de tiempo de subtítulos y transcripciones",
+  "intro": "Pega un archivo de subtítulos o una transcripción con marcas de tiempo y recupera solo las palabras. Se eliminan las líneas de tiempo, los números de entrada y las marcas en línea como `[00:01:02]`; los números que forman parte de lo que dijo la gente se dejan intactos.",
+  "ui": {
+    "dropHint": "Archivos de subtítulos (SRT, VTT, ASS, SBV, TTML) o transcripciones con marcas de tiempo · hasta {size}",
+    "options": "Opciones",
+    "keepBlankLines": "Conservar líneas en blanco",
+    "keepBlankLinesHint": "Conserva las líneas vacías entre subtítulos o párrafos. Desactivado da una línea compacta por subtítulo.",
+    "stripFormatting": "Quitar etiquetas de formato",
+    "stripFormattingHint": "Elimina <i>, <b>, <font> y las etiquetas ASS {\\…} para que solo queden palabras simples.",
+    "previewTitle": "Antes y después",
+    "previewNote": "Las primeras líneas de tu texto con y sin marcas de tiempo.",
+    "nothingLeft": "No quedó texto tras quitar las marcas de tiempo. Comprueba que el archivo contenga diálogo.",
+    "detectedSubtitle": "Subtítulos {format}",
+    "detectedTranscript": "Transcripción",
+    "statLines": "{count} líneas",
+    "statRemoved": "{count} líneas eliminadas",
+    "statWords": "{count} palabras",
+    "defaultFilename": "transcript",
+    "sampleName": "small-town-radio-ep12.txt",
+    "sample": "[00:00:00] Host: Welcome to episode 12 of Small Town Radio.\n[00:00:06] Host: Today we talk about the 1998 flood and the bridge that survived it.\n[00:00:15] Guest: I was nine. We watched the water from the school roof for 3 days.\n\n[00:01:02] Host: How long did the cleanup take?\n[00:01:05] Guest: About four months. The bakery on 5th Street reopened first.\n[00:01:12] Guest: Tiệm bánh mì là nơi mở cửa lại đầu tiên.\n"
+  },
+  "steps": [
+    {
+      "title": "Añade texto o un archivo",
+      "body": "Suelta un archivo de subtítulos (SRT, VTT, ASS, SBV o TTML) o una transcripción exportada de una reunión, un pódcast o una aplicación de voz a texto. También puedes pegar el texto directamente."
+    },
+    {
+      "title": "Elige el formato de salida",
+      "body": "Conserva las líneas en blanco para mantener los espacios entre subtítulos o párrafos, o desactiva la opción para obtener texto compacto."
+    },
+    {
+      "title": "Compara antes y después",
+      "body": "La vista previa muestra el original junto al texto limpio, con el recuento de líneas restantes y eliminadas, para que confirmes que no falta nada importante."
+    },
+    {
+      "title": "Copia o descarga",
+      "body": "Copia el texto o guárdalo como archivo `.txt` en UTF-8."
+    }
+  ],
+  "example": {
+    "intro": "Las marcas de tiempo entre corchetes al principio de cada línea se eliminan. Las etiquetas de hablante y los números como 12, 1998 y 5th Street se quedan porque forman parte del contenido.",
+    "inputLabel": "Transcripción con marcas de tiempo",
+    "input": "[00:00:00] Host: Welcome to episode 12 of Small Town Radio.\n[00:00:06] Host: Today we talk about the 1998 flood.\n[00:01:05] Guest: The bakery on 5th Street reopened first.",
+    "outputLabel": "Texto limpio",
+    "output": "Host: Welcome to episode 12 of Small Town Radio.\nHost: Today we talk about the 1998 flood.\nGuest: The bakery on 5th Street reopened first."
+  },
+  "sections": [
+    {
+      "heading": "Qué marcas de tiempo se eliminan",
+      "body": "La herramienta reconoce dos tipos de entrada y trata cada uno de forma distinta.\n\n**Archivos de subtítulos.** En SRT, WebVTT, SBV, ASS y TTML el tiempo tiene un lugar fijo: el número de secuencia y la línea `-->` en SRT, la línea de tiempo y la cabecera en WebVTT, el rango de tiempo en SBV, los campos de cada línea `Dialogue:` en ASS y los atributos `begin`/`end` en TTML. Esas partes se eliminan y se conserva el texto del subtítulo.\n\n**Transcripciones.** Las exportaciones de grabadores de reuniones, herramientas de pódcast y servicios de voz a texto suelen poner una marca al inicio de cada línea o turno, por ejemplo:\n\n- `[00:01:02] Texto` o `(01:02) Texto`\n- `00:01:02 Hablante: Texto`\n- `01:02 - Texto`\n\nEstas marcas se eliminan dondequiera que introduzcan una línea."
+    },
+    {
+      "heading": "Los números del diálogo están protegidos",
+      "body": "Una búsqueda y sustitución ingenua que borre todos los números, o cualquier patrón `hh:mm:ss`, también destruye contenido: años, precios, direcciones, resultados y horas que la gente menciona (\"el último barco sale a las 22:10\"). Esta herramienta elimina una marca de tiempo solo donde actúa como tal, al inicio de una línea o como línea de tiempo de un subtítulo, y deja intactos los números en medio de una frase.\n\nAun así, echa siempre un vistazo a la vista previa de antes y después. Una transcripción en la que una línea empieza de verdad con una hora (\"10:30 es cuando abrimos\") puede parecer exactamente una marca."
+    },
+    {
+      "heading": "Cuándo usar esto en lugar de un conversor",
+      "body": "Usa **Quitar marcas de tiempo** cuando la entrada sea una transcripción con marcas escritas en el texto, o cuando no estés seguro del formato de un archivo y solo quieras las palabras.\n\nUsa [SRT a TXT](/es/srt-to-txt/) o [VTT a TXT](/es/vtt-to-txt/) cuando partas de un archivo de subtítulos propiamente dicho y quieras más control: unir líneas en párrafos, conservar o quitar nombres de hablante, o eliminar las líneas repetidas de los subtítulos automáticos. La guía [quitar marcas de tiempo de subtítulos](/guides/remove-timestamps-from-subtitles/) compara los enfoques."
+    }
+  ],
+  "limitations": [
+    "Una línea que empieza de verdad con una hora dicha (por ejemplo \"10:30 me viene bien\") puede confundirse con una marca; comprueba la vista previa.",
+    "Las marcas de tiempo en medio de una línea se conservan, para no eliminar horas que forman parte del diálogo.",
+    "Aquí no se combinan los duplicados de subtítulos automáticos progresivos; usa [VTT a TXT](/es/vtt-to-txt/) para ellos.",
+    "Un archivo a la vez, de hasta 10 MB, en un navegador actual con JavaScript activado."
+  ],
+  "faq": [
+    {
+      "q": "¿Se sube mi texto a algún sitio?",
+      "a": "No. Las marcas de tiempo se eliminan con código que se ejecuta en tu navegador; el texto nunca sale de tu dispositivo."
+    },
+    {
+      "q": "¿Borrará los números que forman parte del texto?",
+      "a": "No. Solo se eliminan las marcas al inicio de una línea y las líneas de tiempo de subtítulos. Los años, los precios y las horas mencionadas en una frase se quedan."
+    },
+    {
+      "q": "¿Funciona con transcripciones de Zoom, Teams o pódcast?",
+      "a": "Sí, siempre que las marcas de tiempo estén al inicio de cada línea o turno de hablante, que es como se organizan la mayoría de las exportaciones de transcripciones."
+    },
+    {
+      "q": "¿Qué pasa con los nombres de hablante?",
+      "a": "Se conservan. Solo se quita la marca de tiempo que va delante del nombre."
+    },
+    {
+      "q": "¿Puedo volver a poner las marcas de tiempo más adelante?",
+      "a": "No. La información de tiempo se descarta. Conserva tu archivo original por si vuelves a necesitar los tiempos."
+    }
+  ]
+}

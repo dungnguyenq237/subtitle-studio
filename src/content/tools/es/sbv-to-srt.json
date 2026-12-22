@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "title": "Convertir SBV a SRT: subtítulos de YouTube a SubRip",
+    "description": "Convierte archivos de subtítulos .sbv de YouTube a SRT. Reescribe los rangos de tiempo SBV separados por coma como marcas SRT y numera cada entrada. En local, sin subir nada."
+  },
+  "h1": "Convertir SBV (YouTube) a SRT",
+  "intro": "Convierte un archivo SubViewer `.sbv`, el formato de subtítulos que YouTube Studio ofrece desde hace tiempo para descargar, en un archivo `.srt` estándar para editores de vídeo, reproductores y otras plataformas.",
+  "ui": {
+    "options": "Opciones",
+    "lineEnding": "Finales de línea",
+    "lineEndingHint": "Usa Windows (CRLF) solo para reproductores físicos antiguos o programas que lo exijan.",
+    "lineEndingLf": "Estándar (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Antes y después",
+    "previewNote": "Las primeras líneas de tu archivo SBV junto a las primeras líneas del resultado SRT.",
+    "wrongFormatTitle": "Esto no es un archivo SBV",
+    "wrongFormat": "El texto parece {detected}, no {expected}. Se convirtió a SRT de todos modos, así que revisa el resultado.",
+    "suggestTool": "Una opción más adecuada para este archivo:",
+    "defaultFilename": "captions",
+    "sampleName": "repotting-video.sbv",
+    "sample": "0:00:00.600,0:00:03.200\nHi everyone, welcome back to the channel.\n\n0:00:03.700,0:00:07.000\nToday: repotting a fiddle-leaf fig\nwithout making a mess.\n\n0:00:07.500,0:00:10.900\nYou'll need fresh soil, a bigger pot,\nand an old newspaper.\n\n0:00:11.300,0:00:14.000\nXin chào các bạn xem từ Việt Nam!\n\n0:01:02.000,0:01:05.400\n[soil rustling]\nThat's it – water it well and wait a week.\n"
+  },
+  "steps": [
+    {
+      "title": "Añade el archivo SBV",
+      "body": "Suelta el archivo `.sbv` que descargaste de YouTube Studio, elígelo o pega su texto."
+    },
+    {
+      "title": "Revisa el tiempo",
+      "body": "Cada rango de tiempo SBV se convierte en una línea de tiempo SRT. El número de entradas y la duración total aparecen sobre el resultado."
+    },
+    {
+      "title": "Elige los finales de línea si hace falta",
+      "body": "Los finales de línea estándar sirven para casi todo. Elige los de Windows solo para un dispositivo antiguo que los requiera."
+    },
+    {
+      "title": "Descarga el archivo .srt",
+      "body": "Guarda el archivo SRT o continúa con la herramienta de sincronización o el editor para ajustarlo."
+    }
+  ],
+  "example": {
+    "intro": "SBV pone el inicio y el fin en una línea separados por una coma y no tiene números de entrada. SRT necesita un número, una flecha entre los tiempos, horas de dos dígitos y una coma antes de los milisegundos.",
+    "inputLabel": "Entrada SBV",
+    "input": "0:00:00.600,0:00:03.200\nHi everyone, welcome back to the channel.\n\n0:00:03.700,0:00:07.000\nToday: repotting a fiddle-leaf fig\nwithout making a mess.",
+    "outputLabel": "Salida SRT",
+    "output": "1\n00:00:00,600 --> 00:00:03,200\nHi everyone, welcome back to the channel.\n\n2\n00:00:03,700 --> 00:00:07,000\nToday: repotting a fiddle-leaf fig\nwithout making a mess."
+  },
+  "sections": [
+    {
+      "heading": "Sobre el formato SBV",
+      "body": "SBV (SubViewer) es un formato de texto mínimo: un rango de tiempo, el texto del subtítulo y una línea en blanco. YouTube Studio lo ofrece como opción de descarga, así que muchos creadores acaban con archivos `.sbv` al exportar subtítulos que escribieron o corrigieron en YouTube.\n\nEl formato no tiene números de entrada, estilos, posicionamiento ni cabecera. Esa sencillez hace que la conversión a SRT no pierda nada: cada dato de un archivo SBV tiene su lugar en SRT. Las horas se escriben con un solo dígito (`0:01:02.000`), por lo que no se esperan archivos de más de diez horas."
+    },
+    {
+      "heading": "Por qué convertir SBV a SRT",
+      "body": "Fuera de YouTube, la compatibilidad con SBV es escasa. La mayoría de editores de vídeo, reproductores, televisores y otras plataformas de vídeo esperan SRT o WebVTT. Motivos habituales para convertir:\n\n- **Reutilizar los subtítulos de YouTube** en Vimeo, una plataforma de cursos o vídeo social.\n- **Editar en un editor de vídeo** que importa SRT pero no SBV.\n- **Reproducir en local un vídeo descargado** con subtítulos en VLC o en un televisor.\n- **Traducir** con herramientas que solo aceptan SRT.\n\nSi los subtítulos deben ir en tu propio sitio web, convierte a SRT y luego usa [SRT a VTT](/es/srt-to-vtt/), o usa el [conversor de subtítulos](/es/subtitle-converter/) para pasar a WebVTT en un solo paso. La guía sobre [añadir subtítulos a YouTube](/guides/add-subtitles-to-youtube/) cubre el camino inverso."
+    },
+    {
+      "heading": "Problemas habituales de los archivos SBV",
+      "body": "- **Líneas de tiempo mal formadas.** Los archivos editados a mano a veces usan un guion o una flecha en lugar de la coma entre inicio y fin. El análisis tolerante lee las variantes comunes y enumera cualquier bloque que tuvo que omitir.\n- **Subtítulos solapados.** La sincronización automática de YouTube puede producir subtítulos que se solapan unos milisegundos. Se convierten tal cual; revísalos con el [control de calidad](/es/subtitle-quality-checker/).\n- **Líneas en blanco ausentes.** Si dos subtítulos van seguidos sin línea en blanco, la segunda línea de tiempo se trata como texto. Los avisos señalan los bloques que parecen incorrectos."
+    }
+  ],
+  "limitations": [
+    "SBV no incluye estilos, así que la salida SRT tampoco; añade cursivas después en el [editor](/es/subtitle-editor/) si lo necesitas.",
+    "Los errores de tiempo del original, como los solapamientos, se convierten sin cambios.",
+    "Un archivo a la vez, de hasta 10 MB, en un navegador actual con JavaScript activado."
+  ],
+  "faq": [
+    {
+      "q": "¿Se sube mi archivo de subtítulos?",
+      "a": "No. La conversión se ejecuta en tu navegador y los subtítulos se quedan en tu dispositivo."
+    },
+    {
+      "q": "¿Se pierde algo al convertir SBV a SRT?",
+      "a": "No. SBV solo guarda tiempo y texto, y SRT puede contener ambos con exactitud, así que la conversión no pierde nada."
+    },
+    {
+      "q": "¿Puede YouTube usar el archivo SRT?",
+      "a": "Sí. YouTube Studio acepta subidas SRT además de SBV, así que puedes volver a subir el archivo convertido si lo editas en otro sitio."
+    },
+    {
+      "q": "¿Por qué hay números de entrada en el SRT pero no en el SBV?",
+      "a": "SRT exige un número de secuencia antes de cada entrada; SBV no tiene ninguno. El conversor numera las entradas desde 1 en orden temporal."
+    },
+    {
+      "q": "¿Cómo convierto SRT de nuevo a SBV?",
+      "a": "Usa el [conversor de SRT a SBV](/es/srt-to-sbv/)."
+    }
+  ]
+}

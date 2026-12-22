@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "Subtitle Studio – Editor y conversor de subtítulos gratis",
+    "description": "Edita, convierte, sincroniza y repara subtítulos SRT, VTT, ASS, SBV y TTML gratis en tu navegador. Los archivos se procesan en local: sin subir nada, sin cuenta, sin marcas de agua."
+  },
+  "hero": {
+    "eyebrow": "Tu sala privada de acabado de subtítulos",
+    "h1": "Edita, convierte y sincroniza subtítulos.",
+    "lead": "Herramientas gratuitas de subtítulos que funcionan directamente en tu navegador.",
+    "formatsLabel": "Formatos compatibles",
+    "dropTitle": "Suelta un archivo de subtítulos para ver qué necesita",
+    "workspaceLabel": "Revisa un archivo de subtítulos",
+    "noscript": "El revisor de archivos necesita JavaScript. Abajo aparecen todas las herramientas; cada página explica qué hace y cómo usarla."
+  },
+  "retention": {
+    "label": "Tus herramientas"
+  },
+  "popular": {
+    "heading": "Herramientas populares",
+    "intro": "Las que más se usan: conversión de formato, ajustes de tiempo, reparación y el editor completo.",
+    "all": "Ver todas las herramientas"
+  },
+  "categories": {
+    "heading": "Herramientas por tarea",
+    "intro": "Seis grupos, uno para cada etapa del acabado de un archivo de subtítulos."
+  },
+  "demo": {
+    "heading": "Pruébalo con un ejemplo corto",
+    "intro": "Estos cuatro subtítulos aparecen 1,5 segundos después del diálogo, y uno de ellos pasa demasiado rápido. Desplaza el tiempo, cambia el formato de salida y corrige la línea rápida. Todo lo de abajo se calcula en directo con el mismo motor que usan las herramientas.",
+    "cues": [
+      "Luces fuera. Monitores encendidos.",
+      "Cada línea debe coincidir con la voz.",
+      "Esta pasa tan rápido que nadie\nllega a terminar de leerla.",
+      "Revisado, corregido y listo para exportar."
+    ],
+    "timingTitle": "1. Tiempo",
+    "offsetLabel": "Desfase de tiempo",
+    "offsetHint": "Arrastra el control deslizante o usa las teclas de flecha. Los valores negativos muestran los subtítulos antes.",
+    "earlier": "{value} s antes",
+    "later": "{value} s después",
+    "reset": "Restablecer desfase",
+    "trackDialogue": "Diálogo",
+    "trackSubtitles": "Subtítulos",
+    "formatTitle": "2. Formato",
+    "formatLabel": "Formato de salida",
+    "qualityTitle": "3. Calidad",
+    "fixLabel": "Corregir velocidad de lectura",
+    "fixHint": "Mantiene la línea rápida en pantalla el tiempo suficiente para leerla, sin solaparse con la siguiente.",
+    "outputLabel": "Resultado en directo",
+    "staticCaption": "Archivo de subtítulos de ejemplo (SRT)"
+  },
+  "why": {
+    "heading": "Por qué Subtitle Studio",
+    "intro": "Datos claros sobre cómo funcionan las herramientas.",
+    "items": {
+      "browser": { "title": "Funciona en tu navegador", "body": "Convertir, sincronizar y reparar ocurre en tu dispositivo. No hay nada que instalar." },
+      "local": { "title": "Tus archivos se quedan en local", "body": "El texto de los subtítulos se procesa en esta pestaña y no se sube. Al cerrarla, se borra." },
+      "account": { "title": "Sin cuenta", "body": "Todas las herramientas principales funcionan sin registrarte y nada lleva marca de agua." },
+      "formats": { "title": "Los formatos habituales", "body": "SRT, WebVTT, ASS/SSA, SBV, TTML/DFXP y texto sin formato, con un aviso antes de que una conversión pierda estilos." },
+      "accessible": { "title": "Controles accesibles", "body": "Se manejan con teclado, foco visible, etiquetas para lectores de pantalla, temas claro y oscuro, y respeto por la reducción de movimiento." },
+      "free": { "title": "Herramientas principales gratis", "body": "Convertir, sincronizar, reparar y revisar subtítulos no cuesta nada." },
+      "open": { "title": "Código abierto", "body": "El código es público, así que puedes comprobar exactamente cómo se tratan tus archivos.", "link": "Ver el código en GitHub" }
+    }
+  },
+  "guides": {
+    "heading": "Guías",
+    "intro": "Ayuda paso a paso para los problemas más frecuentes.",
+    "all": "Todas las guías"
+  },
+  "faq": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "q": "¿Se suben mis archivos de subtítulos?",
+        "a": "No. Los archivos se leen y procesan con JavaScript dentro de la pestaña de tu navegador, y su contenido no se envía a ningún servidor. Como en cualquier sitio web, el servidor recibe los registros de conexión habituales al abrir una página, pero nunca tus subtítulos. Lee [cómo se tratan los archivos](page:privacy)."
+      },
+      {
+        "q": "¿Qué formatos de subtítulos son compatibles?",
+        "a": "SubRip (SRT), WebVTT (VTT), Advanced SubStation Alpha (ASS/SSA), SBV de YouTube, TTML/DFXP y texto sin formato. El [Conversor de subtítulos](tool:subtitle-converter) también puede exportar CSV y JSON. Cada formato guarda cosas distintas: al convertir ASS a SRT, por ejemplo, se pierden los estilos y el posicionamiento, y las herramientas te avisan antes de que ocurra."
+      },
+      {
+        "q": "¿Tengo que subir mi vídeo?",
+        "a": "No. El [Editor de subtítulos](tool:subtitle-editor) reproduce un archivo de vídeo de tu dispositivo dentro del navegador para que compruebes el tiempo con la imagen. El vídeo nunca se sube. Que un vídeo se reproduzca depende de los códecs que admita tu navegador; MP4 (H.264) y WebM funcionan casi en todas partes."
+      },
+      {
+        "q": "Mis subtítulos van adelantados o atrasados. ¿Qué herramienta uso?",
+        "a": "Si todas las líneas están desplazadas por igual, muévelas todas con [Sincronizar subtítulos](tool:subtitle-sync). Si empiezan sincronizados y se separan cada vez más mientras avanza el vídeo, usa el [Corrector de desfase](tool:subtitle-drift-fixer) con dos puntos de referencia. Si el desfase progresivo se debe a una diferencia de fotogramas por segundo, como 23.976 frente a 25 fps, el [Conversor de fotogramas por segundo](tool:subtitle-frame-rate-converter) lo corrige con exactitud."
+      },
+      {
+        "q": "¿Hay un límite de tamaño de archivo?",
+        "a": "Cada archivo de subtítulos puede pesar hasta {maxFile}, y una conversión por lotes puede sumar hasta {maxBatch}. Los subtítulos de una película suelen pesar bastante menos de 1 MB, así que la mayoría de los archivos están muy por debajo del límite."
+      },
+      {
+        "q": "¿Funciona en móviles y tabletas?",
+        "a": "Sí. Las herramientas funcionan en los navegadores móviles actuales, como Safari en iOS y Chrome en Android, con controles de tamaño táctil. Las sesiones largas de edición son más cómodas en una pantalla grande y con teclado, donde están disponibles los atajos del editor."
+      },
+      {
+        "q": "¿Y la codificación de caracteres?",
+        "a": "Los archivos se leen como UTF-8 cuando es posible; si no, se detecta automáticamente la codificación antigua más probable, como Windows-1252, Windows-1258 o Shift_JIS. Letras ilegibles como “Ã©” o “Tiáº¿ng” indican que el archivo se decodificó con una codificación equivocada. El [Corrector de codificación](tool:subtitle-encoding-fixer) muestra una vista previa de los candidatos probables y guarda UTF-8 limpio."
+      },
+      {
+        "q": "¿Cómo obtengo mi resultado?",
+        "a": "Selecciona **Descargar** para guardar el archivo en tu dispositivo, o **Copiar** para poner el texto en el portapapeles. Los resultados por lotes se descargan en un único archivo ZIP. No se guarda nada en un servidor, así que descarga tu resultado antes de cerrar la pestaña."
+      },
+      {
+        "q": "¿Qué navegadores son compatibles?",
+        "a": "Una versión actual de Chrome, Edge, Firefox o Safari con JavaScript activado. Los navegadores muy antiguos no son compatibles. La vista previa de vídeo depende de los códecs del navegador, así que un archivo como MKV o un vídeo HEVC puede no reproducirse aunque sus subtítulos sí se puedan editar."
+      }
+    ]
+  },
+  "toolsHub": {
+    "meta": {
+      "title": "Todas las herramientas de subtítulos | Subtitle Studio",
+      "description": "Todas las herramientas gratuitas de Subtitle Studio en un solo lugar: conversores, sincronización, reparación, codificación, unir, dividir, bilingües y control de calidad."
+    },
+    "h1": "Todas las herramientas de subtítulos",
+    "intro": "Todas las herramientas funcionan en tu navegador y sin cuenta. Explora por tarea o busca por nombre o formato.",
+    "count": "{count} herramientas en {categories} categorías",
+    "searchLabel": "Buscar herramientas",
+    "searchPlaceholder": "Por ejemplo: sincronizar, SRT, codificación",
+    "jumpLabel": "Ir a una categoría",
+    "helper": {
+      "heading": "¿Qué herramienta necesito?",
+      "intro": "Empieza por el problema que ves.",
+      "items": {
+        "offset": "Todas las líneas van adelantadas o atrasadas por igual",
+        "drift": "Sincronizados al principio, luego cada vez más tarde",
+        "fps": "Fotogramas por segundo incorrectos, por ejemplo PAL 25 fps frente a 23.976",
+        "garbled": "Las letras con acento se ven mal, como “Ã©” o “Tiáº¿ng”",
+        "rejected": "Un reproductor o plataforma rechaza el archivo",
+        "format": "Necesitas otro formato",
+        "transcript": "Solo quieres las palabras, sin marcas de tiempo",
+        "fast": "Las líneas pasan demasiado rápido para leerlas",
+        "bilingual": "Quieres dos idiomas en pantalla a la vez",
+        "batch": "Tienes una carpeta entera de archivos por convertir"
+      }
+    }
+  },
+  "ui": {
+    "summaryTitle": "Tu archivo de un vistazo",
+    "statFormat": "Formato",
+    "statCues": "Entradas",
+    "statDuration": "Duración",
+    "statIssues": "Problemas de estructura",
+    "statWarnings": "Avisos de legibilidad",
+    "statNone": "Ninguno",
+    "loaded": "Se cargó {name}.",
+    "parseError": "No se pudo leer este archivo como subtítulos ({message}). Es posible que Reparar o el conversor aún puedan recuperarlo.",
+    "actionsTitle": "Siguientes pasos recomendados",
+    "actionsHint": "La herramienta se abre con tus subtítulos ya cargados. Solo se conservan en esta pestaña del navegador.",
+    "moreActions": "Otras cosas que puedes hacer",
+    "recommended": "Recomendado",
+    "reasonIssues": "Problemas de estructura encontrados en este archivo: {count}.",
+    "reasonEncoding": "Algunos caracteres se ven ilegibles, lo que suele indicar una codificación equivocada.",
+    "reasonWarnings": "Entradas que pueden ser demasiado rápidas o largas para leerlas: {count}.",
+    "reasonFormat": "La mayoría de reproductores y editores esperan SRT.",
+    "reasonText": "El texto sin formato no tiene tiempos, así que lo habitual es extraer o traducir las palabras.",
+    "reasonClean": "No se encontraron problemas. Elige qué quieres hacer a continuación.",
+    "handoffFailed": "No se pudo pasar tu archivo a la herramienta automáticamente (puede ser demasiado grande o el almacenamiento del navegador está desactivado). Vuelve a seleccionar el enlace para abrir la herramienta y elige el archivo allí.",
+    "actionConvertTo": "Convertir a {format}",
+    "actionConvertToDesc": "Cambia el formato sin reescribir ninguna línea.",
+    "actionConvert": "Convertir a otro formato",
+    "actionConvertDesc": "SRT, WebVTT, ASS, SBV, TTML, TXT, CSV o JSON.",
+    "actionEdit": "Editar entradas y texto",
+    "actionEditDesc": "Cambia el texto, divide o une entradas y ajusta tiempos concretos.",
+    "actionTiming": "Corregir el tiempo",
+    "actionTimingDesc": "Adelanta o retrasa todas las entradas una cantidad exacta.",
+    "actionQuality": "Revisar la calidad",
+    "actionQualityDesc": "Encuentra entradas demasiado rápidas, demasiado largas o solapadas.",
+    "actionRepair": "Reparar el archivo",
+    "actionRepairDesc": "Corrige numeración, marcas de tiempo dañadas, entradas vacías y solapamientos.",
+    "actionEncoding": "Corregir caracteres ilegibles",
+    "actionEncodingDesc": "Previsualiza las codificaciones probables y guarda UTF-8 limpio.",
+    "actionExtract": "Extraer el texto",
+    "actionExtractDesc": "Obtén una transcripción limpia sin marcas de tiempo ni números.",
+    "actionTranslate": "Preparar una traducción",
+    "actionTranslateDesc": "Exporta las líneas, tradúcelas y vuelve a importarlas con el tiempo original.",
+    "actionMerge": "Unir con otro archivo",
+    "actionMergeDesc": "Une este archivo con una segunda parte u otro idioma.",
+    "actionPreview": "Previsualizar con vídeo",
+    "actionPreviewDesc": "Mira los subtítulos sobre un vídeo de tu dispositivo. El vídeo no se sube.",
+    "demoOffset": "{value} s",
+    "demoLate": "Los subtítulos aparecen {value} s después del diálogo.",
+    "demoEarly": "Los subtítulos aparecen {value} s antes del diálogo.",
+    "demoInSync": "Sincronizados: cada subtítulo empieza con su línea de diálogo.",
+    "demoClamped": "Entradas retenidas en 0:00 porque de otro modo empezarían antes del vídeo: {count}.",
+    "demoQualityOk": "Sin avisos de legibilidad.",
+    "demoFixed": "Corregido: la entrada {cue} ahora permanece {seconds} s en pantalla.",
+    "demoIssueCps": "Entrada {cue}: {value} caracteres por segundo (límite {limit}).",
+    "demoIssueWpm": "Entrada {cue}: {value} palabras por minuto (límite {limit}).",
+    "demoIssueCpl": "Entrada {cue}: una línea tiene {value} caracteres (límite {limit}).",
+    "demoIssueShort": "Entrada {cue}: solo {value} s en pantalla.",
+    "demoIssueOther": "Entrada {cue}: {message}",
+    "demoUnavailable": "La vista previa en directo no pudo ejecutarse en este navegador. El ejemplo de arriba muestra el archivo original.",
+    "hubResults": "Se muestran {count} de {total} herramientas.",
+    "hubNone": "Ninguna herramienta coincide con “{query}”. Prueba con un formato como SRT o una tarea como sincronizar.",
+    "hubClear": "Borrar búsqueda"
+  }
+}

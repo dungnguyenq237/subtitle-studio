@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Convertir SRT a TXT: transcripción limpia de subtítulos",
+    "description": "Convierte un archivo de subtítulos SRT en texto sin formato. Quita números y marcas de tiempo, elimina etiquetas, conserva nombres de hablante y une líneas en párrafos. Sin subir nada."
+  },
+  "h1": "Convertir SRT a texto sin formato (TXT)",
+  "intro": "Extrae el diálogo de un archivo SubRip como texto legible: sin números de secuencia, sin marcas de tiempo, sin etiquetas. Úsalo para transcripciones, notas de programa, traducción o corrección.",
+  "ui": {
+    "options": "Opciones",
+    "stripFormatting": "Quitar etiquetas de formato",
+    "stripFormattingHint": "Elimina <i>, <b>, <u>, <font> y etiquetas similares para que solo queden las palabras.",
+    "mergeParagraphs": "Unir líneas en párrafos",
+    "mergeParagraphsHint": "Une las entradas en frases continuas en lugar de un subtítulo por línea. Ideal para leer y citar.",
+    "keepSpeakers": "Conservar nombres de hablante",
+    "keepSpeakersHint": "Conserva las etiquetas en mayúsculas, como \"ANNA:\", al principio de una línea. Desactívalo para un texto sin nombres.",
+    "blankLineBetween": "Línea en blanco entre subtítulos",
+    "blankLineBetweenHint": "Separa los subtítulos con una línea vacía. Se ignora cuando las líneas se unen en párrafos.",
+    "previewTitle": "Antes y después",
+    "previewNote": "Las primeras líneas de tu archivo SRT junto a las primeras líneas del texto extraído.",
+    "wrongFormatTitle": "Esto no es un archivo SRT",
+    "wrongFormat": "El texto parece {detected}, no {expected}. El texto se extrajo de todos modos, así que revisa el resultado.",
+    "suggestTool": "Una opción más adecuada para este archivo:",
+    "defaultFilename": "transcript",
+    "sampleName": "planning-call.srt",
+    "sample": "1\n00:00:00,800 --> 00:00:03,400\nANNA: Thanks for joining the weekly\nplanning call.\n\n2\n00:00:03,600 --> 00:00:06,900\nWe'll start with the library move,\nthen the budget.\n\n3\n00:00:09,300 --> 00:00:12,100\nTOM: The shelves arrive on <i>Tuesday</i>,\nnot Monday.\n\n4\n00:00:12,400 --> 00:00:15,800\nANNA: Good. Then we can unpack\nthe reference section first.\n\n5\n00:00:18,200 --> 00:00:21,000\nLAN: Tôi sẽ gửi danh sách sách mới\ntrước thứ Sáu.\n"
+  },
+  "steps": [
+    {
+      "title": "Añade el archivo SRT",
+      "body": "Suelta el archivo de subtítulos, elígelo o pega el texto SRT. La codificación se detecta automáticamente."
+    },
+    {
+      "title": "Elige un formato de salida",
+      "body": "Conserva un subtítulo por línea para mantener la segmentación original, añade líneas en blanco entre subtítulos para repasarlos con facilidad o une todo en párrafos para leer."
+    },
+    {
+      "title": "Elige qué conservar",
+      "body": "Las etiquetas de formato se eliminan de forma predeterminada. Las etiquetas de hablante como `ANNA:` se quedan, salvo que desmarques **Conservar nombres de hablante**."
+    },
+    {
+      "title": "Descarga o copia",
+      "body": "Guarda el resultado como archivo `.txt` en UTF-8 o cópialo directamente a un documento, un correo o una herramienta de traducción."
+    }
+  ],
+  "example": {
+    "intro": "Con **Unir líneas en párrafos** activado, las frases que estaban divididas entre varios subtítulos se vuelven a unir. Un párrafo nuevo empieza donde termina una frase y el siguiente subtítulo llega tras una pausa de más de dos segundos.",
+    "inputLabel": "Entrada SRT",
+    "input": "1\n00:00:00,800 --> 00:00:03,400\nANNA: Thanks for joining the weekly\nplanning call.\n\n2\n00:00:03,600 --> 00:00:06,900\nWe'll start with the library move,\nthen the budget.\n\n3\n00:00:09,300 --> 00:00:12,100\nTOM: The shelves arrive on <i>Tuesday</i>,\nnot Monday.",
+    "outputLabel": "Salida de texto",
+    "output": "ANNA: Thanks for joining the weekly planning call. We'll start with the library move, then the budget.\n\nTOM: The shelves arrive on Tuesday, not Monday."
+  },
+  "sections": [
+    {
+      "heading": "¿Una línea por subtítulo o párrafos continuos?",
+      "body": "Los subtítulos se cortan en fragmentos cortos para ajustarse a la pantalla y a la velocidad de lectura, no para seguir las frases. Una sola frase suele repartirse entre dos o tres subtítulos, cada uno dividido en dos líneas. Cómo quieres recuperarla depende de la tarea:\n\n- **Un subtítulo por línea** conserva la segmentación original. Elígelo cuando el texto se vaya a traducir y reinsertar después, o cuando alguien necesite volver a encontrar una línea en el vídeo.\n- **Línea en blanco entre subtítulos** es lo mismo, con espacio extra para anotar o revisar una copia impresa.\n- **Párrafos** reconstruyen las frases. Elígelo para transcripciones, artículos, notas de reuniones o cualquier texto que se vaya a leer como prosa.\n\nLos saltos de línea dentro de un subtítulo siempre se unen con un espacio, porque solo existen para ajustarse a la pantalla."
+    },
+    {
+      "heading": "Qué pasa con las etiquetas y los nombres de hablante",
+      "body": "Los archivos SRT suelen contener etiquetas tipo HTML (`<i>`, `<b>`, `<font color=\"#ffff00\">`) y, a veces, códigos de posición como `{\\an8}`. Con **Quitar etiquetas de formato** activada, todos desaparecen y las palabras que contienen se quedan. Desactívala solo si vas a pasar el texto a una herramienta que entienda esas etiquetas.\n\nLos subtítulos para personas sordas o con dificultades auditivas suelen empezar las líneas con una etiqueta de hablante como `TOM:`. Se conservan de forma predeterminada porque hacen que la transcripción sea mucho más fácil de seguir. Desmarca **Conservar nombres de hablante** cuando solo necesites el diálogo, por ejemplo para contar palabras o alimentar una memoria de traducción.\n\nLas descripciones de sonidos como `[door slams]` forman parte del texto y se conservan tal como están escritas."
+    },
+    {
+      "heading": "Usos habituales de una transcripción SRT",
+      "body": "- **Traducción.** Envía el texto a un traductor y luego recupera la traducción con sus tiempos mediante el [traductor de subtítulos](/es/subtitle-translator/).\n- **Corrección.** Los errores ortográficos se ven mucho mejor en un texto continuo que en un editor de subtítulos.\n- **Accesibilidad y SEO.** Una transcripción junto a un vídeo ayuda a quienes no pueden reproducir el audio y hace que el contenido se pueda buscar.\n- **Citas y notas.** Copia un pasaje de una clase o entrevista sin el ruido de los tiempos.\n\nSi tu origen es un archivo WebVTT de YouTube u otra plataforma, usa [VTT a TXT](/es/vtt-to-txt/), que además elimina las líneas duplicadas de los subtítulos progresivos. Para texto con marcas de tiempo escritas dentro de la línea, como `[00:01:02]`, usa [Quitar marcas de tiempo](/es/remove-timestamps/)."
+    }
+  ],
+  "limitations": [
+    "Los saltos de párrafo se basan en la puntuación final de frase y en las pausas entre subtítulos; los subtítulos escritos sin puntos pueden generar párrafos muy largos.",
+    "Las etiquetas de hablante solo se pueden quitar cuando están escritas en mayúsculas al principio de una línea (por ejemplo `TOM:`); otros nombres se conservan como texto normal.",
+    "Los tiempos no se incluyen en el texto. Guarda el archivo SRT por si necesitas volver a sincronizar.",
+    "Un archivo a la vez, de hasta 10 MB, en un navegador actual con JavaScript activado."
+  ],
+  "faq": [
+    {
+      "q": "¿Se envía mi archivo a un servidor?",
+      "a": "No. El texto se extrae en tu navegador y nunca se sube."
+    },
+    {
+      "q": "¿Puedo conservar las marcas de tiempo en el texto?",
+      "a": "Esta herramienta las quita por diseño. Si quieres una tabla con tiempos, convierte a CSV con el [conversor de subtítulos](/es/subtitle-converter/)."
+    },
+    {
+      "q": "¿Por qué algunas frases siguen divididas?",
+      "a": "Sin **Unir líneas en párrafos**, cada subtítulo queda en su propia línea, así que una frase que abarca dos subtítulos ocupa dos líneas. Activa la opción para volver a unirlas."
+    },
+    {
+      "q": "¿Se eliminarán los números del diálogo?",
+      "a": "No. Solo se quitan la línea del número de secuencia y la línea de tiempo de cada subtítulo. Los números dichos en el diálogo se quedan."
+    },
+    {
+      "q": "¿Funciona con subtítulos en otros idiomas?",
+      "a": "Sí. La salida es UTF-8, así que el vietnamita, el japonés, el árabe y otras escrituras se conservan exactamente. Si los acentos se ven mal en el archivo original, corrígelo antes con el [corrector de codificación](/es/subtitle-encoding-fixer/)."
+    }
+  ]
+}

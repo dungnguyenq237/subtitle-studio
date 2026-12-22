@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Convertir VTT a TXT: texto limpio de WebVTT",
+    "description": "Extrae texto sin formato de subtítulos WebVTT. Quita cabeceras, ajustes de entrada y etiquetas de tiempo, y elimina las líneas repetidas de los subtítulos automáticos progresivos."
+  },
+  "h1": "Convertir WebVTT (VTT) a texto sin formato",
+  "intro": "Obtén texto legible de un archivo de subtítulos `.vtt`, incluidos los subtítulos progresivos desordenados que genera el reconocimiento automático de voz. Se eliminan las cabeceras, los ajustes de entrada, los bloques NOTE y las etiquetas de tiempo por palabra.",
+  "ui": {
+    "options": "Opciones",
+    "dedupeRolling": "Quitar duplicados de subtítulos progresivos",
+    "dedupeRollingHint": "Los subtítulos automáticos repiten cada línea mientras entra la siguiente. Así se conserva cada línea una sola vez.",
+    "mergeParagraphs": "Unir líneas en párrafos",
+    "mergeParagraphsHint": "Une el texto en frases continuas en lugar de una línea de subtítulo por fila.",
+    "keepSpeakers": "Conservar nombres de hablante",
+    "keepSpeakersHint": "Escribe etiquetas de voz como <v Mai> como \"Mai:\". Desactívalo para obtener texto sin nombres.",
+    "stripFormatting": "Quitar etiquetas de formato",
+    "stripFormattingHint": "Elimina <i>, <b>, clases <c> y etiquetas similares para que solo queden las palabras.",
+    "previewTitle": "Antes y después",
+    "previewNote": "Las primeras líneas de tu archivo de subtítulos junto a las primeras líneas del texto extraído.",
+    "wrongFormatTitle": "Esto no es un archivo WebVTT",
+    "wrongFormat": "El texto parece {detected}, no {expected}. El texto se extrajo de todos modos, así que revisa el resultado.",
+    "suggestTool": "Una opción más adecuada para este archivo:",
+    "defaultFilename": "transcript",
+    "sampleName": "shelf-build-auto-captions.vtt",
+    "sample": "WEBVTT\nKind: captions\nLanguage: en\n\n00:00:00.000 --> 00:00:02.400 align:start position:0%\nokay<00:00:00.480><c> so</c><00:00:00.720><c> the</c><00:00:00.960><c> first</c><00:00:01.300><c> thing</c><00:00:01.600><c> we</c><00:00:01.900><c> do</c>\n\n00:00:02.400 --> 00:00:05.200 align:start position:0%\nokay so the first thing we do\nis<00:00:02.900><c> measure</c><00:00:03.400><c> the</c><00:00:03.700><c> board</c><00:00:04.200><c> twice</c>\n\n00:00:05.200 --> 00:00:07.900 align:start position:0%\nis measure the board twice\nand mark the cut with a pencil\n\n00:00:07.900 --> 00:00:10.600 align:start position:0%\nand mark the cut with a pencil\nthen clamp it to the bench\n\nNOTE speaker switches to Vietnamese here\n\n00:00:10.600 --> 00:00:13.000 align:start position:0%\nthen clamp it to the bench\nrồi kẹp chặt nó vào bàn\n"
+  },
+  "steps": [
+    {
+      "title": "Añade el archivo VTT",
+      "body": "Suelta un archivo `.vtt`, elígelo o pega los subtítulos. Funcionan los subtítulos automáticos descargados de plataformas de vídeo, incluidos los que tienen etiquetas de tiempo por palabra."
+    },
+    {
+      "title": "Quita los duplicados",
+      "body": "Deja activada **Quitar duplicados de subtítulos progresivos** para subtítulos automáticos, donde cada línea aparece dos veces mientras el texto avanza. Desactívala para subtítulos hechos a mano."
+    },
+    {
+      "title": "Elige el formato de salida",
+      "body": "Deja una línea de subtítulo por fila o marca **Unir líneas en párrafos** para obtener un texto que se lea como un artículo."
+    },
+    {
+      "title": "Copia o descarga",
+      "body": "Guarda un archivo `.txt` en UTF-8 o copia el texto en tus notas, tu editor o tu herramienta de traducción."
+    }
+  ],
+  "example": {
+    "intro": "Los subtítulos progresivos muestran cada línea dos veces: una abajo y otra arriba mientras aparece la siguiente. Al quitar duplicados, cada línea se conserva una vez y las etiquetas de tiempo por palabra `<00:00:00.480><c>` desaparecen.",
+    "inputLabel": "Entrada WebVTT (subtítulos automáticos)",
+    "input": "WEBVTT\nKind: captions\nLanguage: en\n\n00:00:00.000 --> 00:00:02.400 align:start position:0%\nokay<00:00:00.480><c> so</c><00:00:00.720><c> the</c><00:00:00.960><c> first</c> thing we do\n\n00:00:02.400 --> 00:00:05.200 align:start position:0%\nokay so the first thing we do\nis measure the board twice\n\n00:00:05.200 --> 00:00:07.900 align:start position:0%\nis measure the board twice\nand mark the cut with a pencil",
+    "outputLabel": "Salida de texto",
+    "output": "okay so the first thing we do\nis measure the board twice\nand mark the cut with a pencil"
+  },
+  "sections": [
+    {
+      "heading": "Por qué los archivos VTT automáticos se ven tan desordenados",
+      "body": "Los subtítulos automáticos están pensados para mostrarse en directo, no para leerse como un documento. Tres costumbres dificultan el uso del archivo original:\n\n- **Líneas progresivas.** El reproductor muestra dos líneas a la vez y las desplaza hacia arriba. Para ello, cada entrada repite la línea anterior encima de la nueva, así que cada frase aparece dos veces en el archivo.\n- **Tiempo por palabra.** Etiquetas como `<00:00:01.300><c> thing</c>` indican al reproductor cuándo mostrar cada palabra. Son útiles en pantalla y ruido en cualquier otro sitio.\n- **Metadatos de cabecera.** Líneas como `Kind: captions` y `Language: en` van bajo la cabecera `WEBVTT` y no son diálogo.\n\nEsta herramienta elimina las tres. La eliminación de duplicados solo descarta una línea cuando repite exactamente la línea inmediatamente anterior, así que una frase que el hablante dice de verdad dos veces en lugares distintos se conserva."
+    },
+    {
+      "heading": "Qué se elimina y qué se conserva",
+      "body": "Se elimina: la cabecera `WEBVTT` y sus líneas de metadatos, los identificadores de entrada, las marcas de tiempo, los ajustes de entrada (`align:start position:0%`), los bloques `NOTE`, `STYLE` y `REGION`, las etiquetas de tiempo por palabra y, de forma predeterminada, las etiquetas de formato.\n\nSe conserva: cada palabra del diálogo, las descripciones de sonidos escritas como texto (como `[music]`) y los nombres de hablante de las etiquetas de voz `<v>`, escritos como `Nombre:` salvo que lo desactives.\n\nLos saltos de línea se normalizan: los finales de línea de Windows y del antiguo Mac pasan a saltos de línea estándar y se descartan las líneas de subtítulo vacías."
+    },
+    {
+      "heading": "Los subtítulos automáticos aún necesitan una revisión humana",
+      "body": "El reconocimiento de voz rara vez añade con fiabilidad la puntuación y las mayúsculas, y entiende mal nombres y términos técnicos. Tras extraer el texto:\n\n- Léelo una vez con el vídeo para detectar palabras mal entendidas.\n- Añade puntuación de frases antes de usar **Unir líneas en párrafos**, o los párrafos serán muy largos.\n- Si quieres subtítulos en lugar de una transcripción, convierte los subtítulos limpios con [VTT a SRT](/es/vtt-to-srt/) y corrige el tiempo en el [editor](/es/subtitle-editor/).\n\nLa guía sobre [extraer una transcripción de los subtítulos](/guides/extract-transcript-from-subtitles/) explica toda la limpieza."
+    }
+  ],
+  "limitations": [
+    "La eliminación de duplicados se dirige a repeticiones consecutivas exactas; los subtítulos que se reformulan al desplazarse pueden dejar solapamientos parciales.",
+    "Los subtítulos automáticos suelen carecer de puntuación, así que los párrafos unidos pueden ser largos hasta que añadas puntos.",
+    "Las marcas de tiempo no se incluyen. Guarda el VTT original si necesitas el tiempo más adelante.",
+    "Un archivo a la vez, de hasta 10 MB, en un navegador actual con JavaScript activado."
+  ],
+  "faq": [
+    {
+      "q": "¿Se sube el archivo de subtítulos?",
+      "a": "No. Todo ocurre en la pestaña de tu navegador; los subtítulos no se envían a ningún sitio."
+    },
+    {
+      "q": "¿Por qué mi texto tiene cada línea dos veces?",
+      "a": "Así se guardan los subtítulos progresivos. Activa **Quitar duplicados de subtítulos progresivos** y cada línea aparecerá una vez."
+    },
+    {
+      "q": "¿También sirve para archivos VTT hechos a mano?",
+      "a": "Sí. Desactiva la eliminación de duplicados en esos casos; rara vez cambia algo, pero así se conservan las repeticiones intencionadas."
+    },
+    {
+      "q": "¿Qué pasa con los nombres de hablante?",
+      "a": "Las etiquetas de voz como `<v Mai>` pasan a `Mai:` al principio de la línea. Desmarca **Conservar nombres de hablante** para quitarlos."
+    },
+    {
+      "q": "¿Puedo obtener el texto de un archivo SRT?",
+      "a": "Usa [SRT a TXT](/es/srt-to-txt/), que tiene las mismas opciones de formato. Para transcripciones con marcas dentro de la línea como `[00:01:02]`, usa [Quitar marcas de tiempo](/es/remove-timestamps/)."
+    }
+  ]
+}

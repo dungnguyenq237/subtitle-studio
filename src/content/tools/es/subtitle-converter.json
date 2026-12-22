@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "title": "Conversor de subtítulos: SRT, VTT, ASS, SBV, TTML, TXT",
+    "description": "Convierte subtítulos entre SRT, WebVTT, ASS, SSA, SBV, TTML/DFXP, TXT, CSV y JSON. Detecta el formato, avisa de los estilos perdidos y funciona en tu navegador."
+  },
+  "h1": "Conversor de subtítulos",
+  "intro": "Convierte un archivo de subtítulos de cualquier formato habitual a cualquier otro. El formato de origen se detecta automáticamente, solo se ofrecen destinos razonables y todo lo que el formato de destino no puede guardar se enumera antes de descargar.",
+  "ui": {
+    "options": "Conversión",
+    "sourceHint": "Detectado a partir del contenido del archivo. Cámbialo si la detección es incorrecta.",
+    "targetHint": "Los formatos que no pueden representar tu archivo están desactivados.",
+    "fmtSrt": "SRT (SubRip)",
+    "fmtVtt": "WebVTT (.vtt)",
+    "fmtAss": "ASS (Advanced SubStation Alpha)",
+    "fmtSsa": "SSA (SubStation Alpha)",
+    "fmtSbv": "SBV (SubViewer de YouTube)",
+    "fmtTtml": "TTML (Timed Text XML)",
+    "fmtDfxp": "DFXP (perfil de TTML)",
+    "fmtTxt": "Texto sin formato (.txt)",
+    "fmtCsv": "Hoja de cálculo (.csv)",
+    "fmtJson": "JSON (.json)",
+    "keepIds": "Conservar identificadores de entrada",
+    "keepIdsHint": "Escribe números SRT o ids de WebVTT encima de cada entrada. Los reproductores no los necesitan.",
+    "stripFormatting": "Quitar cursiva, negrita y subrayado",
+    "stripFormattingHint": "Déjalo desactivado para conservar el énfasis básico donde el formato de destino lo admita.",
+    "keepSpeakers": "Conservar nombres de hablante",
+    "mergeParagraphs": "Unir líneas en párrafos",
+    "dedupeRolling": "Quitar duplicados de subtítulos progresivos",
+    "lineEnding": "Finales de línea",
+    "lineEndingHint": "Usa Windows (CRLF) solo para reproductores físicos antiguos o programas que lo exijan.",
+    "lineEndingLf": "Estándar (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "bom": "Añadir marca de orden de bytes UTF-8 (BOM)",
+    "bomHint": "Ayuda a algunos reproductores antiguos de Windows y hojas de cálculo a detectar UTF-8. Déjalo desactivado para uso en la web.",
+    "previewTitle": "Antes y después",
+    "previewNote": "Las primeras líneas de tu archivo junto a las primeras líneas del resultado convertido.",
+    "matrixTitle": "Qué puede guardar cada formato",
+    "matrixIntro": "Convertir a un formato con menos funciones hace que se pierda información. Esta tabla muestra las funciones de cada formato de subtítulos; el conversor te avisa de todo lo que tiene que dejar fuera.",
+    "matrixCaption": "Matriz de capacidades de los formatos de subtítulos: funciones por formato",
+    "matrixFeature": "Función",
+    "matrixFootnote": "Parcial significa que el formato o los reproductores habituales lo admiten solo de forma limitada o no estándar. CSV y JSON son exportaciones de datos con tiempo y texto, pensadas para hojas de cálculo y scripts.",
+    "capTiming": "Tiempo",
+    "capMultiline": "Varias líneas por entrada",
+    "capBasic": "Cursiva, negrita, subrayado",
+    "capStyle": "Colores y fuentes",
+    "capPosition": "Posicionamiento",
+    "capSpeaker": "Hablante / voz",
+    "capIds": "Identificadores de entrada",
+    "capComments": "Comentarios",
+    "capYes": "Sí",
+    "capPartial": "Parcial",
+    "capNo": "No",
+    "noteMs": "milisegundos",
+    "noteCs": "centésimas de segundo",
+    "noteClock": "reloj, desplazamiento, fotogramas o ticks",
+    "noteTags": "etiquetas <i> <b> <u>",
+    "noteOverride": "cambios {\\i1} {\\b1}",
+    "noteTts": "atributos de estilo tts:",
+    "noteFont": "etiqueta <font>, según el reproductor",
+    "noteCss": "mediante CSS y bloques STYLE",
+    "noteStyles": "estilos con nombre y cambios",
+    "noteAn": "códigos {\\an8} en algunos reproductores",
+    "noteSettings": "ajustes de entrada y regiones",
+    "notePos": "\\pos, \\move, alineación",
+    "noteRegions": "regiones",
+    "noteVoice": "etiquetas de voz <v>",
+    "noteNameField": "campo Name",
+    "noteAgent": "ttm:agent, según el perfil",
+    "noteAsText": "solo como texto en la línea",
+    "noteSeq": "solo números de secuencia",
+    "noteAnyId": "cualquier texto",
+    "noteXmlId": "xml:id",
+    "noteNote": "bloques NOTE",
+    "noteCommentEvt": "eventos Comment",
+    "noteXmlComment": "comentarios XML",
+    "noteBreakN": "saltos \\N",
+    "noteBr": "<br/>",
+    "defaultFilename": "subtitles",
+    "sampleName": "museum-audio-guide.vtt",
+    "sample": "WEBVTT\n\nSTYLE\n::cue(v[voice=\"Guide\"]) { color: #ffe08a; }\n\nNOTE Draft 4 – check the dates with the archive team\n\nroom-1\n00:00:01.000 --> 00:00:04.500\n<v Guide>Welcome to the east wing.\nThis room holds maps from 1820 to 1910.\n\nroom-1b\n00:00:05.000 --> 00:00:08.200 line:10% align:center\n<v Guide><i>Please do not touch the glass cases.</i>\n\nroom-2\n00:00:08.800 --> 00:00:12.000\n<v Visitor>Are the maps originals?\n\nroom-2b\n00:00:12.400 --> 00:00:16.000\n<v Guide>Most are. The copies have a <b>blue label</b>.\nBản sao có nhãn màu xanh.\n"
+  },
+  "steps": [
+    {
+      "title": "Añade un archivo de subtítulos",
+      "body": "Suelta un archivo en cualquier formato compatible, elígelo o pega el texto. El formato se detecta a partir del contenido y se muestra en **Formato de origen**; cámbialo si la detección es incorrecta."
+    },
+    {
+      "title": "Elige el formato de salida",
+      "body": "Elige SRT, WebVTT, ASS, SBV, TTML, texto sin formato, CSV o JSON. Los destinos que no pueden representar tu archivo están desactivados."
+    },
+    {
+      "title": "Ajusta los detalles",
+      "body": "Aparecen opciones según el formato elegido: identificadores para WebVTT, formato de salida para texto plano, y finales de línea o una marca de orden de bytes para programas exigentes. Tus elecciones se recuerdan en este navegador."
+    },
+    {
+      "title": "Revisa y descarga",
+      "body": "Lee los avisos de pérdidas, comprueba la vista previa y descarga el archivo con la extensión correcta."
+    }
+  ],
+  "example": {
+    "intro": "Conversión de WebVTT a SRT: los bloques STYLE y NOTE, los ajustes de entrada y los identificadores de texto se eliminan (y se notifican), las etiquetas de voz se descartan y las entradas se renumeran.",
+    "inputLabel": "Entrada WebVTT",
+    "input": "WEBVTT\n\nNOTE Draft 4\n\nroom-1\n00:00:01.000 --> 00:00:04.500\n<v Guide>Welcome to the east wing.\n\nroom-1b\n00:00:05.000 --> 00:00:08.200 line:10%\n<v Guide><i>Please do not touch the glass.</i>",
+    "outputLabel": "Salida SRT",
+    "output": "1\n00:00:01,000 --> 00:00:04,500\nWelcome to the east wing.\n\n2\n00:00:05,000 --> 00:00:08,200\n<i>Please do not touch the glass.</i>"
+  },
+  "sections": [
+    {
+      "heading": "Elegir un formato de destino",
+      "body": "- **SRT** es la opción segura por defecto: casi todos los reproductores, editores, televisores y formularios de carga lo leen.\n- **WebVTT** es obligatorio para subtítulos HTML5 con `<track>` en sitios web y conserva el posicionamiento y las voces de los hablantes.\n- **ASS** es para subtítulos con estilo: fuentes, colores, posiciones y composición tipográfica, sobre todo en VLC, mpv y codificadores de vídeo.\n- **SBV** es el formato simple de subtítulos de YouTube, solo con tiempo y texto.\n- **TTML** sirve para flujos de emisión y streaming que exigen subtítulos en XML.\n- **TXT** da una transcripción sin tiempos; **CSV** se abre en una hoja de cálculo para revisar o traducir; **JSON** es para desarrolladores que procesan entradas con código.\n\nLa guía [SRT vs WebVTT vs ASS](/guides/srt-vs-webvtt-vs-ass/) compara los tres formatos principales con más detalle."
+    },
+    {
+      "heading": "Por qué se pierde información",
+      "body": "Los formatos de subtítulos se diseñaron para tareas distintas, así que no guardan lo mismo. Al convertir de un formato más rico (ASS, WebVTT, TTML) a uno más simple (SRT, SBV, TXT), algunos detalles se quedan sin lugar donde ir. Ejemplos típicos:\n\n- Las fuentes, los colores y las posiciones `{\\pos}` de ASS desaparecen en SRT.\n- Las etiquetas de voz y los ajustes de entrada de WebVTT desaparecen en SRT.\n- Todo el formato desaparece en SBV y TXT.\n\nNada se descarta en silencio. El aviso sobre el resultado nombra cada tipo de pérdida y a cuántas entradas afecta, para que puedas elegir otro destino o corregir el archivo antes de publicar. La guía sobre [conservar el formato de los subtítulos](/guides/preserve-subtitle-formatting/) explica qué rutas conservan más."
+    },
+    {
+      "heading": "Finales de línea, marcas de orden de bytes y codificaciones",
+      "body": "La salida siempre es UTF-8, que admite todos los idiomas, incluidos vietnamita, chino y árabe. Existen dos opciones para programas antiguos:\n\n- **Finales de línea de Windows (CRLF).** Algunos reproductores físicos y herramientas antiguas de Windows los esperan. El software moderno lee ambos.\n- **BOM de UTF-8.** Una marca de orden de bytes al inicio del archivo ayuda a algunos reproductores antiguos de Windows y a aplicaciones de hojas de cálculo a reconocer UTF-8, para que los caracteres con acento no se conviertan en símbolos. Los reproductores web no la necesitan.\n\nSi la propia entrada muestra caracteres ilegibles, repárala primero con el [corrector de codificación](/es/subtitle-encoding-fixer/). Para convertir muchos archivos a la vez, usa el [conversor por lotes](/es/batch-subtitle-converter/)."
+    }
+  ],
+  "limitations": [
+    "Los estilos, el posicionamiento y los metadatos solo se conservan cuando el formato de destino puede guardarlos; todo lo demás se notifica y se descarta.",
+    "No se admiten los formatos de subtítulos basados en imágenes (SUB/IDX de DVD/Blu-ray, PGS) ni los archivos `.sub` MicroDVD basados en fotogramas.",
+    "La entrada de texto plano no tiene tiempos, así que cada línea recibe una duración predeterminada; ajústala después en el [editor](/es/subtitle-editor/).",
+    "Un archivo a la vez, de hasta 10 MB, en un navegador actual con JavaScript activado."
+  ],
+  "faq": [
+    {
+      "q": "¿Se sube mi archivo a un servidor?",
+      "a": "No. La detección, la conversión y la descarga ocurren en tu navegador. El texto de los subtítulos nunca sale de tu dispositivo."
+    },
+    {
+      "q": "¿Por qué un formato de salida aparece atenuado?",
+      "a": "Algunas combinaciones no tienen sentido para el origen detectado; esos destinos se desactivan. Si el formato de origen se detectó mal, elígelo manualmente en **Formato de origen**."
+    },
+    {
+      "q": "El formato se detectó mal. ¿Qué puedo hacer?",
+      "a": "Selecciona el formato correcto en **Formato de origen**. La detección se basa en el contenido del archivo, así que los archivos muy cortos o poco habituales pueden ser ambiguos."
+    },
+    {
+      "q": "¿Qué formato debo usar para mi sitio web?",
+      "a": "WebVTT. Los reproductores de vídeo HTML5 solo cargan WebVTT mediante el elemento `<track>`. Consulta [SRT a VTT](/es/srt-to-vtt/) para los detalles."
+    },
+    {
+      "q": "¿Puedo abrir la exportación CSV en Excel o Google Sheets?",
+      "a": "Sí. Las celdas van entrecomilladas y los valores que iniciarían una fórmula llevan un prefijo para que la hoja de cálculo los trate como texto. Activa la opción BOM si Excel muestra mal las letras con acento."
+    },
+    {
+      "q": "¿Hay una herramienta específica para mi conversión?",
+      "a": "Para los pares más comunes, sí: [SRT a VTT](/es/srt-to-vtt/), [VTT a SRT](/es/vtt-to-srt/), [ASS a SRT](/es/ass-to-srt/) y otras ofrecen opciones ajustadas a ese par."
+    }
+  ]
+}

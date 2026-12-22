@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Convertir VTT a SRT: WebVTT a SubRip online",
+    "description": "Convierte subtítulos WebVTT a SRT. Quita ajustes de entrada y bloques NOTE, renumera y puede convertir etiquetas de voz en nombres de hablante. Privado, en tu navegador."
+  },
+  "h1": "Convertir WebVTT (VTT) a SRT",
+  "intro": "Convierte un archivo de subtítulos `.vtt` en un archivo SubRip `.srt` para editores de vídeo, reproductores y formularios de carga que solo aceptan SRT. Las entradas se renumeran y todo lo que SRT no puede guardar se enumera antes de descargar.",
+  "ui": {
+    "options": "Opciones",
+    "voicePrefix": "Convertir etiquetas de voz en nombres de hablante",
+    "voicePrefixHint": "Escribe <v Mai> como \"Mai: \" al principio de la entrada. Sin esta opción, los nombres de voz se eliminan porque SRT no tiene un campo de voz.",
+    "stripFormatting": "Quitar cursiva, negrita y subrayado",
+    "stripFormattingHint": "Déjalo desactivado para conservar <i>, <b> y <u>, que la mayoría de reproductores muestran.",
+    "lineEnding": "Finales de línea",
+    "lineEndingHint": "Usa Windows (CRLF) solo para reproductores físicos antiguos o programas que lo exijan.",
+    "lineEndingLf": "Estándar (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Antes y después",
+    "previewNote": "Las primeras líneas de tu archivo WebVTT junto a las primeras líneas del resultado SRT.",
+    "wrongFormatTitle": "Esto no es un archivo WebVTT",
+    "wrongFormat": "El texto parece {detected}, no {expected}. Se convirtió a SRT de todos modos, así que revisa bien el resultado.",
+    "suggestTool": "Una opción más adecuada para este archivo:",
+    "defaultFilename": "subtitles",
+    "sampleName": "soldering-workshop.vtt",
+    "sample": "WEBVTT - Workshop recording\n\nNOTE Recorded at the maker space, rough cut 2\n\nintro\n00:00:00.500 --> 00:00:03.000\n<v Mai>Today we're soldering a simple LED badge.\n\nstep-1\n00:00:03.400 --> 00:00:06.800 align:start position:10%\n<v Jonas>First, check that the iron tip is <i>clean and shiny</i>.\n\nstep-2\n00:00:07.200 --> 00:00:10.500 line:0\n<v Mai>Hold each joint for about two seconds,\nthen let it cool on its own.\n\n00:00:11.000 --> 00:00:13.750\n<b>Safety glasses on</b> before you trim the leads.\nĐeo kính bảo hộ trước khi cắt chân linh kiện.\n"
+  },
+  "steps": [
+    {
+      "title": "Carga el archivo WebVTT",
+      "body": "Suelta un archivo `.vtt`, elige uno desde tu dispositivo o pega el texto de los subtítulos. Funcionan los archivos exportados desde YouTube, Zoom, Vimeo y reproductores HTML5."
+    },
+    {
+      "title": "Elige cómo tratar a los hablantes",
+      "body": "Si los subtítulos usan etiquetas de voz como `<v Mai>`, deja activada **Convertir etiquetas de voz en nombres de hablante** para escribirlas como `Mai: ` en el texto. Si no, los nombres se eliminan."
+    },
+    {
+      "title": "Revisa lo que SRT no puede conservar",
+      "body": "Los ajustes de entrada, los comentarios NOTE, los bloques STYLE y los identificadores de texto no tienen cabida en SRT. Se enumeran sobre el resultado con el número de entradas afectadas."
+    },
+    {
+      "title": "Descarga el archivo .srt",
+      "body": "Las entradas se numeran desde 1 y los tiempos usan el separador de coma que exige SRT. Elige los finales de línea de Windows solo si un reproductor antiguo lo requiere."
+    }
+  ],
+  "example": {
+    "intro": "Desaparecen la cabecera, el bloque NOTE y los ajustes de entrada, los identificadores de texto pasan a ser números de secuencia y `.` se convierte en `,` en las marcas de tiempo. Con los nombres de hablante activados, la etiqueta de voz pasa a ser un prefijo.",
+    "inputLabel": "Entrada WebVTT",
+    "input": "WEBVTT\n\nNOTE Recorded at the maker space\n\nintro\n00:00:00.500 --> 00:00:03.000\n<v Mai>Today we're soldering an LED badge.\n\nstep-1\n00:00:03.400 --> 00:00:06.800 align:start\n<v Jonas>Check that the tip is <i>clean</i>.",
+    "outputLabel": "Salida SRT",
+    "output": "1\n00:00:00,500 --> 00:00:03,000\nMai: Today we're soldering an LED badge.\n\n2\n00:00:03,400 --> 00:00:06,800\nJonas: Check that the tip is <i>clean</i>."
+  },
+  "sections": [
+    {
+      "heading": "Qué se conserva y qué se pierde",
+      "body": "WebVTT puede describir mucho más que SRT, así que en esta dirección es donde puede desaparecer información. El conversor conserva:\n\n- **El tiempo**, al milisegundo.\n- **Los saltos de línea** dentro de cada entrada.\n- **Cursiva, negrita y subrayado** (`<i>`, `<b>`, `<u>`), que los reproductores SRT admiten ampliamente.\n\nNo puede trasladar:\n\n- **Ajustes de entrada** como `align:start`, `line:0` o `position:10%`. SRT no tiene sintaxis de posicionamiento, así que cada entrada vuelve a la posición predeterminada del reproductor.\n- **Bloques NOTE, STYLE y REGION.** Los comentarios y el CSS se eliminan.\n- **Clases y texto ruby** como `<c.yellow>` o `<ruby>`. El texto se queda; el marcado se va.\n- **Identificadores de texto** como `intro` o `step-1`. SRT necesita números simples, así que las entradas se renumeran 1, 2, 3…\n\nCada uno de estos casos se notifica con un recuento antes de descargar, para que sepas exactamente qué ha cambiado."
+    },
+    {
+      "heading": "Voces de los hablantes en SRT",
+      "body": "WebVTT indica quién habla con etiquetas de voz: `<v Jonas>Check the tip.` Los reproductores pueden dar un estilo distinto a cada voz y los lectores de pantalla pueden anunciarlas. SRT no tiene ese campo.\n\nCon **Convertir etiquetas de voz en nombres de hablante** activada, el nombre se escribe en el texto como `Jonas: Check the tip.`, que es la convención habitual en subtítulos SRT para espectadores sordos o con dificultades auditivas. Desactívala en subtítulos de traducción donde los nombres estorbarían; los nombres se eliminan y se notifican como pérdida."
+    },
+    {
+      "heading": "Cuándo necesitas SRT en lugar de WebVTT",
+      "body": "WebVTT es el formato de la web, pero buena parte del mundo del vídeo sigue esperando SubRip:\n\n- **Editores de vídeo.** Muchas aplicaciones de edición importan subtítulos SRT con más fiabilidad que WebVTT. Consulta las guías de [Premiere Pro](/guides/import-subtitles-into-premiere-pro/) y [CapCut](/guides/import-subtitles-into-capcut/).\n- **Televisores y reproductores físicos** que leen subtítulos desde una memoria USB suelen reconocer solo `.srt` junto al archivo de vídeo.\n- **Programas de escritorio antiguos** y algunas bases de datos de subtítulos aceptan solo SRT.\n\nSi descargaste subtítulos generados automáticamente y solo necesitas las palabras, el [conversor de VTT a TXT](/es/vtt-to-txt/) es más adecuado: también elimina las líneas repetidas típicas de los subtítulos progresivos."
+    }
+  ],
+  "limitations": [
+    "El posicionamiento, las regiones, los estilos CSS y los comentarios NOTE no se pueden representar en SRT y se eliminan (cada caso se notifica).",
+    "Los subtítulos automáticos progresivos conservan sus líneas repetidas y solapadas; límpialas con la [herramienta de reparación](/es/subtitle-repair/) o con el editor.",
+    "Un archivo a la vez, de hasta 10 MB. Usa el [conversor por lotes](/es/batch-subtitle-converter/) para carpetas de archivos.",
+    "Requiere un navegador actual con JavaScript activado."
+  ],
+  "faq": [
+    {
+      "q": "¿Se sube el archivo a un servidor?",
+      "a": "No. La conversión ocurre por completo en tu navegador. El texto de los subtítulos nunca sale de tu dispositivo."
+    },
+    {
+      "q": "¿Por qué los nombres de mis entradas se sustituyen por números?",
+      "a": "SRT exige un número de secuencia antes de cada entrada, contando desde 1. Los identificadores de WebVTT como `intro` no son válidos allí, así que las entradas se renumeran en orden temporal."
+    },
+    {
+      "q": "¿Dónde han ido las posiciones de los subtítulos?",
+      "a": "SRT no tiene una forma estándar de posicionar subtítulos, así que los ajustes de entrada de WebVTT como `line:0` se eliminan y se enumeran en los avisos. Los reproductores muestran las entradas en su posición predeterminada, normalmente abajo y centradas."
+    },
+    {
+      "q": "¿Sobrevive la cursiva a la conversión?",
+      "a": "Sí. `<i>`, `<b>` y `<u>` se conservan salvo que marques la opción de quitarlas. Otras etiquetas de WebVTT, como las clases, se eliminan y se conserva el texto que contienen."
+    },
+    {
+      "q": "Mi archivo VTT tiene BOM o finales de línea de Windows. ¿Es un problema?",
+      "a": "No. Las marcas de orden de bytes (BOM) y los finales de línea CRLF se gestionan automáticamente al leer el archivo."
+    },
+    {
+      "q": "¿Puedo volver a convertir SRT a VTT más adelante?",
+      "a": "Sí, con el [conversor de SRT a VTT](/es/srt-to-vtt/). Lo que se elimina en esta conversión, como los ajustes de entrada, no vuelve."
+    }
+  ]
+}

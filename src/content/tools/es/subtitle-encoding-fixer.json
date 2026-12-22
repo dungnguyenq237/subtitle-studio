@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "title": "Corregir codificación de subtítulos y guardar en UTF-8",
+    "description": "Corrige caracteres ilegibles en subtítulos como “Tiáº¿ng Viá»‡t”. Compara codificaciones posibles, repara mojibake y guarda archivos SRT o VTT en UTF-8."
+  },
+  "h1": "Corregir caracteres ilegibles en subtítulos",
+  "intro": "Si las letras con acento aparecen como símbolos, probablemente el archivo de subtítulos se leyó con una codificación de caracteres equivocada. Compara las codificaciones probables, repara el mojibake y guarda el archivo en UTF-8, que es lo que esperan los reproductores modernos.",
+  "ui": {
+    "panelTitle": "Codificación",
+    "pasteNote": "El texto pegado ya fue decodificado por tu navegador, así que aquí no se puede cambiar la codificación original. Solo se aplica la reparación de mojibake. Para comparar codificaciones, carga el archivo original.",
+    "candidatesTitle": "Codificaciones posibles",
+    "candidatesHint": "Ordenadas según lo plausible que parezca el texto decodificado. Elige aquella en la que la vista previa se lea bien.",
+    "bestGuess": "Mejor opción",
+    "score": "Puntuación {score}",
+    "replacements": "{count} ilegibles",
+    "confidence.high": "Confianza alta",
+    "confidence.medium": "Confianza media",
+    "confidence.low": "Confianza baja",
+    "manualLabel": "Leer el archivo como",
+    "manualHint": "Los archivos en vietnamita de programas antiguos de Windows suelen ser Windows-1258. Los archivos de Europa occidental suelen ser Windows-1252.",
+    "mojibakeLabel": "Corregir mojibake",
+    "mojibakeHint": "Para texto que se decodificó con una codificación equivocada y luego se guardó, como “Ã©” en lugar de “é” o “Tiáº¿ng” en lugar de “Tiếng”.",
+    "bomLabel": "Añadir marca de orden de bytes UTF-8 (BOM)",
+    "bomHint": "Déjalo desactivado salvo que un reproductor o programa antiguo de Windows muestre texto ilegible sin ella.",
+    "vietnameseTitle": "Subtítulos en vietnamita",
+    "vietnameseNote": "Aquí se pueden decodificar archivos Unicode (UTF-8) y Windows-1258. Los archivos escritos para fuentes heredadas VNI o TCVN3 (ABC) no son una codificación de caracteres: las letras dependen de una fuente especial y esta herramienta no puede convertirlos. Usa un conversor de texto vietnamita para ellos y luego vuelve aquí para guardar en UTF-8.",
+    "resultTitle": "Resultado en UTF-8",
+    "bomFound": "Este archivo empieza con una marca de orden de bytes (BOM) de {encoding}. Se elimina del texto. Elige abajo si quieres añadir un BOM UTF-8 al archivo exportado.",
+    "decodedAs": "Leído como {encoding}",
+    "pastedMeta": "Texto pegado",
+    "exportAs": "UTF-8 {bom}",
+    "withBom": "con BOM",
+    "withoutBom": "sin BOM",
+    "fixesMeta": "{count} correcciones de mojibake",
+    "mojibakeFixed": "Se convirtieron {count} secuencias ilegibles en los caracteres originales. Revisa con atención nombres y palabras poco comunes.",
+    "mojibakeNone": "No se encontraron patrones típicos de mojibake, así que el texto no se modificó.",
+    "lostTitle": "{count} caracteres no se pueden leer",
+    "lostTextFile": "Aparecen como �. Prueba otra codificación arriba. Si todas las codificaciones los muestran, esos caracteres ya se perdieron al guardar el archivo y no se pueden recuperar.",
+    "lostTextPaste": "Aparecen como �. Los caracteres originales se perdieron antes de que el texto llegara a esta página y no se pueden recuperar. Carga el archivo original si lo tienes.",
+    "uncertainty": "La detección de la codificación es una suposición fundada, no una certeza. Los archivos cortos y los que tienen pocas letras con acento son los más difíciles de identificar. Lee la vista previa antes de descargar.",
+    "statusLoaded": "Se cargó {name}. Se encontraron {count} codificaciones posibles.",
+    "statusMojibake": "{name} parece contener mojibake, así que se activó Corregir mojibake. Compara la vista previa con lo que esperas.",
+    "statusPasted": "Texto cargado. Al texto pegado solo se le puede aplicar la reparación de mojibake.",
+    "statusChosen": "Se muestra el texto leído como {encoding}.",
+    "enc.utf-8": "UTF-8 (Unicode)",
+    "enc.utf-16le": "UTF-16 LE (Unicode)",
+    "enc.utf-16be": "UTF-16 BE (Unicode)",
+    "enc.windows-1252": "Windows-1252 (Europa occidental)",
+    "enc.windows-1258": "Windows-1258 (vietnamita)",
+    "enc.iso-8859-1": "ISO-8859-1 (Latin-1)",
+    "enc.windows-1250": "Windows-1250 (Europa central)",
+    "enc.windows-1251": "Windows-1251 (cirílico)",
+    "enc.shift_jis": "Shift_JIS (japonés)",
+    "enc.gb18030": "GB18030 (chino simplificado)",
+    "enc.big5": "Big5 (chino tradicional)",
+    "enc.euc-kr": "EUC-KR (coreano)"
+  },
+  "steps": [
+    {
+      "title": "Carga el archivo original",
+      "body": "Elige el archivo de subtítulos que muestra caracteres ilegibles. Cargar el archivo, y no texto pegado, permite a la herramienta leer los bytes originales."
+    },
+    {
+      "title": "Compara codificaciones",
+      "body": "Cada tarjeta muestra el archivo decodificado con una codificación distinta. Elige aquella en la que las letras con acento se vean bien, o selecciona una de la lista."
+    },
+    {
+      "title": "Repara el mojibake si hace falta",
+      "body": "Si el texto ya se guardó en forma ilegible, como “Tiáº¿ng”, activa **Corregir mojibake**."
+    },
+    {
+      "title": "Descarga en UTF-8",
+      "body": "Revisa la vista previa y descarga. Añade un BOM solo si un reproductor antiguo lo necesita."
+    }
+  ],
+  "example": {
+    "intro": "Subtítulos en vietnamita guardados en UTF-8, abiertos como Windows-1252 y guardados de nuevo, antes y después de la reparación de mojibake:",
+    "inputLabel": "Ilegible",
+    "input": "1\n00:00:01,000 --> 00:00:03,500\nChÃ o buá»•i sÃ¡ng, máº¹ Æ¡i!",
+    "outputLabel": "Reparado",
+    "output": "1\n00:00:01,000 --> 00:00:03,500\nChào buổi sáng, mẹ ơi!"
+  },
+  "sections": [
+    {
+      "heading": "Qué es el mojibake",
+      "body": "Un archivo de texto se guarda como bytes, y la codificación es la regla que convierte los bytes en letras. Si un programa lee los bytes con una regla distinta de la que se usó para escribirlos, se produce mojibake: letras equivocadas en lugar de las correctas.\n\nEl caso más común es un archivo UTF-8 leído como Windows-1252. En UTF-8, “é” se guarda como dos bytes. Windows-1252 lee cada byte como un carácter propio, así que “é” se convierte en “Ã©”. Si luego se guarda el texto ilegible, el archivo contiene realmente “Ã©”. Elegir otra codificación ya no ayuda, porque el problema ahora forma parte del texto. **Corregir mojibake** revierte ese paso para los patrones habituales."
+    },
+    {
+      "heading": "Por qué los subtítulos en vietnamita fallan tan a menudo",
+      "body": "El vietnamita usa muchas letras con marcas apiladas (ắ, ề, ữ). En UTF-8 la mayoría ocupan tres bytes, así que una decodificación equivocada estropea casi todas las palabras: “Tiếng Việt” se convierte en “Tiáº¿ng Viá»‡t”.\n\nLos archivos vietnamitas más antiguos tienen otras fuentes de problemas:\n\n- **Windows-1258** es una codificación real usada por programas antiguos de Windows. Esta herramienta puede leerla.\n- **VNI y TCVN3 (ABC)** eran sistemas basados en fuentes. El archivo contiene bytes occidentales normales que solo parecen vietnamita con una fuente especial instalada. No son codificaciones, así que esta herramienta no puede decodificarlos. Conviértelos antes con un conversor de vietnamita específico.\n\nLa guía sobre [corregir la codificación de subtítulos en vietnamita](/guides/fix-vietnamese-subtitle-encoding/) explica cada caso."
+    },
+    {
+      "heading": "La marca de orden de bytes (BOM), explicada",
+      "body": "Un BOM es un marcador invisible al principio de un archivo que dice “esto es Unicode”. En UTF-8 son tres bytes: `EF BB BF`. La mayoría de reproductores y sitios web modernos no lo necesitan, y algunas herramientas antiguas lo muestran como caracteres sueltos (`ï»¿`) al principio del primer subtítulo. Sin embargo, algunos programas antiguos de Windows y reproductores de televisión solo reconocen UTF-8 cuando el BOM está presente.\n\nSi el archivo original tenía un BOM, la herramienta lo indica y lo elimina del texto. De forma predeterminada, la exportación no lleva BOM. Activa la opción solo si tu reproductor muestra texto ilegible sin él."
+    }
+  ],
+  "limitations": [
+    "Los caracteres que se sustituyeron por `?` o `�` antes de que el archivo llegara a ti se han perdido. Ninguna herramienta puede restaurarlos, porque la información original ya no está en el archivo.",
+    "La detección es una suposición ordenada. Los archivos cortos, o con pocas letras que no sean inglesas, pueden decodificarse de forma plausible en más de una codificación, así que lee la vista previa.",
+    "No se admite el texto vietnamita basado en fuentes VNI y TCVN3 (ABC).",
+    "La reparación de mojibake revierte UTF-8 leído como Windows-1252 o Latin-1. El texto estropeado dos veces, o mediante otras codificaciones, puede repararse solo en parte."
+  ],
+  "faq": [
+    {
+      "q": "¿Por qué mis subtítulos muestran “Ã©” o “Ä‘” en lugar de letras con acento?",
+      "a": "El archivo es UTF-8 pero se leyó como Windows-1252 o Latin-1. Si lo hace el reproductor, guardar el archivo en UTF-8 (opcionalmente con BOM) suele solucionarlo. Si el texto ilegible está en el propio archivo, activa **Corregir mojibake**."
+    },
+    {
+      "q": "¿Qué codificación debo elegir para vietnamita?",
+      "a": "Prueba primero UTF-8 y luego Windows-1258. Si ninguna vista previa se lee bien y el archivo viene de un programa vietnamita antiguo, puede usar fuentes VNI o TCVN3, que esta herramienta no puede convertir."
+    },
+    {
+      "q": "¿Se pueden recuperar los caracteres que aparecen como signos de interrogación?",
+      "a": "No. Cuando un programa sustituyó un carácter por `?` o `�` y guardó el archivo, el carácter original se perdió. Busca una copia anterior del archivo."
+    },
+    {
+      "q": "¿Debo añadir un BOM?",
+      "a": "Normalmente no. Añádelo solo si un reproductor o programa antiguo de Windows sigue mostrando texto ilegible tras guardar en UTF-8."
+    },
+    {
+      "q": "¿Por qué no puedo elegir la codificación del texto pegado?",
+      "a": "Cuando se pega el texto, tu sistema ya convirtió los bytes en caracteres. Los bytes originales ya no están, así que solo puede ayudar la reparación de mojibake. Carga el archivo original para comparar codificaciones."
+    },
+    {
+      "q": "¿Se sube mi archivo para detectar la codificación?",
+      "a": "No. La detección y la conversión se ejecutan en tu navegador. El archivo nunca sale de tu dispositivo."
+    }
+  ]
+}

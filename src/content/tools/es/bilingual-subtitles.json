@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "title": "Subtítulos bilingües: dos idiomas en un solo archivo",
+    "description": "Combina dos pistas de subtítulos en un solo archivo SRT o ASS bilingüe. Empareja entradas por tiempo o número, corrige emparejamientos a mano y elige colores en tu navegador."
+  },
+  "h1": "Creador de subtítulos bilingües",
+  "intro": "Combina dos pistas de subtítulos, por ejemplo inglés y vietnamita, en un solo archivo que muestra ambos idiomas a la vez. Las entradas se emparejan por marca de tiempo o por número, y puedes corregir cualquier emparejamiento a mano antes de descargar un archivo SRT, ASS o WebVTT.",
+  "ui": {
+    "primaryLabel": "Pista principal",
+    "primaryTitle": "Suelta el archivo de subtítulos principal",
+    "secondaryLabel": "Segundo idioma",
+    "secondaryTitle": "Suelta el archivo del segundo idioma",
+    "secondaryHint": "Cualquier formato compatible. Los tiempos pueden diferir un poco de los de la pista principal.",
+    "optionsTitle": "Emparejamiento y diseño",
+    "matchLegend": "Emparejar entradas",
+    "matchTime": "Por marca de tiempo",
+    "matchIndex": "Por número de entrada",
+    "matchHint": "El emparejamiento por marca de tiempo admite distinto número de entradas. Los números de entrada solo funcionan cuando ambos archivos se dividieron igual.",
+    "toleranceLabel": "Tolerancia de tiempo",
+    "toleranceHint": "Cuánto pueden diferir dos horas de inicio y aun así contar como la misma línea.",
+    "orderLabel": "Orden de los idiomas",
+    "orderPrimary": "Primero el idioma principal (línea superior)",
+    "orderSecondary": "Primero el segundo idioma (línea superior)",
+    "formatHint": "ASS admite colores y estilos de forma fiable. SRT funciona en más reproductores.",
+    "colorsLabel": "Color de cada idioma",
+    "colorsHint": "La salida ASS usa dos estilos. La salida SRT usa etiquetas <font color>, que no todos los reproductores admiten.",
+    "colorPrimary": "Color del idioma principal",
+    "colorSecondary": "Color del segundo idioma",
+    "keepUnmatchedLabel": "Conservar las entradas sin pareja como entradas propias",
+    "keepUnmatchedHint": "Si está desactivado, las líneas que no tienen pareja en la otra pista se quedan fuera del resultado.",
+    "alignTitle": "Vista previa del alineamiento",
+    "alignHint": "Revisa cada pareja. Usa el menú o los botones de flecha para emparejar una línea con otra entrada, desemparejarla o decidir si una línea sin pareja se queda en el archivo.",
+    "realign": "Recalcular alineamiento",
+    "shiftFollowingLabel": "Los botones de flecha también desplazan todas las parejas siguientes",
+    "shiftFollowingHint": "Útil cuando una línea de más o de menos desajusta todas las parejas posteriores.",
+    "resultTitle": "Archivo de subtítulos bilingües",
+    "loadedTrack": "{track}: se cargó {name} ({format}, {count} entradas).",
+    "needSecondary": "Ahora añade la pista del segundo idioma.",
+    "needPrimary": "Ahora añade la pista principal.",
+    "alignedSummary": "Parejas emparejadas: {pairs}. Líneas principales sin pareja: {primary}. Líneas del segundo idioma sin pareja: {secondary}.",
+    "manualReset": "Se recalculó el alineamiento, así que se borraron las correcciones manuales.",
+    "status_matched": "Emparejada",
+    "status_offset": "Revisar tiempo",
+    "status_manual": "Editada",
+    "status_shared": "Compartida",
+    "status_primary_only": "Solo principal",
+    "status_secondary_only": "Solo segundo idioma",
+    "statPairs": "Parejas",
+    "statPrimaryOnly": "Solo principal",
+    "statSecondaryOnly": "Solo segundo idioma",
+    "statManual": "Editadas por ti",
+    "pagerLabel": "Páginas de la tabla",
+    "pageOf": "Página {page} de {pages}",
+    "pagePrev": "Página anterior",
+    "pageNext": "Página siguiente",
+    "keepOwn": "Conservar como entrada propia",
+    "shiftUp": "Emparejar la línea principal {n} con la entrada anterior del segundo idioma",
+    "shiftDown": "Emparejar la línea principal {n} con la entrada siguiente del segundo idioma",
+    "unpair": "Desemparejar",
+    "unpairLabel": "Desemparejar la línea principal {n}",
+    "pairWith": "Entrada del segundo idioma emparejada con la línea principal {n}",
+    "noPairing": "Sin pareja",
+    "colPrimary": "Texto principal",
+    "colSecondary": "Texto del segundo idioma",
+    "colDelta": "Δ ms",
+    "colActions": "Corregir",
+    "srtColorNote": "Los colores se escriben como etiquetas <font color>. VLC y muchos reproductores de escritorio las muestran; algunos televisores, sitios web y editores las ignoran o muestran las etiquetas como texto. Elige ASS para colores fiables.",
+    "vttColorNote": "Los colores no se aplican en la salida WebVTT. Elige ASS o SRT para dar color a cada idioma.",
+    "assNote": "Cada idioma es un estilo ASS independiente (Primary y Secondary), así que puedes cambiarles el estilo más tarde en un editor ASS.",
+    "unmatchedTitle": "Algunas líneas no tienen pareja en la otra pista",
+    "unmatchedPrimary": "Entradas principales sin pareja: {list}",
+    "unmatchedSecondary": "Entradas del segundo idioma sin pareja: {list}",
+    "droppedNote": "Líneas sin pareja que se dejaron fuera del resultado: {count}.",
+    "keptNote": "Las líneas sin pareja se conservan como entradas propias. Revísalas en la vista previa del alineamiento."
+  },
+  "steps": [
+    {
+      "title": "Añade la pista principal",
+      "body": "Suelta, elige o pega los subtítulos cuyo tiempo te inspire más confianza, normalmente el idioma original. Su tiempo se usa para cada línea combinada."
+    },
+    {
+      "title": "Añade el segundo idioma",
+      "body": "Carga la otra pista en el segundo cuadro. Puede tener otro formato y sus entradas pueden estar divididas de otra manera."
+    },
+    {
+      "title": "Revisa el alineamiento",
+      "body": "Empareja por marca de tiempo (con una tolerancia) o por número de entrada. Las líneas que necesitan atención aparecen etiquetadas; vuelve a emparejarlas, desemparéjalas o consérvalas con los controles de cada fila."
+    },
+    {
+      "title": "Elige orden, colores y formato",
+      "body": "Pon cualquiera de los idiomas arriba, da color a cada uno si quieres y elige SRT, ASS o WebVTT."
+    },
+    {
+      "title": "Descarga y prueba",
+      "body": "Descarga el archivo y reprodúcelo con tu vídeo. Continúa en el [editor de subtítulos](/es/subtitle-editor/) si algunas líneas necesitan retoques."
+    }
+  ],
+  "example": {
+    "intro": "Dos pistas con tiempos ligeramente distintos pasan a ser una sola entrada que muestra ambos idiomas. Se conserva el tiempo de la pista principal.",
+    "inputLabel": "Pistas en inglés y vietnamita",
+    "input": "English (primary)\n1\n00:00:01,000 --> 00:00:03,200\nGood morning! Did you sleep well?\n\nVietnamese (second language)\n1\n00:00:01,150 --> 00:00:03,300\nChào buổi sáng! Em ngủ ngon không?",
+    "outputLabel": "SRT bilingüe",
+    "output": "1\n00:00:01,000 --> 00:00:03,200\nGood morning! Did you sleep well?\nChào buổi sáng! Em ngủ ngon không?"
+  },
+  "sections": [
+    {
+      "heading": "Subtítulos bilingües para aprender idiomas",
+      "body": "Ver una línea en un idioma que conoces junto al idioma que estás aprendiendo te permite comprobar el significado al instante sin pausar el vídeo. Unos cuantos hábitos lo hacen más eficaz:\n\n- **Empieza con tu idioma más fuerte arriba** y cambia el orden cuando puedas seguir la mayor parte del diálogo.\n- **Usa un color más discreto para el idioma de apoyo** para que tu vista vaya primero al idioma que practicas.\n- **Vuelve a ver escenas cortas** solo con el idioma que aprendes, usando la misma fuente de subtítulos, para comprobar qué recuerdas.\n\nSi solo tienes subtítulos en un idioma, el [flujo de traducción](/es/subtitle-translator/) te ayuda a producir primero la segunda pista. La guía sobre [subtítulos para aprender idiomas](/guides/subtitles-for-language-learning/) tiene más ideas."
+    },
+    {
+      "heading": "Legibilidad: dos idiomas en pantalla",
+      "body": "Dos idiomas duplican la carga de lectura, así que el resultado se sigue mejor cuando cada idioma ocupa **como máximo dos líneas**. Cuatro líneas de texto cubren buena parte de la imagen y son difíciles de leer en el tiempo que una línea permanece en pantalla.\n\n- Si una pista tiene entradas largas, acórtalas en el [editor de subtítulos](/es/subtitle-editor/) antes de combinar.\n- Emparejar por marca de tiempo es más seguro que por número de entrada cuando los traductores unieron o dividieron líneas.\n- Una pequeña diferencia constante entre pistas es normal. Si una pista va de forma constante adelantada o atrasada más de un segundo, corrígelo primero con [Sincronizar subtítulos](/es/subtitle-sync/) y luego combina.\n- Cuando una entrada del segundo idioma abarca dos entradas principales, puedes emparejarla con ambas (se muestra dos veces) o conservarla como entrada propia."
+    },
+    {
+      "heading": "Colores y compatibilidad con reproductores",
+      "body": "Los archivos **ASS** guardan los colores como estilos. Los reproductores que muestran ASS, como VLC, mpv y MPC-HC, los muestran de forma fiable, y los dos estilos (Primary y Secondary) se pueden modificar después en un editor ASS como Aegisub.\n\n**SRT** no tiene compatibilidad oficial con colores. Los colores se escriben como etiquetas `<font color=\"#rrggbb\">`, una convención no oficial que muchos reproductores de escritorio entienden. Algunos televisores, dispositivos de streaming, editores de vídeo y sitios web ignoran las etiquetas, y unos pocos las muestran como texto literal. Si tienes dudas, prueba en el dispositivo donde vas a verlo, o elige ASS.\n\nLos colores en **WebVTT** requieren clases CSS definidas por el reproductor web, así que esta herramienta escribe WebVTT bilingüe sin color."
+    }
+  ],
+  "limitations": [
+    "Cada línea combinada usa la hora de inicio y fin de la pista principal. Las líneas del segundo idioma que duran más se recortan a esa ventana.",
+    "El menú de emparejamiento lista solo entradas cercanas; usa los botones de flecha para moverte más lejos.",
+    "En la salida ASS los dos idiomas son eventos independientes que el reproductor apila. Los reproductores sin gestión de colisiones pueden dibujarlos uno encima de otro.",
+    "El formato más allá de cursiva, negrita y subrayado (posiciones, karaoke, efectos) no se traslada al archivo combinado.",
+    "Esta herramienta no traduce. Ambas pistas deben existir ya; consulta el [flujo de traducción](/es/subtitle-translator/) para crear una."
+  ],
+  "faq": [
+    {
+      "q": "¿Envía esto mis subtítulos a Google o a una IA?",
+      "a": "No. Ambos archivos se leen y combinan con código que se ejecuta en tu navegador. No se sube nada ni se contacta con ningún servicio de traducción."
+    },
+    {
+      "q": "¿Qué pasa si los dos archivos tienen distinto número de entradas?",
+      "a": "Empareja por marca de tiempo. Las líneas cuyas horas de inicio están dentro de la tolerancia se emparejan, y cada línea sin pareja se enumera por número de entrada para que la emparejes a mano, la conserves como entrada propia o la dejes fuera."
+    },
+    {
+      "q": "¿Qué tolerancia de tiempo debo usar?",
+      "a": "500 ms sirve para la mayoría de pistas hechas para el mismo vídeo. Auméntala cuando una pista vaya un poco retrasada todo el rato. Si la diferencia es mayor de uno o dos segundos, desplaza esa pista antes con [Sincronizar subtítulos](/es/subtitle-sync/)."
+    },
+    {
+      "q": "¿Se conservan los acentos y las escrituras no latinas?",
+      "a": "Sí. El archivo se escribe en UTF-8, así que los signos diacríticos del vietnamita, el chino, el japonés, el árabe y otras escrituras se conservan exactamente como aparecen en tus pistas. Si una pista ya muestra caracteres ilegibles, repárala con el [corrector de codificación](/es/subtitle-encoding-fixer/) antes de combinar."
+    },
+    {
+      "q": "¿Por qué no se ven mis colores?",
+      "a": "Probablemente tu reproductor ignora las etiquetas `<font>` de SRT. Exporta ASS, que guarda los colores como estilos, o comprueba si tu reproductor tiene una opción para activar los estilos de subtítulos."
+    },
+    {
+      "q": "¿Puedo poner el segundo idioma arriba?",
+      "a": "Sí. Elige qué idioma va primero en Orden de los idiomas. En SRT y WebVTT el primer idioma es la línea superior; en ASS el primer idioma se apila encima del otro."
+    }
+  ]
+}

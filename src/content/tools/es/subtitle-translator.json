@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "title": "Flujo de traducción de subtítulos: exportar y reconstruir",
+    "description": "Exporta el texto de los subtítulos con marcadores, tradúcelo con la herramienta que prefieras, impórtalo, revísalo línea a línea y reconstruye un SRT con tiempos o un archivo bilingüe."
+  },
+  "h1": "Flujo de traducción de subtítulos",
+  "intro": "Convierte un archivo de subtítulos en texto listo para traducir, recupera la traducción, revísala junto al original y reconstruye un archivo con el tiempo original. Esta página no traduce nada por sí sola; el traductor opcional en el dispositivo solo funciona cuando tu navegador lo ofrece y tú lo inicias.",
+  "ui": {
+    "stepLoad": "Carga los subtítulos que quieres traducir",
+    "stepExport": "Exporta el texto para traducirlo",
+    "exportIntro": "Descarga o copia el texto, tradúcelo con la herramienta o el traductor que prefieras y vuelve al paso 3.",
+    "exportTipMarkers": "Mantén cada marcador [n] exactamente como está. Los marcadores indican a esta página a qué entrada pertenece cada traducción.",
+    "exportTipOrder": "Traduce cada bloque por separado. No unas, dividas ni reordenes bloques.",
+    "exportTipPrivacy": "La exportación ocurre en tu dispositivo. No se envía nada a ninguna parte salvo que pegues tú mismo el texto en otro servicio.",
+    "exportFormatLegend": "Exportar como",
+    "exportFormatHint": "El texto sin formato sirve para traductores, documentos y herramientas de chat. JSON sirve para herramientas que manejan datos estructurados.",
+    "exportTxt": "Texto numerado",
+    "exportJson": "JSON",
+    "exportDownload": "Descargar texto",
+    "exportCopy": "Copiar texto",
+    "exportPreview": "Previsualizar el texto exportado",
+    "stepImport": "Importa la traducción",
+    "importIntro": "Pega el texto traducido o elige el archivo. Cada bloque se empareja con su entrada mediante su marcador [n]; un archivo de subtítulos completamente traducido se empareja por orden de entrada.",
+    "importTitle": "Suelta el texto traducido",
+    "importHint": "Texto numerado, JSON del paso 2 o un archivo de subtítulos traducido",
+    "onDeviceTitle": "Opcional: traducción en el dispositivo desde el navegador",
+    "onDeviceLabel": "Traducción en el dispositivo desde el navegador (experimental, la calidad varía). Se ejecuta en local en Chrome cuando es compatible y puede descargar un modelo de idioma la primera vez. Los resultados van a la columna de traducción para que los revises; no empieza nada hasta que hagas clic.",
+    "onDeviceUnavailable": "Tu navegador no ofrece traducción en el dispositivo. Usa los pasos 2 y 3 con cualquier herramienta de traducción de confianza, o escribe las traducciones en el editor de abajo.",
+    "onDeviceSource": "Traducir desde",
+    "onDeviceTarget": "Traducir a",
+    "onDeviceOnlyMissing": "Solo las entradas que aún no tienen traducción",
+    "onDeviceDetect": "Detectar idioma de origen",
+    "onDeviceStart": "Traducir en este dispositivo",
+    "stepEdit": "Revisa y edita las traducciones",
+    "missingOnly": "Mostrar solo las que faltan",
+    "nextMissing": "Ir a la siguiente que falta",
+    "editorHint": "Pulsa Tab para pasar a la siguiente traducción. Mantén cada traducción en dos líneas cortas como máximo para que se pueda leer a tiempo.",
+    "stepBuild": "Reconstruye el archivo de subtítulos",
+    "buildTranslatedTitle": "Subtítulos traducidos",
+    "formatSame": "Igual que el original",
+    "untranslatedLabel": "Entradas sin traducción",
+    "untranslatedKeep": "Conservar el texto original",
+    "untranslatedSkip": "Dejarlas fuera",
+    "buildTranslated": "Crear archivo traducido",
+    "buildBilingualTitle": "Subtítulos bilingües (original + traducción)",
+    "biOrderLabel": "Línea superior",
+    "biOrderOriginal": "Primero el original",
+    "biOrderTranslation": "Primero la traducción",
+    "buildBilingual": "Crear archivo bilingüe",
+    "draftHint": "Tu trabajo no se guarda salvo que guardes un borrador. Un borrador se queda solo en este navegador, hasta que lo borres o borres los datos del sitio.",
+    "draftSave": "Guardar borrador en este navegador",
+    "draftDelete": "Borrar borrador",
+    "resultTitle": "Subtítulos reconstruidos",
+    "progress": "{done} de {total} entradas traducidas",
+    "loaded": "Se cargó {name} ({format}, {count} entradas). Exporta el texto en el paso 2 o empieza a escribir en el editor.",
+    "confirmDiscard": "¿Descartar las traducciones que has introducido para el archivo actual?",
+    "importNeedSource": "Carga primero los subtítulos originales en el paso 1.",
+    "importByOrder": "Esto parece un archivo de subtítulos, así que las traducciones se emparejaron por orden de entrada. Revisa las primeras y últimas líneas.",
+    "importReplaced": "Traducciones que reemplazaron texto que ya habías introducido: {count}.",
+    "importMissingTitle": "Entradas sin traducción: {count}",
+    "importMissingList": "Números de entrada: {list}. Se conserva su texto original salvo que elijas dejarlas fuera al reconstruir.",
+    "importExtraTitle": "Bloques traducidos que no coinciden con ninguna entrada: {count}",
+    "importExtraHint": "Se ignoraron. Probablemente la herramienta de traducción cambió, eliminó o unió un marcador.",
+    "reviewMissing": "Revisar las entradas que faltan",
+    "importDone": "Se importaron traducciones de {count} de {total} entradas.",
+    "importNothing": "No se pudo emparejar ninguna traducción. Comprueba que los marcadores [n] sigan en el texto.",
+    "allTranslated": "Todas las entradas tienen traducción.",
+    "noRows": "No hay entradas que mostrar.",
+    "translationFor": "Traducción de la entrada {n}",
+    "editorCaption": "Texto original y traducción de cada entrada",
+    "colTime": "Tiempo",
+    "colOriginal": "Original",
+    "colTranslation": "Traducción",
+    "pagerLabel": "Páginas del editor",
+    "pageOf": "Página {page} de {pages}",
+    "pagePrev": "Página anterior",
+    "pageNext": "Página siguiente",
+    "nothingToBuild": "No hay entradas que escribir. Añade traducciones o conserva el texto original de las entradas sin traducir.",
+    "buildKeptOriginal": "Entradas que siguen en el idioma original: {count}.",
+    "buildSkipped": "Entradas dejadas fuera por no tener traducción: {count}. El tiempo del resto de entradas no cambia.",
+    "bilingualMissing": "Entradas que muestran solo el original por no tener traducción: {count}.",
+    "onDeviceDetecting": "Detectando el idioma en este dispositivo…",
+    "onDeviceDetected": "Idioma detectado: {language}. Compruébalo antes de traducir.",
+    "onDeviceNotDetected": "No se pudo detectar el idioma. Elígelo manualmente.",
+    "onDeviceSameLanguage": "Elige dos idiomas distintos.",
+    "onDeviceNothing": "No hay nada que traducir. Todas las entradas seleccionadas ya tienen traducción.",
+    "onDevicePairUnavailable": "Tu navegador no puede traducir de {source} a {target} en este dispositivo. Prueba otro par de idiomas o usa los pasos de exportar e importar.",
+    "onDeviceStarting": "Iniciando la traducción en el dispositivo…",
+    "onDeviceDownloading": "Preparando el modelo de idioma. La primera vez, tu navegador puede necesitar descargarlo.",
+    "onDeviceDownloadProgress": "Descargando el modelo de idioma: {percent}%",
+    "onDeviceProgress": "{done} de {total} entradas traducidas en este dispositivo…",
+    "onDeviceDone": "Se tradujeron {count} entradas en este dispositivo. Revisa cada línea antes de publicar.",
+    "onDeviceCancelled": "Detenido. Entradas traducidas antes de detenerse: {count}.",
+    "onDeviceFailed": "No traducidas: entradas {list}.",
+    "onDeviceError": "La traducción en el dispositivo no está disponible ahora mismo: {message}",
+    "draftSaved": "Borrador guardado en este navegador a las {time}. Los cambios posteriores solo se conservan si vuelves a guardar.",
+    "draftFailed": "No se pudo guardar el borrador. El almacenamiento del navegador puede estar desactivado o lleno.",
+    "draftDeleted": "Borrador eliminado de este navegador.",
+    "draftFound": "Hay un borrador guardado disponible",
+    "draftFoundDetail": "{name}, guardado {date}: {done} de {total} entradas traducidas.",
+    "draftRestore": "Restaurar borrador",
+    "draftRestored": "Borrador restaurado."
+  },
+  "steps": [
+    {
+      "title": "Carga los subtítulos",
+      "body": "Suelta, elige o pega los subtítulos que quieres traducir. Cada entrada conserva su número y su tiempo."
+    },
+    {
+      "title": "Exporta el texto",
+      "body": "Descarga o copia el texto numerado (o JSON). Cada bloque empieza con un marcador como `[12]` que lo vincula con su entrada."
+    },
+    {
+      "title": "Tradúcelo a tu manera",
+      "body": "Usa un traductor profesional, un compañero o cualquier herramienta de traducción de confianza, y deja los marcadores sin cambios."
+    },
+    {
+      "title": "Importa y revisa",
+      "body": "Pega o abre la traducción. Los bloques ausentes y los sobrantes se notifican por número de entrada, y puedes editar cada línea junto al original."
+    },
+    {
+      "title": "Reconstruye y descarga",
+      "body": "Escribe los subtítulos traducidos en el formato original u otro, o un archivo bilingüe con ambos idiomas."
+    }
+  ],
+  "example": {
+    "intro": "El texto exportado contiene solo marcadores de entrada y texto. Tras la traducción, los marcadores permiten a la página devolver cada línea a su tiempo original.",
+    "inputLabel": "Exportado para traducir",
+    "input": "[1] Good morning! Did you sleep well?\n\n[2] Not really. The rain kept me up\nall night.\n\n[3] [Thunder rumbles]",
+    "outputLabel": "Texto traducido para importar",
+    "output": "[1] Chào buổi sáng! Em ngủ ngon không?\n\n[2] Không ngon lắm. Mưa làm em\nthức trắng cả đêm.\n\n[3] [Sấm rền]"
+  },
+  "sections": [
+    {
+      "heading": "Por qué el tiempo se queda en el archivo original",
+      "body": "Los traductores solo necesitan las palabras. Los tiempos, los números de entrada y los estilos se quedan aquí, y el archivo reconstruido reutiliza la hora de inicio y fin original de cada entrada, así que unos subtítulos que estaban sincronizados siguen sincronizados.\n\nEsto también evita un problema habitual al pegar un SRT entero en una herramienta de traducción: las marcas de tiempo se alteran, las flechas se convierten en otros caracteres o se traducen los números, y el archivo deja de abrirse. Si tu traducción es más larga que el original, revisa después la velocidad de lectura con el [control de calidad](/es/subtitle-quality-checker/)."
+    },
+    {
+      "heading": "Mantener intactos los marcadores [n]",
+      "body": "- Deja cada marcador exactamente como se exportó: corchetes, número, sin nada traducido dentro.\n- Mantén un bloque traducido por marcador. Si una herramienta une dos bloques, la segunda entrada se notifica como ausente.\n- Los saltos de línea dentro de un bloque se conservan. Las líneas en blanco entre bloques ayudan, pero lo que cuenta son los marcadores.\n- Si una herramienta no deja de romper los marcadores, prueba la exportación JSON, o traduce por partes más pequeñas e impórtalas una tras otra; cada importación solo rellena las entradas que contiene.\n\nTras importar, cualquier entrada sin traducción se enumera por número, y los bloques que no coinciden con ninguna entrada se cuentan para que puedas encontrar el problema."
+    },
+    {
+      "heading": "Revisar la traducción automática",
+      "body": "La traducción automática, incluido el traductor opcional en el dispositivo, es un borrador. Antes de publicar, lee cada línea con el original y el vídeo:\n\n- **Nombres y términos**: mantén coherentes los nombres de personajes, marcas y términos recurrentes.\n- **Quién habla**: muchos idiomas marcan el género, la cortesía o la relación (por ejemplo, los pronombres vietnamitas como *anh*, *em* y *chị*). Las máquinas suelen acertar poco sin ver la escena.\n- **Modismos y chistes**: las traducciones literales rara vez funcionan; reescribe según el sentido.\n- **Números, unidades y fechas**: comprueba que estén convertidos donde el público lo espera.\n\nUsa *Mostrar solo las que faltan* e *Ir a la siguiente que falta* para repasar los huecos con rapidez."
+    },
+    {
+      "heading": "Consejos para traducir subtítulos",
+      "body": "- **Condensa.** Los espectadores leen mientras miran. Muchas guías de estilo apuntan a unos 15–17 caracteres por segundo; las traducciones más largas son difíciles de seguir, así que acorta en lugar de traducir cada palabra.\n- **Dos líneas como máximo**, de unos 42 caracteres o menos cada una, y divide las líneas en límites naturales de frase.\n- **Las indicaciones de sonido y el texto en pantalla**, como letreros o subtítulos entre corchetes, también hay que traducirlos, siguiendo las convenciones del público de destino.\n- **Una idea por entrada.** Como el tiempo se reutiliza, una frase que continúa en la siguiente entrada debería leerse con naturalidad aunque se divida ahí.\n\nPara mostrar ambos idiomas juntos a quienes aprenden, usa **Crear archivo bilingüe** aquí o el [creador de subtítulos bilingües](/es/bilingual-subtitles/) para dos pistas ya existentes."
+    }
+  ],
+  "limitations": [
+    "Esta página no incluye ningún servicio de traducción. La traducción en el dispositivo solo se ofrece en navegadores que incluyen la API Translator integrada (actualmente algunas versiones de Chrome de escritorio) y solo para los pares de idiomas que admite el navegador.",
+    "Cada traducción sustituye exactamente una entrada original. Dividir, unir o reajustar el tiempo de las entradas se hace después en el [editor de subtítulos](/es/subtitle-editor/).",
+    "El texto sin formato sin marcadores [n] solo se puede emparejar por orden de bloques, lo que falla en cuanto falta un bloque.",
+    "La traducción en el dispositivo trabaja con texto plano: las cursivas y formatos similares, así como los saltos de línea dentro de una entrada, no se trasladan. Vuelve a añadirlos durante la revisión si hace falta.",
+    "Los borradores se guardan solo en este navegador y solo cuando haces clic en Guardar borrador. Los archivos muy grandes pueden superar el límite de almacenamiento del navegador."
+  ],
+  "faq": [
+    {
+      "q": "¿Envía esto mis subtítulos a Google o a una IA?",
+      "a": "No. Esta página nunca envía el texto de tus subtítulos a ninguna parte. Si tu navegador ofrece traducción en el dispositivo y la inicias, el navegador ejecuta la traducción en local; puede descargar un modelo de idioma la primera vez, pero la página no sube tu texto. Si pegas tú mismo el texto exportado en un servicio en línea, se aplican los términos de ese servicio."
+    },
+    {
+      "q": "¿Es un traductor con IA?",
+      "a": "No. Es un flujo de trabajo para traducir subtítulos con el traductor o la herramienta que elijas manteniendo el tiempo intacto. La función opcional en el dispositivo es el traductor experimental del propio navegador, claramente etiquetado, y sus resultados siempre necesitan revisión."
+    },
+    {
+      "q": "¿Qué pasa con las líneas que faltan en mi traducción?",
+      "a": "Tras importar, las entradas ausentes se enumeran por número. Puedes rellenarlas en el editor, conservar el texto original o dejarlas fuera al reconstruir. El tiempo del resto de entradas no cambia."
+    },
+    {
+      "q": "¿Puedo importar un SRT traducido en lugar de la exportación de texto?",
+      "a": "Sí. Un archivo de subtítulos traducido se empareja por orden de entrada, así que funciona mejor cuando la traducción tiene el mismo número de entradas que el original. Las diferencias de cantidad se notifican."
+    },
+    {
+      "q": "¿Funciona con idiomas de derecha a izquierda?",
+      "a": "Sí. Los campos de texto detectan la dirección automáticamente, así que las traducciones en árabe, hebreo y persa se muestran correctamente mientras editas, y la salida es UTF-8. Cómo se vea la puntuación en pantalla sigue dependiendo del reproductor de vídeo."
+    },
+    {
+      "q": "¿Se guarda mi trabajo si cierro la pestaña?",
+      "a": "Solo si haces clic en Guardar borrador en este navegador. De lo contrario no se guarda nada. Borrar borrador lo elimina, y la página te avisa antes de salir con traducciones sin guardar."
+    }
+  ]
+}

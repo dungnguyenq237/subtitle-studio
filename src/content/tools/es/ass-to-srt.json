@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Convertir ASS a SRT: SubStation Alpha a SubRip",
+    "description": "Convierte subtítulos ASS o SSA a SRT. Gestiona comas en el diálogo, saltos \\N y cursivas, y enumera los estilos, posiciones y efectos que SRT no puede conservar."
+  },
+  "h1": "Convertir ASS / SSA a SRT",
+  "intro": "Convierte subtítulos Advanced SubStation Alpha (`.ass`) o SubStation Alpha (`.ssa`) en SubRip (`.srt`) simple, que casi cualquier reproductor, editor y formulario de carga acepta. Ves exactamente qué estilos se pierden antes de descargar.",
+  "ui": {
+    "options": "Opciones",
+    "stripFormatting": "Quitar cursiva, negrita y subrayado",
+    "stripFormattingHint": "De forma predeterminada {\\i1}, {\\b1} y {\\u1} pasan a <i>, <b> y <u>. Márcalo para obtener texto completamente plano.",
+    "voicePrefix": "Añadir nombres de actor como etiquetas de hablante",
+    "voicePrefixHint": "Escribe el campo Name de cada línea como \"Linh: \" antes del texto. Déjalo desactivado si el campo contiene notas de producción.",
+    "lineEnding": "Finales de línea",
+    "lineEndingHint": "Usa Windows (CRLF) solo para reproductores físicos antiguos o programas que lo exijan.",
+    "lineEndingLf": "Estándar (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Antes y después",
+    "previewNote": "El inicio de la sección [Events] de tu archivo junto a las primeras líneas del resultado SRT.",
+    "wrongFormatTitle": "Esto no es un archivo ASS ni SSA",
+    "wrongFormat": "El texto parece {detected}, no {expected}. Se convirtió a SRT de todos modos, así que revisa el resultado.",
+    "suggestTool": "Una opción más adecuada para este archivo:",
+    "defaultFilename": "subtitles",
+    "sampleName": "night-market.ass",
+    "sample": "[Script Info]\nTitle: Night market walk\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2,1,2,40,40,40,1\nStyle: Sign,Georgia,52,&H0000E5FF,&H000000FF,&H00202020,&H64000000,1,0,0,0,100,100,0,0,1,2,0,8,40,40,60,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nComment: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,Timing checked against rough cut v3\nDialogue: 0,0:00:01.20,0:00:04.00,Default,Linh,0,0,0,,The stalls open at six, close at midnight.\nDialogue: 0,0:00:04.50,0:00:07.80,Default,Linh,0,0,0,,Try the grilled corn first,\\Nthen the sugarcane juice.\nDialogue: 0,0:00:08.20,0:00:11.00,Default,Sam,0,0,0,,{\\i1}Is it always this busy?{\\i0}\nDialogue: 1,0:00:08.20,0:00:11.00,Sign,,0,0,0,,{\\pos(960,120)}NIGHT MARKET – CHỢ ĐÊM\nDialogue: 0,0:00:11.50,0:00:15.00,Default,Linh,0,0,0,,Only on weekends.\\NChỉ vào cuối tuần thôi.\n"
+  },
+  "steps": [
+    {
+      "title": "Carga el archivo ASS o SSA",
+      "body": "Suelta el archivo `.ass` o `.ssa`, elígelo o pega el texto del script. Funcionan los archivos de Aegisub, de lanzamientos de fansub y de editores de vídeo."
+    },
+    {
+      "title": "Decide sobre el formato y los nombres",
+      "body": "La cursiva, la negrita y el subrayado se convierten a etiquetas SRT de forma predeterminada. Si quieres, escribe el campo **Name** del actor como etiqueta de hablante."
+    },
+    {
+      "title": "Lee el informe de pérdidas",
+      "body": "Las fuentes, los colores, las posiciones, el karaoke y otros efectos no pueden existir en SRT. Los avisos enumeran cada tipo con el número de líneas afectadas."
+    },
+    {
+      "title": "Descarga el archivo .srt",
+      "body": "Las líneas se ordenan por hora de inicio, se numeran desde 1 y se escriben con marcas de tiempo en milisegundos."
+    }
+  ],
+  "example": {
+    "intro": "Las comas dentro del diálogo se conservan (solo las nueve primeras comas de una línea ASS separan campos), `\\N` pasa a ser un salto de línea real, `{\\i1}` pasa a `<i>` y el código `{\\pos}` se elimina y se notifica.",
+    "inputLabel": "Entrada ASS ([Events])",
+    "input": "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.20,0:00:04.00,Default,Linh,0,0,0,,The stalls open at six, close at midnight.\nDialogue: 0,0:00:04.50,0:00:07.80,Default,Linh,0,0,0,,Try the grilled corn first,\\Nthen the sugarcane juice.\nDialogue: 0,0:00:08.20,0:00:11.00,Default,Sam,0,0,0,,{\\i1}Is it always this busy?{\\i0}\nDialogue: 1,0:00:08.20,0:00:11.00,Sign,,0,0,0,,{\\pos(960,120)}NIGHT MARKET",
+    "outputLabel": "Salida SRT",
+    "output": "1\n00:00:01,200 --> 00:00:04,000\nThe stalls open at six, close at midnight.\n\n2\n00:00:04,500 --> 00:00:07,800\nTry the grilled corn first,\nthen the sugarcane juice.\n\n3\n00:00:08,200 --> 00:00:11,000\n<i>Is it always this busy?</i>\n\n4\n00:00:08,200 --> 00:00:11,000\nNIGHT MARKET"
+  },
+  "sections": [
+    {
+      "heading": "Cómo se leen las líneas de diálogo ASS",
+      "body": "Cada línea de la sección `[Events]` tiene diez campos separados por comas: capa, inicio, fin, estilo, nombre, tres márgenes, efecto y texto. Como el campo de texto va al final, todo lo que sigue a la novena coma pertenece al diálogo, así que una línea como `The stalls open at six, close at midnight.` conserva su coma.\n\nOtros detalles que se gestionan durante la conversión:\n\n- `\\N` (y el más raro `\\n`) pasa a ser un salto de línea real, y `\\h` (espacio duro) pasa a ser un espacio normal.\n- Los tiempos en ASS usan centésimas de segundo (`0:00:04.50`). Se escriben en SRT como `00:00:04,500` sin ningún redondeo.\n- Las líneas `Comment:` se omiten; solo las líneas `Dialogue:` pasan a ser subtítulos.\n- Las líneas de capas distintas que se reproducen a la vez, como diálogo más un letrero, pasan a ser entradas SRT solapadas independientes."
+    },
+    {
+      "heading": "Qué no puede conservar SRT",
+      "body": "ASS es un formato de composición tipográfica; SRT es texto plano con unas pocas etiquetas. Al convertir, esto se elimina y se notifica:\n\n- **Estilos** definidos en `[V4+ Styles]`: fuente, tamaño, colores, contorno, sombra y márgenes. Se usa en su lugar el estilo de subtítulos del propio reproductor.\n- **Posicionamiento y movimiento**: `{\\pos}`, `{\\move}`, alineaciones `{\\an}` y márgenes por línea.\n- **Efectos**: karaoke (`{\\k}`), fundidos, rotación, desenfoque, recortes y dibujos.\n- **Cambios de color** como `{\\c&H00E5FF&}`.\n\nSe conserva: el texto, los saltos de línea, el tiempo y las etiquetas básicas de énfasis (cursiva, negrita y subrayado). Los letreros y las traducciones de texto en pantalla sobreviven como entradas normales, pero aparecen abajo como el diálogo, así que quizá quieras acortarlos o quitarlos en el [editor](/es/subtitle-editor/)."
+    },
+    {
+      "heading": "Cuándo convertir y cuándo conservar ASS",
+      "body": "Convierte a SRT cuando los subtítulos deban funcionar en todas partes: televisores, móviles, editores de vídeo, subidas a plataformas de streaming y reproductores antiguos que ignoran los estilos ASS. Conserva el archivo `.ass` original cuando reproduzcas el vídeo en un reproductor que muestre bien ASS, como VLC o mpv, porque los letreros compuestos y las letras de canciones pierden casi todo su sentido en texto plano.\n\nEn sentido contrario, el [conversor de SRT a ASS](/es/srt-to-ass/) añade un único estilo limpio. La guía comparativa [SRT vs WebVTT vs ASS](/guides/srt-vs-webvtt-vs-ass/) explica qué formato conviene a cada tarea."
+    }
+  ],
+  "limitations": [
+    "Las fuentes, los colores, el posicionamiento, el karaoke y los efectos de animación se eliminan; el informe de pérdidas los enumera.",
+    "Los letreros compuestos pasan a ser entradas normales en la parte inferior de la pantalla y pueden saturar el resultado.",
+    "Los comandos de dibujo (`{\\p1}`) se eliminan junto con sus datos vectoriales.",
+    "Un archivo a la vez, de hasta 10 MB, en un navegador actual con JavaScript activado."
+  ],
+  "faq": [
+    {
+      "q": "¿Se sube mi archivo de subtítulos?",
+      "a": "No. El script se analiza y se convierte en tu navegador. Nada sale de tu dispositivo."
+    },
+    {
+      "q": "¿Funciona con archivos SSA (v4) además de ASS (v4+)?",
+      "a": "Sí. Se leen tanto los scripts con `[V4 Styles]` como con `[V4+ Styles]`; las líneas de diálogo tienen la misma estructura."
+    },
+    {
+      "q": "¿Por qué algunas entradas se solapan en el SRT?",
+      "a": "ASS puede mostrar varias líneas a la vez, por ejemplo diálogo abajo y un letrero arriba. Se conservan como entradas independientes con el mismo tiempo. La mayoría de reproductores las apilan; puedes unirlas o borrarlas en el editor."
+    },
+    {
+      "q": "¿Qué pasa con el tiempo del karaoke?",
+      "a": "Las etiquetas de sílabas de karaoke (`{\\k}`) se eliminan y la línea completa se conserva como un solo subtítulo. El informe de pérdidas indica cuántas líneas tenían karaoke."
+    },
+    {
+      "q": "¿Puedo conservar los colores?",
+      "a": "No en SRT estándar. Si el color importa, convierte a [WebVTT](/es/srt-to-vtt/) y dale estilo con CSS, o conserva el archivo ASS."
+    }
+  ]
+}
