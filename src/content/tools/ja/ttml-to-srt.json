@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "TTMLをSRTに変換 – DFXP/XML字幕からSRTへ",
+    "description": "TTMLまたはDFXP (XML) の字幕ファイルをSRTに変換します。begin/endとオフセット時間、<br/>の改行、イタリックのspanを読み取り、失われるスタイルやリージョンを通知します。"
+  },
+  "h1": "TTML / DFXPをSRTに変換",
+  "intro": "放送やストリーミングのワークフローでよく使われる、XMLベースのTimed Text（`.ttml`、`.dfxp`、`.xml`）字幕ファイルを、どこでもプレーヤーやエディタが受け付けるシンプルな`.srt`字幕に変換します。",
+  "ui": {
+    "options": "オプション",
+    "stripFormatting": "イタリック、太字、下線を削除",
+    "stripFormattingHint": "初期設定では、イタリックと太字のspanは<i>と<b>になります。完全なプレーンテキストにするには、これにチェックを入れます。",
+    "voicePrefix": "話者名をラベルとして追加",
+    "voicePrefixHint": "ファイル内で話者が指定されている場合、テキストの前に「Name: 」として書き出します。",
+    "lineEnding": "改行コード",
+    "lineEndingHint": "古い専用プレーヤーや、必要とするソフトウェアの場合のみ、Windows (CRLF) を使ってください。",
+    "lineEndingLf": "標準 (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "変換前と変換後",
+    "previewNote": "TTMLファイルの<body>と、SRTの結果の先頭部分を並べて表示します。",
+    "wrongFormatTitle": "TTMLまたはDFXPファイルではありません",
+    "wrongFormat": "このテキストは{expected}ではなく{detected}のようです。そのままSRTに変換しましたが、結果を確認してください。",
+    "suggestTool": "このファイルに適したツール:",
+    "defaultFilename": "captions",
+    "sampleName": "ferry-timetable.ttml",
+    "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<tt xmlns=\"http://www.w3.org/ns/ttml\" xmlns:tts=\"http://www.w3.org/ns/ttml#styling\" xml:lang=\"en\">\n  <head>\n    <styling>\n      <style xml:id=\"s1\" tts:color=\"white\" tts:fontFamily=\"proportionalSansSerif\"/>\n    </styling>\n    <layout>\n      <region xml:id=\"bottom\" tts:origin=\"10% 80%\" tts:extent=\"80% 15%\"/>\n    </layout>\n  </head>\n  <body>\n    <div>\n      <p xml:id=\"c1\" begin=\"00:00:01.000\" end=\"00:00:03.500\" region=\"bottom\" style=\"s1\">The ferry leaves every forty minutes.</p>\n      <p xml:id=\"c2\" begin=\"00:00:04.000\" end=\"00:00:07.250\" region=\"bottom\">Tickets are sold at the kiosk<br/>next to the pier.</p>\n      <p xml:id=\"c3\" begin=\"00:00:07.750\" end=\"00:00:10.000\" region=\"bottom\"><span tts:fontStyle=\"italic\">Last boat at 22:10.</span></p>\n      <p xml:id=\"c4\" begin=\"10.5s\" end=\"13s\" region=\"bottom\">Chuyến cuối lúc 22:10.</p>\n    </div>\n  </body>\n</tt>\n"
+  },
+  "steps": [
+    { "title": "TTMLまたはDFXPファイルを追加", "body": "`.ttml`、`.dfxp`、`.xml`の字幕ファイルをドロップするか、選択するか、XMLを貼り付けます。ファイルは拡張子だけでなく、内容でも判別されます。" },
+    { "title": "書式オプションを選ぶ", "body": "イタリック、太字、下線のspanは、初期設定でSRTのタグとして保持されます。プレーンテキストにするには、削除するオプションにチェックを入れます。" },
+    { "title": "削除されたものを確認", "body": "リージョン、色、フォントなどのTTMLのスタイルは、SRTには保存できません。警告には、種類ごとの件数と、読み取れなかった段落が一覧表示されます。" },
+    { "title": ".srtファイルをダウンロード", "body": "タイミングが指定された各段落が、番号付きのSRTキュー1つになります。" }
+  ],
+  "example": {
+    "intro": "`begin`と`end`を持つ各`<p>`がキューになります。`<br/>`は改行に、イタリックの`<span>`は`<i>`になります。`10.5s`のようなオフセット時間も変換されます。",
+    "inputLabel": "TTMLの入力",
+    "input": "<body>\n  <div>\n    <p begin=\"00:00:04.000\" end=\"00:00:07.250\" region=\"bottom\">Tickets are sold at the kiosk<br/>next to the pier.</p>\n    <p begin=\"00:00:07.750\" end=\"00:00:10.000\"><span tts:fontStyle=\"italic\">Last boat at 22:10.</span></p>\n    <p begin=\"10.5s\" end=\"13s\">Chuyến cuối lúc 22:10.</p>\n  </div>\n</body>",
+    "outputLabel": "SRTの出力",
+    "output": "1\n00:00:04,000 --> 00:00:07,250\nTickets are sold at the kiosk\nnext to the pier.\n\n2\n00:00:07,750 --> 00:00:10,000\n<i>Last boat at 22:10.</i>\n\n3\n00:00:10,500 --> 00:00:13,000\nChuyến cuối lúc 22:10."
+  },
+  "sections": [
+    {
+      "heading": "TTML、DFXPと関連フォーマット",
+      "body": "**TTML** (Timed Text Markup Language) は、XMLで書かれた字幕のW3C標準です。**DFXP** (Distribution Format Exchange Profile) は初期のTTMLプロファイルの名前で、いまも多くのツールが`.dfxp`ファイルを書き出します。構造的には同じ種類の文書であり、このツールは両方を読み取ります。\n\nTTMLに出会うのは、放送システム、ストリーミングプラットフォームの書き出し、プロの字幕制作会社、Flash時代の古い動画プレーヤーから字幕を受け取る場合が多いでしょう。SMPTE-TT、EBU-TT、IMSCなどの業界プロファイルもTTMLをベースにしており、タイミングとテキストは同じように変換され、プロファイル固有のメタデータは削除されます。"
+    },
+    {
+      "heading": "タイミングの読み取り方",
+      "body": "TTMLでは時間をいくつかの方法で表現でき、実際のファイルでは混在しています。\n\n- **クロック時間**: `begin=\"00:00:04.000\"`や`00:00:04.25`。\n- **オフセット時間**: `begin=\"10.5s\"`、`\"1500ms\"`、`\"2m\"`。\n- 終了時刻の代わりの**継続時間**: `begin=\"4s\" dur=\"3.25s\"`。\n- **フレームとティック**: `00:00:04:12`（フレーム）や`\"40000000t\"`（ティック）。`<tt>`要素で宣言されたフレームレートまたはティックレートで解釈されます。\n\nすべての結果は、SRTの精度であるミリ秒単位に丸められます。段落のタイミングが読み取れない場合は、推測せずにスキップして警告に一覧表示します。"
+    },
+    {
+      "heading": "SRTで保持できるものとできないもの",
+      "body": "保持されるもの: テキスト、`<br/>`による改行、タイミング、そして`tts:fontStyle`、`tts:fontWeight`、`tts:textDecoration`によるイタリック、太字、下線。\n\n削除され、通知されるもの:\n\n- **リージョンと位置指定**（`tts:origin`、`tts:extent`、`tts:textAlign`）。TTMLで画面上部に配置されていた字幕は、ほとんどのSRTプレーヤーでは下部に表示されます。\n- `<style>`要素とインラインの`tts:`属性による**色、フォント、背景**。\n- タイトル、エージェント、著作権表示など、`<head>`内の**メタデータ**。\n- **要素の識別子**（`xml:id`）。SRTのキューには1から番号が振り直されます。\n\n字幕をウェブプレーヤーに使う場合は、[WebVTT](/ja/subtitle-converter/)に変換すると、位置情報がより多く保たれます。ファイルがまったく開けない場合は、[非対応の字幕形式のトラブルシューティング](/guides/troubleshoot-unsupported-subtitle-formats/)をご覧ください。"
+    }
+  ],
+  "limitations": [
+    "リージョン、色、フォントなどのTTMLのスタイルは削除されます。損失レポートに種類ごとに一覧表示されます。",
+    "アニメーションスタイル（`<set>`）や、段落とその親要素を超える入れ子のタイミングは、段落ごとに1キューに単純化されます。",
+    "画像ベースの字幕（PNG画像を参照するプロファイル）にはテキストがなく、変換できません。",
+    "一度に処理できるのは1ファイル、最大10 MBです。JavaScriptが有効な最新のブラウザが必要です。"
+  ],
+  "faq": [
+    { "q": "TTMLファイルはアップロードされますか？", "a": "いいえ。XMLはブラウザ内で解析され、字幕は端末の外に出ません。" },
+    { "q": "TTMLとDFXPの違いは何ですか？", "a": "DFXPはTTMLの初期のプロファイルです。どちらの拡張子のファイルも同じXML構造を使っており、このコンバーターは両方に対応しています。" },
+    { "q": "ファイルの拡張子が.xmlですが、使えますか？", "a": "はい、TTML文書（ルート要素が`<tt>`）であれば使えます。フォーマットは内容から判別されます。" },
+    { "q": "上にあった字幕が下に表示されるのはなぜですか？", "a": "SRTには標準的な位置指定がないため、TTMLのリージョンは削除されます。プレーヤーは、すべてのキューを既定の位置に表示します。" },
+    { "q": "フレーム単位のタイムスタンプにも対応していますか？", "a": "はい。フレーム値とティック値は、ファイルで宣言されたフレームレートとティックレートで変換されます。宣言がない場合は、TTMLの既定値が使われます。" }
+  ]
+}

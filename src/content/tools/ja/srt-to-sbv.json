@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "SRTをSBVに変換 – SubRipからYouTube形式へ",
+    "description": "SRT字幕を、YouTube Studioで使われるSBV字幕形式に変換します。キュー番号とタグを削除し、SBVの時間範囲で書き出します。ブラウザ内で処理され、安全です。"
+  },
+  "h1": "SRTをSBVに変換",
+  "intro": "SubRipの`.srt`ファイルを、YouTube Studioが読み書きするプレーンな字幕形式であるSubViewerの`.sbv`ファイルに変換します。SBVは対応していないため、キュー番号と書式タグは削除されます。",
+  "ui": {
+    "options": "オプション",
+    "lineEnding": "改行コード",
+    "lineEndingHint": "YouTubeには標準の改行コードで問題ありません。ほかのツールが必要とする場合のみ、Windows (CRLF) を使ってください。",
+    "lineEndingLf": "標準 (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "変換前と変換後",
+    "previewNote": "SRTファイルの先頭部分と、SBVの結果の先頭部分を並べて表示します。",
+    "wrongFormatTitle": "SRTファイルではありません",
+    "wrongFormat": "このテキストは{expected}ではなく{detected}のようです。そのままSBVに変換しましたが、結果を確認してください。",
+    "suggestTool": "このファイルに適したツール:",
+    "defaultFilename": "captions",
+    "sampleName": "bike-repair-tip.srt",
+    "sample": "1\n00:00:00,000 --> 00:00:02,800\nQuick tip before we start.\n\n2\n00:00:03,100 --> 00:00:06,450\nIf the chain slips, check the <i>rear derailleur</i>\nbefore buying new parts.\n\n3\n00:00:06,900 --> 00:00:10,200\nA quarter turn on the barrel adjuster\nis often all it needs.\n\n4\n00:00:10,600 --> 00:00:13,900\n<b>Mẹo nhỏ:</b> vặn nhẹ từng chút một.\n"
+  },
+  "steps": [
+    { "title": "SRTファイルを追加", "body": "`.srt`ファイルをドロップするか、選択するか、SRTテキストを貼り付けます。" },
+    { "title": "警告を確認", "body": "イタリック、太字などのタグは、SBVには保存できません。ファイルにそれらが使われている場合は、影響を受けるキュー数が警告に表示されます。" },
+    { "title": "プレビューを確認", "body": "各キューは、番号なしの、`開始,終了`の1行のタイミング行から始まるようになります。" },
+    { "title": "ダウンロードしてアップロード", "body": "`.sbv`ファイルを保存し、YouTube Studioの字幕の画面で、タイミング付きでファイルをアップロードするオプションを選んでアップロードします。" }
+  ],
+  "example": {
+    "intro": "連番の行が消え、開始と終了の時刻は、1桁の時とミリ秒の前のドットを使ってカンマでつながれ、タグは削除されます。",
+    "inputLabel": "SRTの入力",
+    "input": "1\n00:00:00,000 --> 00:00:02,800\nQuick tip before we start.\n\n2\n00:00:03,100 --> 00:00:06,450\nIf the chain slips, check the <i>rear derailleur</i>\nbefore buying new parts.",
+    "outputLabel": "SBVの出力",
+    "output": "0:00:00.000,0:00:02.800\nQuick tip before we start.\n\n0:00:03.100,0:00:06.450\nIf the chain slips, check the rear derailleur\nbefore buying new parts."
+  },
+  "sections": [
+    {
+      "heading": "本当にSBVが必要ですか？",
+      "body": "YouTube StudioはSRT、WebVTTなどの形式を直接受け付けるため、単純なアップロードなら、この変換は不要なことが多くあります。それでもSBVが役立つのは、次のような場合です。\n\n- ワークフローや同僚が、YouTubeが書き出すものと同じ形式を求めていて、ファイルを行単位で比較・結合したい。\n- YouTubeのSBV書き出しを前提に作られたツールを使っている。\n- YouTubeでは書式タグの表示が一定しないため、マークアップがまったくない字幕にしたい。\n\nアップロード方法の比較は、[YouTubeに字幕を追加するガイド](/guides/add-subtitles-to-youtube/)をご覧ください。"
+    },
+    {
+      "heading": "変換で変わること",
+      "body": "- **キュー番号は削除されます。** SBVでは、字幕は位置と時刻だけで識別されます。\n- **時間行は書き換えられます。** `00:00:03,100 --> 00:00:06,450`は`0:00:03.100,0:00:06.450`になります。ミリ秒の精度は保たれます。\n- **書式は削除されます。** SBVにはタグがないため、`<i>`、`<b>`、`<u>`、`<font>`は取り除かれ、テキストは残ります。`{\\an8}`のような位置指定コードも削除されます。\n- **キュー内の改行は残ります。** YouTubeでは、別々の字幕行として表示されます。\n\nキューは時間順に書き出されます。SRTファイルのキューの順序が乱れていた場合、出力は並べ替えられます。"
+    },
+    {
+      "heading": "YouTubeにアップロードする前に",
+      "body": "YouTubeの字幕表示には、独自の制約があります。いくつか確認しておくと、修正の手戻りを減らせます。\n\n- 行は短く保ちます。スマートフォンでは、1行およそ42文字が読みやすい長さです。\n- 1つの字幕は2行までにします。\n- 1秒より短い字幕がないようにします。\n\n[品質チェック](/ja/subtitle-quality-checker/)は、アップロード前に、長い行、速い読み取り速度、重なった字幕を指摘します。"
+    }
+  ],
+  "limitations": [
+    "イタリック、太字、下線、色、位置指定は、SBVでは保存できないため削除されます。影響を受けたキュー数は警告に表示されます。",
+    "話者の音声や識別子は表現されません。テキスト内に書かれた話者ラベルは残ります。",
+    "一度に処理できるのは1ファイル、最大10 MBです。JavaScriptが有効な最新のブラウザが必要です。"
+  ],
+  "faq": [
+    { "q": "変換のためにファイルがアップロードされますか？", "a": "いいえ。SBVファイルはブラウザ内で作成されます。ご自身でアップロードするまで、このサイトにもYouTubeにも何も送信されません。" },
+    { "q": "イタリックが消えたのはなぜですか？", "a": "SBVはプレーンテキストで、イタリックを示す手段がありません。単語は残り、タグは削除されて通知されます。" },
+    { "q": "代わりにSRTをYouTubeにアップロードできますか？", "a": "はい。YouTube StudioはSRTを直接受け付けます。ワークフローでSBV形式が必要な場合だけ、SBVに変換してください。" },
+    { "q": "1時間を超える長い動画でも使えますか？", "a": "はい。SBVでは時を1桁で書くため、10時間までの動画に対応します。" },
+    { "q": "SBVファイルをSRTに戻すには？", "a": "[SBVからSRTへの変換](/ja/sbv-to-srt/)をお使いください。" }
+  ]
+}

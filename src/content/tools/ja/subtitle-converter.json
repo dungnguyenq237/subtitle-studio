@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": "字幕コンバーター – SRT・VTT・ASS・SBV・TTML・TXT・CSV",
+    "description": "SRT、WebVTT、ASS、SSA、SBV、TTML/DFXP、TXT、CSV、JSON間で字幕を変換します。形式を自動判定し、失われるスタイルを警告。ブラウザ内で動作します。"
+  },
+  "h1": "字幕コンバーター",
+  "intro": "一般的なあらゆる形式の字幕ファイルを、ほかの形式に変換します。元の形式は自動で判定され、適切な出力形式だけが選べ、出力形式で保存できないものはダウンロード前に一覧表示されます。",
+  "ui": {
+    "options": "変換",
+    "sourceHint": "ファイルの内容から判定します。判定が間違っている場合は変更してください。",
+    "targetHint": "ファイルを表現できない形式は選べません。",
+    "fmtSrt": "SRT (SubRip)",
+    "fmtVtt": "WebVTT (.vtt)",
+    "fmtAss": "ASS (Advanced SubStation Alpha)",
+    "fmtSsa": "SSA (SubStation Alpha)",
+    "fmtSbv": "SBV (YouTube SubViewer)",
+    "fmtTtml": "TTML (Timed Text XML)",
+    "fmtDfxp": "DFXP (TTMLプロファイル)",
+    "fmtTxt": "プレーンテキスト (.txt)",
+    "fmtCsv": "スプレッドシート (.csv)",
+    "fmtJson": "JSON (.json)",
+    "keepIds": "キューの識別子を残す",
+    "keepIdsHint": "SRTの番号やWebVTTのIDを、各キューの上に書き出します。プレーヤーには必要ありません。",
+    "stripFormatting": "イタリック、太字、下線を削除",
+    "stripFormattingHint": "オフにすると、出力形式が対応している場合に基本的な強調を残します。",
+    "keepSpeakers": "話者名を残す",
+    "mergeParagraphs": "行を段落にまとめる",
+    "dedupeRolling": "スクロール型字幕の重複を削除",
+    "lineEnding": "改行コード",
+    "lineEndingHint": "古い専用プレーヤーや、必要とするソフトウェアの場合のみ、Windows (CRLF) を使ってください。",
+    "lineEndingLf": "標準 (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "bom": "UTF-8のバイトオーダーマーク (BOM) を追加",
+    "bomHint": "古いWindowsプレーヤーやスプレッドシートアプリが、UTF-8を認識しやすくなります。ウェブ用途ではオフにしてください。",
+    "previewTitle": "変換前と変換後",
+    "previewNote": "ファイルの先頭部分と、変換結果の先頭部分を並べて表示します。",
+    "matrixTitle": "各フォーマットで保存できるもの",
+    "matrixIntro": "機能の少ない形式に変換すると、情報が失われます。この表は、各字幕フォーマットの機能を示しています。コンバーターは、省かざるを得ないものがあれば警告します。",
+    "matrixCaption": "字幕フォーマットの機能比較表: フォーマット別の機能",
+    "matrixFeature": "機能",
+    "matrixFootnote": "「一部」は、そのフォーマットまたは一般的なプレーヤーが、限定的または非標準的な方法でのみ対応していることを示します。CSVとJSONは、タイミングとテキストを持つデータの書き出しで、スプレッドシートやスクリプトでの利用を想定しています。",
+    "capTiming": "タイミング",
+    "capMultiline": "1キューに複数行",
+    "capBasic": "イタリック、太字、下線",
+    "capStyle": "色とフォント",
+    "capPosition": "位置指定",
+    "capSpeaker": "話者 / voice",
+    "capIds": "キュー識別子",
+    "capComments": "コメント",
+    "capYes": "対応",
+    "capPartial": "一部",
+    "capNo": "非対応",
+    "noteMs": "ミリ秒",
+    "noteCs": "センチ秒",
+    "noteClock": "クロック、オフセット、フレーム、ティック",
+    "noteTags": "<i> <b> <u>タグ",
+    "noteOverride": "{\\i1} {\\b1}オーバーライド",
+    "noteTts": "tts:スタイル属性",
+    "noteFont": "<font>タグ、プレーヤー依存",
+    "noteCss": "CSSとSTYLEブロック経由",
+    "noteStyles": "名前付きスタイルとオーバーライド",
+    "noteAn": "一部のプレーヤーでの{\\an8}コード",
+    "noteSettings": "キュー設定とリージョン",
+    "notePos": "\\pos、\\move、配置",
+    "noteRegions": "リージョン",
+    "noteVoice": "<v> voiceタグ",
+    "noteNameField": "Name欄",
+    "noteAgent": "ttm:agent、プロファイル依存",
+    "noteAsText": "行内のテキストとしてのみ",
+    "noteSeq": "連番のみ",
+    "noteAnyId": "任意のテキスト",
+    "noteXmlId": "xml:id",
+    "noteNote": "NOTEブロック",
+    "noteCommentEvt": "Commentイベント",
+    "noteXmlComment": "XMLコメント",
+    "noteBreakN": "\\N改行",
+    "noteBr": "<br/>",
+    "defaultFilename": "subtitles",
+    "sampleName": "museum-audio-guide.vtt",
+    "sample": "WEBVTT\n\nSTYLE\n::cue(v[voice=\"Guide\"]) { color: #ffe08a; }\n\nNOTE Draft 4 – check the dates with the archive team\n\nroom-1\n00:00:01.000 --> 00:00:04.500\n<v Guide>Welcome to the east wing.\nThis room holds maps from 1820 to 1910.\n\nroom-1b\n00:00:05.000 --> 00:00:08.200 line:10% align:center\n<v Guide><i>Please do not touch the glass cases.</i>\n\nroom-2\n00:00:08.800 --> 00:00:12.000\n<v Visitor>Are the maps originals?\n\nroom-2b\n00:00:12.400 --> 00:00:16.000\n<v Guide>Most are. The copies have a <b>blue label</b>.\nBản sao có nhãn màu xanh.\n"
+  },
+  "steps": [
+    { "title": "字幕ファイルを追加", "body": "対応している形式のファイルをドロップするか、選択するか、テキストを貼り付けます。形式は内容から判定されて**元のフォーマット**の下に表示されます。判定が間違っている場合は変更してください。" },
+    { "title": "出力フォーマットを選ぶ", "body": "SRT、WebVTT、ASS、SBV、TTML、プレーンテキスト、CSV、JSONから選びます。ファイルを表現できない出力形式は選べません。" },
+    { "title": "詳細を調整", "body": "選んだ形式に応じたオプションが表示されます。WebVTTの識別子、プレーンテキストのレイアウト、細かい制約のあるソフトウェア向けの改行コードやバイトオーダーマークなどです。選択内容はこのブラウザに記憶されます。" },
+    { "title": "確認してダウンロード", "body": "損失の警告を読み、プレビューを確認して、正しい拡張子でファイルをダウンロードします。" }
+  ],
+  "example": {
+    "intro": "WebVTTからSRTへの変換です。STYLEとNOTEブロック、キュー設定、テキスト識別子は削除され（通知されます）、voiceタグは取り除かれ、キューには番号が振り直されます。",
+    "inputLabel": "WebVTTの入力",
+    "input": "WEBVTT\n\nNOTE Draft 4\n\nroom-1\n00:00:01.000 --> 00:00:04.500\n<v Guide>Welcome to the east wing.\n\nroom-1b\n00:00:05.000 --> 00:00:08.200 line:10%\n<v Guide><i>Please do not touch the glass.</i>",
+    "outputLabel": "SRTの出力",
+    "output": "1\n00:00:01,000 --> 00:00:04,500\nWelcome to the east wing.\n\n2\n00:00:05,000 --> 00:00:08,200\n<i>Please do not touch the glass.</i>"
+  },
+  "sections": [
+    {
+      "heading": "出力フォーマットの選び方",
+      "body": "- **SRT**は安全な既定の選択肢です。ほぼすべてのプレーヤー、エディタ、テレビ、アップロードフォームが読み取れます。\n- **WebVTT**は、ウェブサイトのHTML5 `<track>`字幕に必須で、位置指定と話者のvoiceを保持します。\n- **ASS**は、フォント、色、位置、組版といったスタイル付き字幕向けで、主にVLC、mpv、動画エンコーダーで使われます。\n- **SBV**はYouTubeのシンプルな字幕形式で、タイミングとテキストだけを持ちます。\n- **TTML**は、XML字幕を必要とする放送やストリーミングのワークフローに向いています。\n- **TXT**はタイミングなしの文字起こし、**CSV**はスプレッドシートで開いて確認や翻訳をするため、**JSON**はコードでキューを処理する開発者向けです。\n\n主要な3つのフォーマットは、ガイドの[SRT vs WebVTT vs ASS](/guides/srt-vs-webvtt-vs-ass/)でさらに詳しく比較しています。"
+    },
+    {
+      "heading": "情報が失われる理由",
+      "body": "字幕フォーマットは、それぞれ異なる用途のために設計されているため、保存できる内容も同じではありません。より高機能なフォーマット（ASS、WebVTT、TTML）から、よりシンプルなフォーマット（SRT、SBV、TXT）に変換すると、行き場のない情報が出てきます。典型的な例は次のとおりです。\n\n- ASSのフォント、色、`{\\pos}`による配置は、SRTでは消えます。\n- WebVTTのvoiceタグとキュー設定は、SRTでは消えます。\n- SBVとTXTでは、すべての書式が消えます。\n\n黙って削除されるものはありません。結果の上の警告に、失われるものの種類とその影響を受けるキュー数が示されるので、公開前に別の出力形式を選んだり、ファイルを修正したりできます。どの変換経路が最も多く保持できるかは、ガイドの[字幕の書式を保持する方法](/guides/preserve-subtitle-formatting/)で解説しています。"
+    },
+    {
+      "heading": "改行コード、バイトオーダーマーク、文字コード",
+      "body": "出力は常にUTF-8で、ベトナム語、中国語、アラビア語など、あらゆる言語に対応します。古いソフトウェア向けに、2つのオプションのスイッチがあります。\n\n- **Windows (CRLF) の改行コード。** 一部の専用プレーヤーや古いWindowsのツールが必要とします。最近のソフトウェアは、どちらも読み取れます。\n- **UTF-8のBOM。** ファイルの先頭のバイトオーダーマークは、古いWindowsプレーヤーやスプレッドシートアプリがUTF-8を認識するのを助け、アクセント付き文字が記号に化けるのを防ぎます。ウェブプレーヤーには必要ありません。\n\n入力そのものが文字化けしている場合は、先に[エンコーディング修正](/ja/subtitle-encoding-fixer/)で修復してください。多数のファイルを一度に変換するには、[一括変換](/ja/batch-subtitle-converter/)をお使いください。"
+    }
+  ],
+  "limitations": [
+    "スタイル、位置指定、メタデータは、出力形式で保存できる場合にのみ保持されます。それ以外は通知されたうえで削除されます。",
+    "画像ベースの字幕フォーマット（DVD/Blu-rayのSUB/IDX、PGS）と、MicroDVDのフレームベースの`.sub`ファイルには対応していません。",
+    "プレーンテキストの入力にはタイミングがないため、各行に既定の長さが設定されます。あとから[エディタ](/ja/subtitle-editor/)で調整してください。",
+    "一度に処理できるのは1ファイル、最大10 MBです。JavaScriptが有効な最新のブラウザが必要です。"
+  ],
+  "faq": [
+    { "q": "ファイルはサーバーにアップロードされますか？", "a": "いいえ。判定、変換、ダウンロードはすべてブラウザ内で行われます。字幕テキストが端末の外に出ることはありません。" },
+    { "q": "出力フォーマットがグレーアウトしているのはなぜですか？", "a": "判定された元の形式に対して意味をなさない組み合わせは、選べなくなっています。元の形式が正しく判定されていない場合は、**元のフォーマット**で手動で選んでください。" },
+    { "q": "フォーマットが誤って判定されました。どうすればいいですか？", "a": "**元のフォーマット**で正しい形式を選んでください。判定はファイルの内容に基づくため、非常に短いファイルや変わったファイルでは、曖昧になることがあります。" },
+    { "q": "自分のウェブサイトにはどの形式を使えばいいですか？", "a": "WebVTTです。HTML5動画プレーヤーは、`<track>`要素を通じてWebVTTしか読み込みません。詳しくは[SRTからVTTへ](/ja/srt-to-vtt/)をご覧ください。" },
+    { "q": "CSVの書き出しをExcelやGoogleスプレッドシートで開けますか？", "a": "はい。セルは引用符で囲まれ、数式の先頭になりうる値には接頭辞が付くため、スプレッドシートはテキストとして扱います。Excelでアクセント付き文字が正しく表示されない場合は、BOMのオプションをオンにしてください。" },
+    { "q": "自分の変換に特化したツールはありますか？", "a": "よく使われる組み合わせにはあります。[SRTからVTTへ](/ja/srt-to-vtt/)、[VTTからSRTへ](/ja/vtt-to-srt/)、[ASSからSRTへ](/ja/ass-to-srt/)などは、その組み合わせに合わせたオプションを備えています。" }
+  ]
+}

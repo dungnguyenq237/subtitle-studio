@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "SBVをSRTに変換 – YouTube字幕からSubRipへ",
+    "description": "YouTubeの.sbv字幕ファイルをSRTに変換します。カンマ区切りのSBVの時間範囲をSRTのタイムスタンプに書き換え、全キューに番号を振ります。端末内で処理、アップロード不要。"
+  },
+  "h1": "SBV (YouTube) をSRTに変換",
+  "intro": "YouTube Studioが以前からダウンロード用に提供している字幕フォーマットであるSubViewerの`.sbv`ファイルを、動画編集ソフト、メディアプレーヤー、ほかのプラットフォーム向けの標準的な`.srt`ファイルに変換します。",
+  "ui": {
+    "options": "オプション",
+    "lineEnding": "改行コード",
+    "lineEndingHint": "古い専用プレーヤーや、必要とするソフトウェアの場合のみ、Windows (CRLF) を使ってください。",
+    "lineEndingLf": "標準 (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "変換前と変換後",
+    "previewNote": "SBVファイルの先頭部分と、SRTの結果の先頭部分を並べて表示します。",
+    "wrongFormatTitle": "SBVファイルではありません",
+    "wrongFormat": "このテキストは{expected}ではなく{detected}のようです。そのままSRTに変換しましたが、結果を確認してください。",
+    "suggestTool": "このファイルに適したツール:",
+    "defaultFilename": "captions",
+    "sampleName": "repotting-video.sbv",
+    "sample": "0:00:00.600,0:00:03.200\nHi everyone, welcome back to the channel.\n\n0:00:03.700,0:00:07.000\nToday: repotting a fiddle-leaf fig\nwithout making a mess.\n\n0:00:07.500,0:00:10.900\nYou'll need fresh soil, a bigger pot,\nand an old newspaper.\n\n0:00:11.300,0:00:14.000\nXin chào các bạn xem từ Việt Nam!\n\n0:01:02.000,0:01:05.400\n[soil rustling]\nThat's it – water it well and wait a week.\n"
+  },
+  "steps": [
+    { "title": "SBVファイルを追加", "body": "YouTube Studioからダウンロードした`.sbv`ファイルをドロップするか、選択するか、テキストを貼り付けます。" },
+    { "title": "タイミングを確認", "body": "SBVの各時間範囲は、SRTのタイミング行に変換されます。キュー数と合計の長さが結果の上に表示されます。" },
+    { "title": "必要なら改行コードを選ぶ", "body": "標準の改行コードで、ほとんどの環境に対応できます。Windowsの改行コードは、それを必要とする古い機器の場合だけ選んでください。" },
+    { "title": ".srtファイルをダウンロード", "body": "SRTファイルを保存するか、同期ツールやエディタに進んで調整します。" }
+  ],
+  "example": {
+    "intro": "SBVでは、開始と終了が1行にカンマ区切りで書かれ、キュー番号はありません。SRTには、番号、時刻の間の矢印、2桁の時、ミリ秒の前のカンマが必要です。",
+    "inputLabel": "SBVの入力",
+    "input": "0:00:00.600,0:00:03.200\nHi everyone, welcome back to the channel.\n\n0:00:03.700,0:00:07.000\nToday: repotting a fiddle-leaf fig\nwithout making a mess.",
+    "outputLabel": "SRTの出力",
+    "output": "1\n00:00:00,600 --> 00:00:03,200\nHi everyone, welcome back to the channel.\n\n2\n00:00:03,700 --> 00:00:07,000\nToday: repotting a fiddle-leaf fig\nwithout making a mess."
+  },
+  "sections": [
+    {
+      "heading": "SBVフォーマットについて",
+      "body": "SBV (SubViewer) は最小限のテキスト形式で、時間範囲、字幕テキスト、空行で構成されます。YouTube Studioがダウンロード形式として提供しているため、YouTubeで書いたり修正したりした字幕を書き出すと、多くのクリエイターが`.sbv`ファイルを手にすることになります。\n\nこのフォーマットには、キュー番号、スタイル、位置指定、ヘッダーがありません。単純なので、SRTへの変換は損失がなく、SBVファイルのあらゆる情報がSRTに入ります。時は1桁で書かれる（`0:01:02.000`）ため、10時間を超えるファイルは想定されていません。"
+    },
+    {
+      "heading": "SBVをSRTに変換する理由",
+      "body": "YouTube以外では、SBVへの対応は限られています。ほとんどの動画編集ソフト、メディアプレーヤー、テレビ、ほかの動画プラットフォームは、SRTかWebVTTを想定しています。変換する主な理由は次のとおりです。\n\n- Vimeo、講座プラットフォーム、ソーシャル動画で、**YouTubeの字幕を再利用**する。\n- SRTは読み込めてもSBVは読み込めない**動画編集ソフトで編集**する。\n- ダウンロードした動画を、VLCやテレビで字幕付きで**ローカル再生**する。\n- SRTしか受け付けないツールで**翻訳**する。\n\n自分のウェブサイトに字幕を載せる場合は、SRTに変換してから[SRTからVTTへ](/ja/srt-to-vtt/)を実行するか、[字幕コンバーター](/ja/subtitle-converter/)で1ステップでWebVTTに変換します。逆の手順は、[YouTubeに字幕を追加するガイド](/guides/add-subtitles-to-youtube/)で解説しています。"
+    },
+    {
+      "heading": "SBVファイルでよくある問題",
+      "body": "- **壊れたタイミング行。** 手で編集したファイルでは、開始と終了の間のカンマの代わりに、ダッシュや矢印が使われていることがあります。寛容な解析により、よくある変形は読み取り、スキップしたブロックは一覧表示されます。\n- **字幕の重なり。** YouTubeの自動同期により、数ミリ秒重なる字幕ができることがあります。そのまま変換されるので、[品質チェック](/ja/subtitle-quality-checker/)で確認してください。\n- **空行の欠落。** 2つの字幕が空行なしでつながっていると、2つ目の時間行がテキストとして扱われます。警告で、おかしく見えるブロックをお知らせします。"
+    }
+  ],
+  "limitations": [
+    "SBVにはスタイル情報がないため、SRTの出力にもありません。必要なら、あとから[エディタ](/ja/subtitle-editor/)でイタリックを追加してください。",
+    "重なりなど、元ファイルのタイミングの誤りは、そのまま変換されます。",
+    "一度に処理できるのは1ファイル、最大10 MBです。JavaScriptが有効な最新のブラウザが必要です。"
+  ],
+  "faq": [
+    { "q": "字幕ファイルはアップロードされますか？", "a": "いいえ。変換はブラウザ内で行われ、字幕は端末の外に出ません。" },
+    { "q": "SBVからSRTへの変換で失われるものはありますか？", "a": "ありません。SBVが保存するのはタイミングとテキストだけで、SRTはその両方を正確に保持できるため、損失のない変換です。" },
+    { "q": "YouTubeでSRTファイルを使えますか？", "a": "はい。YouTube StudioはSBVに加えてSRTのアップロードも受け付けるため、ほかの場所で編集した場合は、変換したファイルをアップロードし直せます。" },
+    { "q": "SBVにはないキュー番号が、SRTにあるのはなぜですか？", "a": "SRTでは各キューの前に連番が必要ですが、SBVにはありません。コンバーターは、時間順に1から番号を振ります。" },
+    { "q": "SRTをSBVに戻すには？", "a": "[SRTからSBVへの変換](/ja/srt-to-sbv/)をお使いください。" }
+  ]
+}

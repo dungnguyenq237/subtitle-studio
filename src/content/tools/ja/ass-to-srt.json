@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "ASSをSRTに変換 – SubStation AlphaからSubRipへ",
+    "description": "ASS/SSA字幕をSRTに変換します。セリフ内のカンマ、\\N改行、イタリックに対応し、SRTで保持できないスタイル、位置、エフェクトを一覧で通知します。"
+  },
+  "h1": "ASS / SSAをSRTに変換",
+  "intro": "Advanced SubStation Alpha (`.ass`) またはSubStation Alpha (`.ssa`) の字幕を、ほぼすべてのプレーヤー、エディタ、アップロードフォームが受け付けるシンプルなSubRip (`.srt`) に変換します。ダウンロード前に、どのスタイルが失われるかを正確に確認できます。",
+  "ui": {
+    "options": "オプション",
+    "stripFormatting": "イタリック、太字、下線を削除",
+    "stripFormattingHint": "初期設定では、{\\i1}、{\\b1}、{\\u1}は<i>、<b>、<u>になります。完全なプレーンテキストにするには、これにチェックを入れます。",
+    "voicePrefix": "アクター名を話者ラベルとして追加",
+    "voicePrefixHint": "各行のName欄を、テキストの前に「Linh: 」として書き出します。この欄に制作メモが入っている場合はオフにしてください。",
+    "lineEnding": "改行コード",
+    "lineEndingHint": "古い専用プレーヤーや、必要とするソフトウェアの場合のみ、Windows (CRLF) を使ってください。",
+    "lineEndingLf": "標準 (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "変換前と変換後",
+    "previewNote": "ファイルの[Events]セクションの冒頭と、SRTの結果の先頭部分を並べて表示します。",
+    "wrongFormatTitle": "ASSまたはSSAファイルではありません",
+    "wrongFormat": "このテキストは{expected}ではなく{detected}のようです。そのままSRTに変換しましたが、結果を確認してください。",
+    "suggestTool": "このファイルに適したツール:",
+    "defaultFilename": "subtitles",
+    "sampleName": "night-market.ass",
+    "sample": "[Script Info]\nTitle: Night market walk\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2,1,2,40,40,40,1\nStyle: Sign,Georgia,52,&H0000E5FF,&H000000FF,&H00202020,&H64000000,1,0,0,0,100,100,0,0,1,2,0,8,40,40,60,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nComment: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,Timing checked against rough cut v3\nDialogue: 0,0:00:01.20,0:00:04.00,Default,Linh,0,0,0,,The stalls open at six, close at midnight.\nDialogue: 0,0:00:04.50,0:00:07.80,Default,Linh,0,0,0,,Try the grilled corn first,\\Nthen the sugarcane juice.\nDialogue: 0,0:00:08.20,0:00:11.00,Default,Sam,0,0,0,,{\\i1}Is it always this busy?{\\i0}\nDialogue: 1,0:00:08.20,0:00:11.00,Sign,,0,0,0,,{\\pos(960,120)}NIGHT MARKET – CHỢ ĐÊM\nDialogue: 0,0:00:11.50,0:00:15.00,Default,Linh,0,0,0,,Only on weekends.\\NChỉ vào cuối tuần thôi.\n"
+  },
+  "steps": [
+    {
+      "title": "ASSまたはSSAファイルを読み込む",
+      "body": "`.ass`または`.ssa`ファイルをドロップするか、選択するか、スクリプトのテキストを貼り付けます。Aegisub、ファンサブ配布物、動画編集ソフトのファイルに対応しています。"
+    },
+    {
+      "title": "書式と名前の扱いを決める",
+      "body": "イタリック、太字、下線は、初期設定でSRTのタグに変換されます。必要に応じて、アクターの**Name**欄を話者ラベルとして書き出せます。"
+    },
+    {
+      "title": "損失レポートを読む",
+      "body": "フォント、色、位置、カラオケなどのエフェクトは、SRTでは表現できません。警告には、種類ごとに影響を受ける行数が一覧表示されます。"
+    },
+    {
+      "title": ".srtファイルをダウンロード",
+      "body": "行は開始時刻順に並べ替えられ、1から番号が振られ、ミリ秒単位のタイムスタンプで書き出されます。"
+    }
+  ],
+  "example": {
+    "intro": "セリフ内のカンマは保持されます（ASSの行でフィールドを区切るのは、最初の9個のカンマだけです）。`\\N`は実際の改行になり、`{\\i1}`は`<i>`になり、`{\\pos}`のオーバーライドは削除されて通知されます。",
+    "inputLabel": "ASSの入力 ([Events])",
+    "input": "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.20,0:00:04.00,Default,Linh,0,0,0,,The stalls open at six, close at midnight.\nDialogue: 0,0:00:04.50,0:00:07.80,Default,Linh,0,0,0,,Try the grilled corn first,\\Nthen the sugarcane juice.\nDialogue: 0,0:00:08.20,0:00:11.00,Default,Sam,0,0,0,,{\\i1}Is it always this busy?{\\i0}\nDialogue: 1,0:00:08.20,0:00:11.00,Sign,,0,0,0,,{\\pos(960,120)}NIGHT MARKET",
+    "outputLabel": "SRTの出力",
+    "output": "1\n00:00:01,200 --> 00:00:04,000\nThe stalls open at six, close at midnight.\n\n2\n00:00:04,500 --> 00:00:07,800\nTry the grilled corn first,\nthen the sugarcane juice.\n\n3\n00:00:08,200 --> 00:00:11,000\n<i>Is it always this busy?</i>\n\n4\n00:00:08,200 --> 00:00:11,000\nNIGHT MARKET"
+  },
+  "sections": [
+    {
+      "heading": "ASSのセリフ行の読み取り方",
+      "body": "`[Events]`セクションの各行には、レイヤー、開始、終了、スタイル、名前、3つのマージン、エフェクト、テキストの、カンマ区切りの10個のフィールドがあります。テキストのフィールドは最後にあるため、9番目のカンマ以降はすべてセリフに属します。そのため、`The stalls open at six, close at midnight.`のような行でもカンマは保持されます。\n\n変換時に処理されるその他の詳細は次のとおりです。\n\n- `\\N`（まれに使われる`\\n`も）は実際の改行になり、`\\h`（ハードスペース）は通常のスペースになります。\n- ASSの時刻はセンチ秒単位（`0:00:04.50`）です。SRTには丸めずに`00:00:04,500`として書き出されます。\n- `Comment:`の行はスキップされ、`Dialogue:`の行だけが字幕になります。\n- セリフと看板など、同時に再生される別レイヤーの行は、重なった別々のSRTキューになります。"
+    },
+    {
+      "heading": "SRTで保持できないもの",
+      "body": "ASSは組版用のフォーマットで、SRTはいくつかのタグが使えるプレーンテキストです。変換すると、次のものは削除され、通知されます。\n\n- `[V4+ Styles]`で定義された**スタイル**: フォント、サイズ、色、縁取り、影、マージン。代わりにプレーヤー自身の字幕スタイルが使われます。\n- **位置指定と動き**: `{\\pos}`、`{\\move}`、`{\\an}`の配置オーバーライド、行ごとのマージン。\n- **エフェクト**: カラオケ (`{\\k}`)、フェード、回転、ぼかし、クリッピング、描画。\n- `{\\c&H00E5FF&}`などの**色のオーバーライド**。\n\n保持されるもの: テキスト、改行、タイミング、そして基本的な強調タグであるイタリック、太字、下線。看板や画面上の文字の翻訳は通常のキューとして残りますが、セリフと同じく下部に表示されるため、[エディタ](/ja/subtitle-editor/)で短くしたり削除したりするとよいでしょう。"
+    },
+    {
+      "heading": "変換するときと、ASSのままにするとき",
+      "body": "テレビ、スマートフォン、動画編集ソフト、ストリーミングへのアップロード、ASSのスタイルを無視する古いプレーヤーなど、字幕がどこでも動く必要があるときは、SRTに変換してください。VLCやmpvなど、ASSを正しく描画できるプレーヤーで動画を再生する場合は、元の`.ass`ファイルを保管しておいてください。組版された看板や歌詞は、プレーンテキストになるとほとんど意味を失うためです。\n\n逆方向の[SRTからASSへの変換](/ja/srt-to-ass/)では、シンプルなスタイルが1つ追加されます。比較ガイドの[SRT vs WebVTT vs ASS](/guides/srt-vs-webvtt-vs-ass/)で、どのフォーマットがどの用途に向くかを解説しています。"
+    }
+  ],
+  "limitations": [
+    "フォント、色、位置指定、カラオケ、アニメーションのエフェクトは削除されます。損失レポートに一覧表示されます。",
+    "組版された看板は、画面下部の通常のキューになり、結果が見づらくなることがあります。",
+    "描画コマンド（`{\\p1}`）は、ベクターデータとともに削除されます。",
+    "一度に処理できるのは1ファイル、最大10 MBです。JavaScriptが有効な最新のブラウザが必要です。"
+  ],
+  "faq": [
+    {
+      "q": "字幕ファイルはアップロードされますか？",
+      "a": "いいえ。スクリプトはブラウザ内で解析・変換されます。端末の外には何も出ません。"
+    },
+    {
+      "q": "ASS (v4+) だけでなく、SSA (v4) ファイルにも対応していますか？",
+      "a": "はい。`[V4 Styles]`と`[V4+ Styles]`の両方のスクリプトを読み取れます。セリフ行の構造は同じです。"
+    },
+    {
+      "q": "SRTでキューが重なっているのはなぜですか？",
+      "a": "ASSでは、下部にセリフ、上部に看板のように、複数の行を同時に表示できます。それらは同じタイミングの別々のキューとして残ります。ほとんどのプレーヤーでは積み重ねて表示されます。エディタで結合または削除することもできます。"
+    },
+    {
+      "q": "カラオケのタイミングはどうなりますか？",
+      "a": "カラオケの音節タグ (`{\\k}`) は削除され、行全体が1つの字幕として残ります。カラオケが含まれていた行数は、損失レポートに表示されます。"
+    },
+    {
+      "q": "色を残せますか？",
+      "a": "標準のSRTでは残せません。色が重要な場合は、[WebVTT](/ja/srt-to-vtt/)に変換してCSSでスタイルを指定するか、ASSファイルを保管してください。"
+    }
+  ]
+}

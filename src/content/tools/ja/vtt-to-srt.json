@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "VTTをSRTに変換 – WebVTTからSubRipへ",
+    "description": "WebVTT字幕をSRTに変換します。キュー設定とNOTEブロックを削除し、番号を振り直し、voiceタグを話者名にもできます。ブラウザ内で処理され、安全です。"
+  },
+  "h1": "WebVTT (VTT) をSRTに変換",
+  "intro": "`.vtt`字幕ファイルを、SRTしか受け付けない動画編集ソフト、メディアプレーヤー、アップロードフォーム向けのSubRip `.srt`ファイルに変換します。キューには番号が振り直され、SRTで保持できないものはダウンロード前に一覧表示されます。",
+  "ui": {
+    "options": "オプション",
+    "voicePrefix": "voiceタグを話者名にする",
+    "voicePrefixHint": "<v Mai>をキューの先頭に「Mai: 」として書き出します。オフの場合、SRTにはvoiceの項目がないため、話者名は削除されます。",
+    "stripFormatting": "イタリック、太字、下線を削除",
+    "stripFormattingHint": "オフにすると、ほとんどのプレーヤーが表示する<i>、<b>、<u>を残します。",
+    "lineEnding": "改行コード",
+    "lineEndingHint": "古い専用プレーヤーや、必要とするソフトウェアの場合のみ、Windows (CRLF) を使ってください。",
+    "lineEndingLf": "標準 (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "変換前と変換後",
+    "previewNote": "WebVTTファイルの先頭部分と、SRTの結果の先頭部分を並べて表示します。",
+    "wrongFormatTitle": "WebVTTファイルではありません",
+    "wrongFormat": "このテキストは{expected}ではなく{detected}のようです。そのままSRTに変換しましたが、結果をよく確認してください。",
+    "suggestTool": "このファイルに適したツール:",
+    "defaultFilename": "subtitles",
+    "sampleName": "soldering-workshop.vtt",
+    "sample": "WEBVTT - Workshop recording\n\nNOTE Recorded at the maker space, rough cut 2\n\nintro\n00:00:00.500 --> 00:00:03.000\n<v Mai>Today we're soldering a simple LED badge.\n\nstep-1\n00:00:03.400 --> 00:00:06.800 align:start position:10%\n<v Jonas>First, check that the iron tip is <i>clean and shiny</i>.\n\nstep-2\n00:00:07.200 --> 00:00:10.500 line:0\n<v Mai>Hold each joint for about two seconds,\nthen let it cool on its own.\n\n00:00:11.000 --> 00:00:13.750\n<b>Safety glasses on</b> before you trim the leads.\nĐeo kính bảo hộ trước khi cắt chân linh kiện.\n"
+  },
+  "steps": [
+    { "title": "WebVTTファイルを読み込む", "body": "`.vtt`ファイルをドロップするか、端末から選択するか、字幕テキストを貼り付けます。YouTube、Zoom、Vimeo、HTML5プレーヤーから書き出したファイルに対応しています。" },
+    { "title": "話者の扱いを選ぶ", "body": "字幕に`<v Mai>`のようなvoiceタグが使われている場合は、**voiceタグを話者名にする**をオンのままにすると、テキスト内に`Mai: `として書き出されます。オフにすると名前は削除されます。" },
+    { "title": "SRTで保持できないものを確認", "body": "キュー設定、NOTEコメント、STYLEブロック、テキスト識別子は、SRTには入れる場所がありません。影響を受けるキュー数とともに、結果の上に一覧表示されます。" },
+    { "title": ".srtファイルをダウンロード", "body": "キューには1から番号が振られ、タイミングにはSRTが必要とするカンマ区切りが使われます。Windowsの改行コードは、古いプレーヤーがどうしても必要とする場合だけ選んでください。" }
+  ],
+  "example": {
+    "intro": "ヘッダー、NOTEブロック、キュー設定が消え、テキスト識別子が連番に置き換わり、タイムスタンプの`.`が`,`になります。話者名を有効にすると、voiceタグが接頭辞になります。",
+    "inputLabel": "WebVTTの入力",
+    "input": "WEBVTT\n\nNOTE Recorded at the maker space\n\nintro\n00:00:00.500 --> 00:00:03.000\n<v Mai>Today we're soldering an LED badge.\n\nstep-1\n00:00:03.400 --> 00:00:06.800 align:start\n<v Jonas>Check that the tip is <i>clean</i>.",
+    "outputLabel": "SRTの出力",
+    "output": "1\n00:00:00,500 --> 00:00:03,000\nMai: Today we're soldering an LED badge.\n\n2\n00:00:03,400 --> 00:00:06,800\nJonas: Check that the tip is <i>clean</i>."
+  },
+  "sections": [
+    {
+      "heading": "残るものと失われるもの",
+      "body": "WebVTTはSRTよりはるかに多くの情報を表現できるため、この方向の変換では情報が失われることがあります。コンバーターが保持するのは次のものです。\n\n- **タイミング**（ミリ秒単位）。\n- 各キュー内の**改行**。\n- **イタリック、太字、下線**（`<i>`、`<b>`、`<u>`）。SRTプレーヤーの多くが対応しています。\n\n引き継げないものは次のとおりです。\n\n- `align:start`、`line:0`、`position:10%`などの**キュー設定**。SRTには位置指定の構文がないため、すべてのキューがプレーヤーの既定の位置に戻ります。\n- **NOTE、STYLE、REGIONブロック**。コメントとCSSは削除されます。\n- `<c.yellow>`や`<ruby>`などの**クラスとルビ**。テキストは残り、マークアップは削除されます。\n- `intro`や`step-1`などの**テキスト識別子**。SRTには単純な数字が必要なため、キューには1、2、3…と番号が振り直されます。\n\nこれらはそれぞれ、ダウンロード前に件数付きで通知されるので、何が変わったかを正確に把握できます。"
+    },
+    {
+      "heading": "SRTでの話者の表現",
+      "body": "WebVTTでは、voiceタグで誰が話しているかを示します。例: `<v Jonas>Check the tip.` プレーヤーは話者ごとに異なるスタイルを適用でき、スクリーンリーダーは話者を読み上げられます。SRTにはそのような項目がありません。\n\n**voiceタグを話者名にする**を有効にすると、名前は`Jonas: Check the tip.`のようにテキスト内に書き出されます。これは、聴覚障害のある視聴者向けのSRT字幕で一般的な表記です。話者名が邪魔になる翻訳字幕では、オフにしてください。名前は削除され、失われたものとして通知されます。"
+    },
+    {
+      "heading": "WebVTTではなくSRTが必要なとき",
+      "body": "WebVTTはウェブのフォーマットですが、動画の世界ではいまもSubRipが求められる場面が多くあります。\n\n- **動画編集ソフト。** 多くの編集アプリは、WebVTTよりSRT字幕のほうが確実に読み込めます。[Premiere Pro](/guides/import-subtitles-into-premiere-pro/)と[CapCut](/guides/import-subtitles-into-capcut/)のガイドをご覧ください。\n- USBメモリから字幕を読み込む**テレビや専用プレーヤー**は、通常、動画ファイルの隣にある`.srt`しか認識しません。\n- **古いデスクトップソフト**や一部の字幕データベースは、SRTしか受け付けません。\n\n自動生成された字幕をダウンロードして、文章だけが必要な場合は、[VTTからTXTへの変換](/ja/vtt-to-txt/)のほうが適しています。スクロール型字幕に特有の繰り返しの行も取り除かれます。"
+    }
+  ],
+  "limitations": [
+    "位置指定、リージョン、CSSスタイル、NOTEコメントはSRTでは表現できないため削除されます（それぞれ通知されます）。",
+    "スクロール型の自動生成字幕では、重なった繰り返しの行がそのまま残ります。[字幕の修復ツール](/ja/subtitle-repair/)かエディタで整理してください。",
+    "一度に処理できるのは1ファイル、最大10 MBです。フォルダ単位のファイルには[一括変換](/ja/batch-subtitle-converter/)をお使いください。",
+    "JavaScriptが有効な最新のブラウザが必要です。"
+  ],
+  "faq": [
+    { "q": "ファイルはサーバーにアップロードされますか？", "a": "いいえ。変換はすべてブラウザ内で行われます。字幕テキストが端末の外に出ることはありません。" },
+    { "q": "キューの名前が数字に置き換わるのはなぜですか？", "a": "SRTでは、各キューの前に1から始まる連番が必要です。`intro`のようなWebVTTの識別子はSRTでは無効なため、キューは時間順に番号が振り直されます。" },
+    { "q": "字幕の表示位置はどうなりましたか？", "a": "SRTには字幕の位置を指定する標準的な方法がないため、`line:0`などのWebVTTのキュー設定は削除され、警告に一覧表示されます。プレーヤーは既定の位置（通常は下部中央）にキューを表示します。" },
+    { "q": "イタリックは変換後も残りますか？", "a": "はい。削除するオプションにチェックを入れない限り、`<i>`、`<b>`、`<u>`は残ります。クラスなどそのほかのWebVTTタグは削除され、中のテキストは残ります。" },
+    { "q": "VTTファイルにBOMやWindowsの改行コードがあっても問題ありませんか？", "a": "問題ありません。バイトオーダーマークとCRLFの改行は、ファイルの読み取り時に自動で処理されます。" },
+    { "q": "あとでSRTからVTTに戻せますか？", "a": "はい、[SRTからVTTへの変換](/ja/srt-to-vtt/)で戻せます。ただし、この変換で削除されたキュー設定などは元に戻りません。" }
+  ]
+}
