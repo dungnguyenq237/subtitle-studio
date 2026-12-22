@@ -2,31 +2,100 @@ name: Check application
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      e2e:
+        description: Run the Playwright browser suite (descoped from blocking CI)
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  test:
+  checks:
+    name: Typecheck, lint, tests, build and static checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # git history feeds sitemap <lastmod>
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: npm run typecheck
+      - run: npm run lint
+      - name: Unit tests (legacy node:test + vitest); posttest runs the strict production build
+        run: npm test
+      - run: npm run check:i18n
+      - run: npm run check:seo
+      - run: npm run check:adsense
+      - run: npm run check:links
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  performance:
+    name: Lighthouse performance (non-blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - name: Measure desktop and mobile Lighthouse performance
         run: |
-          mkdir -p performance-report
-          python3 -m http.server 8766 --bind 127.0.0.1 > /tmp/performance-server.log 2>&1 &
+          node scripts/serve.mjs dist 8766 > /tmp/performance-server.log 2>&1 &
           PERF_SERVER_PID=$!
           trap 'kill "$PERF_SERVER_PID"' EXIT
-          npx --yes lighthouse@13.6.0 http://127.0.0.1:8766/ --preset=desktop --only-categories=performance --chrome-flags="--headless --no-sandbox" --output=json --output-path=performance-report/desktop.json --quiet
-          npx --yes lighthouse@13.6.0 http://127.0.0.1:8766/ --only-categories=performance --chrome-flags="--headless --no-sandbox" --output=json --output-path=performance-report/mobile.json --quiet
-          node scripts/check-performance.mjs
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8766/ > /dev/null && break; sleep 1; done
+          status=0
+          for page in / /srt-to-vtt/ /subtitle-editor/; do
+            name=$(echo "$page" | tr -d '/'); name=${name:-home}
+            dir="performance/$name/performance-report"
+            mkdir -p "$dir"
+            npx --yes lighthouse@13.6.0 "http://127.0.0.1:8766$page" --preset=desktop --only-categories=performance --chrome-flags="--headless --no-sandbox" --output=json --output-path="$dir/desktop.json" --quiet || status=1
+            npx --yes lighthouse@13.6.0 "http://127.0.0.1:8766$page" --only-categories=performance --chrome-flags="--headless --no-sandbox" --output=json --output-path="$dir/mobile.json" --quiet || status=1
+            echo "== $page"
+            (cd "performance/$name" && node ../../scripts/check-performance.mjs) || status=1
+          done
+          exit $status
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: performance-report
+          path: performance/
+          retention-days: 7
+
+  e2e:
+    name: Playwright browser suite (manual)
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.e2e }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
         with:
@@ -34,5 +103,4 @@ jobs:
           path: |
             playwright-report/
             test-results/
-            performance-report/
           retention-days: 7

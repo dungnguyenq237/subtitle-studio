@@ -1,0 +1,74 @@
+# EXAMPLE ONLY — NOT APPLIED.
+# Render reads `render.yaml` (not this file) and only when the service is managed as a Blueprint.
+# Production is currently configured in the Render dashboard; see DEPLOYMENT.md before adopting this.
+# Spec: https://render.com/docs/blueprint-spec
+#
+# The CSP hash allows INLINE_HEAD_SCRIPT from src/build/layout.ts. Recompute after any change:
+#   npx tsx scripts/lib/csp.ts
+services:
+  - type: web
+    name: subtitle-studio
+    runtime: static
+    # Stub removal lets the 301 routes below apply: Render skips redirect rules when a file exists at the path.
+    buildCommand: >-
+      npm ci && npm run build &&
+      rm -f dist/guide.html dist/about.html dist/privacy.html dist/contact.html
+      dist/subtitle-delay.html dist/srt-vtt-conversion.html dist/subtitle-errors.html
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # - key: SITE_URL            # only when moving to a custom domain
+      #   value: https://example.com
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' 'sha256-ZMWW1HFdMSR3mMM9pdq1gP50f+Etjs30Fxe4au+Kvo0='; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+      - path: /_app/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /ads.txt
+        name: Cache-Control
+        value: public, max-age=3600
+    routes:
+      # Legacy v1 URLs (LEGACY_REDIRECTS in src/site/routes.ts). Render redirects are 301.
+      - type: redirect
+        source: /guide.html
+        destination: /guides/
+      - type: redirect
+        source: /about.html
+        destination: /about/
+      - type: redirect
+        source: /privacy.html
+        destination: /privacy/
+      - type: redirect
+        source: /contact.html
+        destination: /contact/
+      - type: redirect
+        source: /subtitle-delay.html
+        destination: /guides/fix-subtitles-too-early-or-late/
+      - type: redirect
+        source: /srt-vtt-conversion.html
+        destination: /guides/convert-srt-to-webvtt/
+      - type: redirect
+        source: /subtitle-errors.html
+        destination: /guides/repair-corrupted-subtitle-files/

@@ -1,12 +1,32 @@
-# SEO implementation review
+# SEO implementation (V2)
 
-Applied 2026-11-16 using Illyism/seo-skills title optimization guidance and breadcrumb recommendations.
+Detailed per-page intent, audience, terminology and internal-link plan: **SEO-REPORT.md**.
+Policy/source research: RESEARCH.md.
 
-- Replaced generic or lengthy titles with page-specific, query-focused titles. Preserved URLs and the visual homepage headline.
-- Aligned Open Graph and Twitter metadata with each page's title and description.
-- Added WebPage, AboutPage or ContactPage JSON-LD, connected to the website identity.
-- Added visible, crawlable breadcrumbs and matching BreadcrumbList JSON-LD on informational pages.
-- Updated English catalog source strings so existing locale switching continues to translate title metadata.
-- Verified unique titles, one H1, canonical URLs, parseable JSON-LD, social metadata and local link targets on all HTML pages.
+## What the build guarantees
 
-Limits: No Search Console access, traffic export, verified keyword volumes or ranking measurement was available. These changes do not guarantee rankings or AdSense approval. The language menu changes the same canonical page client-side; translated variants are not separate indexable landing pages, so no hreflang alternates were invented. Localized titles use the existing translated equivalents and need native review. Ads remain gated pending approval and consent integration.
+- Self-referencing absolute canonical, unique title and description, one `<h1>`, `lang`/`dir` on `<html>`,
+  robots meta, Open Graph/Twitter metadata and JSON-LD (`WebPage`, `WebSite`, `BreadcrumbList`) on every page
+  (`src/build/layout.ts`).
+- Static, indexable localized pages only for `en`, `vi`, `es`, `pt`, `ja`, generated only when a translation is
+  complete. Reciprocal `hreflang` (self + `x-default`) in the HTML head and in `sitemap.xml`. Runtime interface
+  languages (33 others) are not indexable pages and get no hreflang. No automatic language redirects.
+- `sitemap.xml` (git-based `lastmod`, alternates, no noindex pages) and `robots.txt` (allow all + sitemap).
+- Legacy V1 URLs → 301 to V2 equivalents (rules in DEPLOYMENT.md; `noindex` stubs as fallback).
+
+## Checks
+
+```sh
+npm run build
+npm run check:seo     # titles, descriptions, h1, canonical, lang/dir, hreflang reciprocity, JSON-LD, OG,
+                      # robots meta, thin content, duplicates, sitemap ↔ pages, robots.txt, CSP-safe inline code
+npm run check:links   # internal links/assets/fragments, #missing- placeholders, links to redirect stubs
+```
+
+Both read `dist/` (or `DIST=<dir>`) and exit non-zero on errors.
+
+## Limits
+
+No Search Console access, traffic export, verified keyword volumes or ranking measurement was available. These
+changes do not guarantee rankings or AdSense approval. Translations are AI-drafted and need native review
+(I18N.md). Google no longer shows FAQ rich results; FAQs are kept for readers only.
