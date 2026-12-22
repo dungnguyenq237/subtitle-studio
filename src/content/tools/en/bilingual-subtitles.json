@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "title": "Bilingual Subtitles: Combine Two Languages in One File",
+    "description": "Combine two subtitle tracks into one bilingual SRT or ASS file. Match cues by time or number, fix pairings by hand and choose colours, right in your browser."
+  },
+  "h1": "Bilingual subtitle maker",
+  "intro": "Combine two subtitle tracks, for example English and Vietnamese, into one file that shows both languages at once. Cues are matched by timestamp or by number, and you can correct any pairing by hand before you download an SRT, ASS or WebVTT file.",
+  "ui": {
+    "primaryLabel": "Primary track",
+    "primaryTitle": "Drop the primary subtitle file",
+    "secondaryLabel": "Second language",
+    "secondaryTitle": "Drop the second-language file",
+    "secondaryHint": "Any supported format. Timings may differ slightly from the primary track.",
+    "optionsTitle": "Matching and layout",
+    "matchLegend": "Match cues",
+    "matchTime": "By timestamp",
+    "matchIndex": "By cue number",
+    "matchHint": "Timestamp matching copes with different cue counts. Cue numbers only work when both files were split the same way.",
+    "toleranceLabel": "Timing tolerance",
+    "toleranceHint": "How far apart two start times can be and still count as the same line.",
+    "orderLabel": "Language order",
+    "orderPrimary": "Primary language first (top line)",
+    "orderSecondary": "Second language first (top line)",
+    "formatHint": "ASS supports reliable colours and styles. SRT works in more players.",
+    "colorsLabel": "Colour each language",
+    "colorsHint": "ASS output uses two styles. SRT output uses <font color> tags, which not every player supports.",
+    "colorPrimary": "Primary colour",
+    "colorSecondary": "Second-language colour",
+    "keepUnmatchedLabel": "Keep unmatched cues as their own cues",
+    "keepUnmatchedHint": "When off, lines that have no partner in the other track are left out of the result.",
+    "alignTitle": "Alignment preview",
+    "alignHint": "Check each pair. Use the menu or the arrow buttons to pair a line with a different cue, unpair it, or decide whether an unmatched line stays in the file.",
+    "realign": "Recalculate alignment",
+    "shiftFollowingLabel": "Arrow buttons also shift every following pair",
+    "shiftFollowingHint": "Useful when one extra or missing line pushes all later pairs out of step.",
+    "resultTitle": "Bilingual subtitle file",
+    "loadedTrack": "{track}: loaded {name} ({format}, {count} cues).",
+    "needSecondary": "Now add the second-language track.",
+    "needPrimary": "Now add the primary track.",
+    "alignedSummary": "Matched pairs: {pairs}. Primary lines without a partner: {primary}. Second-language lines without a partner: {secondary}.",
+    "manualReset": "Alignment recalculated, so manual corrections were cleared.",
+    "status_matched": "Matched",
+    "status_offset": "Check timing",
+    "status_manual": "Edited",
+    "status_shared": "Shared",
+    "status_primary_only": "Primary only",
+    "status_secondary_only": "Second language only",
+    "statPairs": "Pairs",
+    "statPrimaryOnly": "Primary only",
+    "statSecondaryOnly": "Second language only",
+    "statManual": "Edited by you",
+    "pagerLabel": "Table pages",
+    "pageOf": "Page {page} of {pages}",
+    "pagePrev": "Previous page",
+    "pageNext": "Next page",
+    "keepOwn": "Keep as own cue",
+    "shiftUp": "Pair primary line {n} with the previous second-language cue",
+    "shiftDown": "Pair primary line {n} with the next second-language cue",
+    "unpair": "Unpair",
+    "unpairLabel": "Unpair primary line {n}",
+    "pairWith": "Second-language cue paired with primary line {n}",
+    "noPairing": "No pairing",
+    "colPrimary": "Primary text",
+    "colSecondary": "Second-language text",
+    "colDelta": "Δ ms",
+    "colActions": "Correct",
+    "srtColorNote": "Colours are written as <font color> tags. VLC and many desktop players show them; some TVs, websites and editors ignore them or show the tags as text. Choose ASS for dependable colours.",
+    "vttColorNote": "Colours are not applied in WebVTT output. Choose ASS or SRT to colour each language.",
+    "assNote": "Each language is a separate ASS style (Primary and Secondary), so you can restyle them later in an ASS editor.",
+    "unmatchedTitle": "Some lines have no partner in the other track",
+    "unmatchedPrimary": "Primary cues without a partner: {list}",
+    "unmatchedSecondary": "Second-language cues without a partner: {list}",
+    "droppedNote": "Unmatched lines left out of the result: {count}.",
+    "keptNote": "Unmatched lines are kept as their own cues. Review them in the alignment preview."
+  },
+  "steps": [
+    { "title": "Add the primary track", "body": "Drop, choose or paste the subtitle whose timing you trust most, usually the original language. Its timing is used for each combined line." },
+    { "title": "Add the second language", "body": "Load the other track in the second box. It can be a different format and its cues can be split differently." },
+    { "title": "Review the alignment", "body": "Match by timestamp (with a tolerance) or by cue number. Lines that need attention are labelled; re-pair, unpair or keep them with the controls in each row." },
+    { "title": "Choose order, colours and format", "body": "Put either language on top, optionally colour each one, and pick SRT, ASS or WebVTT." },
+    { "title": "Download and test", "body": "Download the file and play it with your video. Continue in the [subtitle editor](/subtitle-editor/) if a few lines need rewording." }
+  ],
+  "example": {
+    "intro": "Two tracks with slightly different timings become one cue that shows both languages. The primary track's timing is kept.",
+    "inputLabel": "English and Vietnamese tracks",
+    "input": "English (primary)\n1\n00:00:01,000 --> 00:00:03,200\nGood morning! Did you sleep well?\n\nVietnamese (second language)\n1\n00:00:01,150 --> 00:00:03,300\nChào buổi sáng! Em ngủ ngon không?",
+    "outputLabel": "Bilingual SRT",
+    "output": "1\n00:00:01,000 --> 00:00:03,200\nGood morning! Did you sleep well?\nChào buổi sáng! Em ngủ ngon không?"
+  },
+  "sections": [
+    {
+      "heading": "Bilingual subtitles for language learning",
+      "body": "Seeing a line in a language you know next to the language you are learning lets you check meaning instantly without pausing the video. A few habits make it more effective:\n\n- **Start with your stronger language on top**, then swap the order once you can follow most dialogue.\n- **Use a calmer colour for the helper language** so your eyes go to the language you are practising first.\n- **Rewatch short scenes** with the learning language only, using the same subtitle source, to test what you remember.\n\nIf you only have subtitles in one language, the [translation workflow](/subtitle-translator/) helps you produce the second track first. The guide on [subtitles for language learning](/guides/subtitles-for-language-learning/) has more ideas."
+    },
+    {
+      "heading": "Readability: two languages on screen",
+      "body": "Two languages double the reading load, so the result is easier to follow when each language takes **at most two lines**. Four lines of text cover a large part of the picture and are hard to read in the time a line stays on screen.\n\n- If one track has long cues, shorten them in the [subtitle editor](/subtitle-editor/) before combining.\n- Matching by timestamp is safer than by cue number when translators merged or split lines.\n- A small constant offset between tracks is normal. If one track is consistently early or late by more than a second, fix it with [subtitle sync](/subtitle-sync/) first and then combine.\n- When one second-language cue covers two primary cues, you can pair it with both (it is shown twice) or keep it as its own cue."
+    },
+    {
+      "heading": "Colours and player support",
+      "body": "**ASS** files store colours as styles. Players that render ASS, such as VLC, mpv and MPC-HC, show them reliably, and the two styles (Primary and Secondary) can be restyled later in an ASS editor such as Aegisub.\n\n**SRT** has no official colour support. Colours are written as `<font color=\"#rrggbb\">` tags, an unofficial convention that many desktop players understand. Some TVs, streaming devices, video editors and websites ignore the tags, and a few display them as literal text. If you are unsure, test on the device you will watch on, or choose ASS.\n\n**WebVTT** colours require CSS classes defined by the web player, so this tool writes plain two-language WebVTT."
+    }
+  ],
+  "limitations": [
+    "Each combined line uses the primary track's start and end time. Second-language lines that run longer are cut to that window.",
+    "The pairing menu lists nearby cues only; use the arrow buttons to move further.",
+    "In ASS output the two languages are separate events stacked by the player. Players without collision handling may draw them on top of each other.",
+    "Formatting beyond italic, bold and underline (positions, karaoke, effects) is not carried into the combined file.",
+    "This tool does not translate. Both tracks must already exist; see the [translation workflow](/subtitle-translator/) to create one."
+  ],
+  "faq": [
+    { "q": "Does this send my subtitles to Google or an AI?", "a": "No. Both files are read and combined by code running in your browser. Nothing is uploaded and no translation service is contacted." },
+    { "q": "What if the two files have a different number of cues?", "a": "Match by timestamp. Lines whose start times are within the tolerance are paired, and every line without a partner is listed by cue number so you can pair it by hand, keep it as its own cue or leave it out." },
+    { "q": "Which timing tolerance should I use?", "a": "500 ms suits most tracks made for the same video. Raise it when one track runs a little behind throughout. If the offset is larger than a second or two, shift that track with [subtitle sync](/subtitle-sync/) first." },
+    { "q": "Will accents and non-Latin scripts survive?", "a": "Yes. The file is written as UTF-8, so Vietnamese diacritics, Chinese, Japanese, Arabic and other scripts are kept exactly as they appear in your tracks. If a track already shows garbled characters, repair it with the [encoding fixer](/subtitle-encoding-fixer/) before combining." },
+    { "q": "Why don't my colours show up?", "a": "Your player probably ignores `<font>` tags in SRT. Export ASS instead, which stores colours as styles, or check whether your player has an option to enable subtitle styling." },
+    { "q": "Can I put the second language on top?", "a": "Yes. Choose which language comes first under Language order. In SRT and WebVTT the first language is the upper line; in ASS the first language is stacked above the other." }
+  ]
+}
