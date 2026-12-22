@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "title": "Juntar legendas: una arquivos SRT, VTT e ASS online",
+    "description": "Una arquivos de legenda em sequência ou em uma única linha do tempo. Reordene arquivos, aplique deslocamentos por arquivo, encontre sobreposições e baixe um arquivo renumerado."
+  },
+  "h1": "Juntar arquivos de legenda em um só",
+  "intro": "Combine as legendas das partes de um vídeo dividido, ou faixas extras como placas e letras de músicas do mesmo vídeo. Coloque os arquivos em ordem, dê a qualquer arquivo o seu próprio deslocamento e obtenha um único arquivo renumerado e ordenado cronologicamente. As entradas sobrepostas são listadas antes de você baixar.",
+  "ui": {
+    "outputFormat": "Formato de saída",
+    "outputFormatHint": "Por padrão, usa o formato do primeiro arquivo da lista.",
+    "keepFirst": "Igual ao primeiro arquivo",
+    "secondsValue": "{value} s",
+    "defaultName": "legendas",
+    "previewTitle": "Entradas unidas",
+    "filesTitle": "Arquivos na ordem da união",
+    "filesHint": "Arraste a alça, ou use Mover para cima e Mover para baixo, para mudar a ordem. O deslocamento de um arquivo é somado a todas as entradas dele.",
+    "filesEmpty": "Nenhum arquivo ainda. Adicione dois ou mais arquivos de legenda acima.",
+    "dragHint": "Arraste para reordenar",
+    "itemMeta": "Posição {position} · {format} · {count} entradas · {range}",
+    "moveUp": "Mover {name} para cima",
+    "moveUpShort": "Mover para cima",
+    "moveDown": "Mover {name} para baixo",
+    "moveDownShort": "Mover para baixo",
+    "remove": "Remover {name}",
+    "removeShort": "Remover",
+    "offsetLabel": "Deslocamento de {name}",
+    "offsetHint": "2.5, -1.25, 1500ms ou 00:52:10.000",
+    "offsetInvalid": "O deslocamento de {name} não é válido. Use segundos (2.5), milissegundos (1500ms) ou uma marca de tempo (00:52:10.000).",
+    "added": "Arquivos adicionados: {count}. Arquivos na união: {total}.",
+    "moved": "{name} movido para a posição {position} de {total}.",
+    "removed": "{name} removido da união.",
+    "needTwo": "Adicione pelo menos mais um arquivo para juntar.",
+    "modeLegend": "Como combinar",
+    "modeSequential": "Um depois do outro",
+    "modeSequentialHint": "Cada arquivo começa depois da última entrada do anterior, mais o intervalo abaixo. Para legendas de um vídeo dividido em partes.",
+    "modeTimeline": "Na mesma linha do tempo",
+    "modeTimelineHint": "As entradas mantêm os próprios tempos (mais qualquer deslocamento) e são intercaladas. Para faixas extras que pertencem ao mesmo vídeo.",
+    "gapLabel": "Intervalo entre arquivos (ms)",
+    "gapHint": "Somado depois da última entrada de cada arquivo. 1000 ms = 1 segundo.",
+    "gapInvalid": "Informe um intervalo entre 0 e 3.600.000 ms (uma hora).",
+    "conflictsTitle": "Entradas sobrepostas: {count}",
+    "conflictsSummary": "Entre arquivos diferentes: {between}. Dentro de um arquivo: {within}.",
+    "conflictsTimeline": "Em uma única linha do tempo, sobreposições são normais quando duas faixas mostram texto no mesmo instante; a maioria dos players exibe as duas entradas.",
+    "conflictsNone": "Nenhuma entrada sobreposta.",
+    "conflictItem": "{a} se sobrepõe a {b} em {overlap}",
+    "cueRef": "{name} nº {number}",
+    "cueRefMerged": "entrada unida nº {number}",
+    "filesCount": "{count} arquivos",
+    "colSource": "Origem",
+    "assStylesNote": "Os estilos e as configurações do script vêm do primeiro arquivo. As entradas de outros arquivos ASS mantêm os nomes dos seus estilos; adicione os estilos que faltarem em um editor de ASS."
+  },
+  "steps": [
+    { "title": "Adicione os arquivos", "body": "Solte ou escolha dois ou mais arquivos de legenda, em qualquer formato compatível. Você pode adicionar mais a qualquer momento ou experimentar o arquivo de exemplo em duas partes." },
+    { "title": "Defina a ordem e os deslocamentos", "body": "Arraste a alça, ou use **Mover para cima** e **Mover para baixo**, para colocar os arquivos em ordem. Dê um deslocamento a um arquivo se ele precisar começar mais tarde ou mais cedo." },
+    { "title": "Escolha como combinar", "body": "**Um depois do outro** para partes consecutivas, **Na mesma linha do tempo** para faixas que tocam juntas. As sobreposições são listadas com os arquivos e os números de entrada envolvidos." },
+    { "title": "Baixe", "body": "Confira as entradas unidas na prévia, escolha um formato de saída e baixe um único arquivo numerado a partir de 1." }
+  ],
+  "example": {
+    "intro": "Duas partes de um workshop unidas **um depois do outro** com um intervalo de 1000 ms. A parte 1 termina em 0:10.400, então a parte 2 é movida 11,400 s para mais tarde e a numeração continua a partir de 4.",
+    "inputLabel": "Entrada (workshop-part1.srt + workshop-part2.srt)",
+    "input": "1\n00:00:01,000 --> 00:00:03,500\nWelcome to part one of the bike repair workshop.\n\n2\n00:00:04,000 --> 00:00:07,000\nToday we start with the brakes.\n\n3\n00:00:07,600 --> 00:00:10,400\nCheck that the pads touch the rim evenly.\n\n— workshop-part2.srt —\n\n1\n00:00:00,800 --> 00:00:03,200\nPart two: adjusting the gears.\n\n2\n00:00:03,800 --> 00:00:06,600\n<i>Chỉnh từng nấc một, đừng vội.</i>\n\n3\n00:00:07,200 --> 00:00:09,900\nShift through every gear before you ride.",
+    "outputLabel": "Saída (workshop-part1.merged.srt)",
+    "output": "1\n00:00:01,000 --> 00:00:03,500\nWelcome to part one of the bike repair workshop.\n\n2\n00:00:04,000 --> 00:00:07,000\nToday we start with the brakes.\n\n3\n00:00:07,600 --> 00:00:10,400\nCheck that the pads touch the rim evenly.\n\n4\n00:00:12,200 --> 00:00:14,600\nPart two: adjusting the gears.\n\n5\n00:00:15,200 --> 00:00:18,000\n<i>Chỉnh từng nấc một, đừng vội.</i>\n\n6\n00:00:18,600 --> 00:00:21,300\nShift through every gear before you ride."
+  },
+  "sections": [
+    {
+      "heading": "Um depois do outro ou na mesma linha do tempo?",
+      "body": "**Um depois do outro** serve para legendas de partes consecutivas de um vídeo, como versões CD1/CD2 ou uma aula gravada em dois arquivos. As entradas de cada arquivo são movidas para começar depois da última entrada do anterior mais o intervalo, e a numeração continua.\n\n**Na mesma linha do tempo** serve para arquivos que pertencem ao mesmo vídeo ao mesmo tempo. Exemplos são uma faixa de diálogo mais uma faixa de placas, arquivos separados por falante ou uma faixa de letras para as músicas. As entradas mantêm os próprios tempos e são ordenadas pelo horário de início.\n\nNos dois modos, o deslocamento de um arquivo é aplicado primeiro. O resultado é sempre numerado a partir de 1 e ordenado pelo horário de início."
+    },
+    {
+      "heading": "Alinhando a parte 2 com exatidão",
+      "body": "Com **Um depois do outro**, o intervalo é medido a partir da última *entrada* da parte 1, e não do fim do vídeo. O vídeo da parte 1 costuma continuar depois da última legenda, então um intervalo fixo é só uma estimativa.\n\nPara um resultado exato, use **Na mesma linha do tempo** e dê à parte 2 um deslocamento igual à duração do vídeo da parte 1. Exemplo: a parte 1 dura 52:10 e uma linha da parte 2 é falada em 0:04.500 desse arquivo. Defina o deslocamento da parte 2 como `00:52:10.000` e a linha cai em 52:14.500, exatamente onde é falada no vídeo unido. Use a duração precisa mostrada pelo seu player ou editor; alguns quadros fazem diferença."
+    },
+    {
+      "heading": "Lendo a lista de sobreposições",
+      "body": "Uma sobreposição significa que uma entrada começa antes de a anterior terminar. A lista mostra quais arquivos e números originais de entrada colidem e por quanto, por exemplo `part1.srt #212 overlaps part2.srt #1 by 0.600 s`.\n\n- **Entre arquivos, um depois do outro**: geralmente um deslocamento negativo ou um intervalo pequeno demais. Aumente o intervalo ou o deslocamento.\n- **Entre arquivos, na mesma linha do tempo**: muitas vezes é proposital, como uma placa na tela durante o diálogo. A maioria dos players mostra as duas.\n- **Dentro de um arquivo**: o arquivo de origem já tinha sobreposições. O [Reparo de legendas](/pt/subtitle-repair/) pode aparar essas entradas, ou ajuste-as à mão no [Editor de legendas](/pt/subtitle-editor/)."
+    }
+  ],
+  "limitations": [
+    "O texto das entradas não é unido nem deduplicado: se dois arquivos contêm a mesma linha, ela aparece duas vezes.",
+    "Informações de cabeçalho, como notas do WebVTT, estilos ASS e configurações do script, vêm do primeiro arquivo da lista.",
+    "Para mostrar dois idiomas ao mesmo tempo em um layout feito para isso, as [Legendas bilíngues](/pt/bilingual-subtitles/) associam linhas por tempo em vez de simplesmente intercalá-las.",
+    "**Um depois do outro** mede o intervalo a partir da última entrada, não da duração do vídeo. Use deslocamentos na mesma linha do tempo quando o alinhamento exato importar."
+  ],
+  "faq": [
+    { "q": "Posso juntar arquivos em formatos diferentes?", "a": "Sim. Cada arquivo é lido no seu próprio formato (SRT, WebVTT, ASS, SBV, TTML…) e o resultado é gravado em um formato à sua escolha. Por padrão, é o formato do primeiro arquivo." },
+    { "q": "Quais formatos de deslocamento posso usar?", "a": "Segundos (`2.5`, `-1.25`), milissegundos com `ms` (`1500ms`) ou uma marca de tempo (`00:52:10.000`, também com sinal de menos). O deslocamento vale para todas as entradas desse arquivo." },
+    { "q": "Por que os números das entradas mudam?", "a": "O arquivo unido é ordenado pelo horário de início e numerado a partir de 1, porque os players esperam números únicos e crescentes. A lista de sobreposições e a coluna Origem da prévia continuam mostrando o arquivo e o número originais de cada entrada." },
+    { "q": "Como reordeno os arquivos sem mouse?", "a": "Use Tab até o botão **Mover para cima** ou **Mover para baixo** de um arquivo e pressione Enter ou Espaço. O foco permanece no arquivo movido, e a nova posição é anunciada." },
+    { "q": "A ordem dos arquivos importa na mesma linha do tempo?", "a": "Não para o tempo, porque as entradas são ordenadas por horário de qualquer forma. Ela define qual arquivo fornece as informações de cabeçalho, como estilos ASS, e qual nome de arquivo é usado no download." },
+    { "q": "Meus arquivos são enviados?", "a": "Não. Todos os arquivos são lidos e unidos no seu navegador, e o arquivo unido é criado no seu dispositivo." }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Converter TTML para SRT: legendas DFXP e XML para SRT",
+    "description": "Converta arquivos de legenda TTML ou DFXP (XML) para SRT. Lê tempos begin/end e de deslocamento, quebras <br/> e trechos em itálico; informa estilos e regiões perdidos."
+  },
+  "h1": "Converter TTML / DFXP para SRT",
+  "intro": "Transforme arquivos de legenda Timed Text baseados em XML (`.ttml`, `.dfxp`, `.xml`), comuns em fluxos de TV e streaming, em legendas `.srt` simples que players e editores aceitam em qualquer lugar.",
+  "ui": {
+    "options": "Opções",
+    "stripFormatting": "Remover itálico, negrito e sublinhado",
+    "stripFormattingHint": "Por padrão, trechos em itálico e negrito viram <i> e <b>. Marque para obter texto totalmente simples.",
+    "voicePrefix": "Adicionar nomes de falantes como rótulos",
+    "voicePrefixHint": "Quando o arquivo identifica os falantes, escreve-os como \"Nome: \" antes do texto.",
+    "lineEnding": "Quebras de linha",
+    "lineEndingHint": "Use Windows (CRLF) só para players de hardware antigos ou programas que exijam.",
+    "lineEndingLf": "Padrão (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Antes e depois",
+    "previewNote": "O <body> do seu arquivo TTML ao lado das primeiras linhas do resultado em SRT.",
+    "wrongFormatTitle": "Este não é um arquivo TTML ou DFXP",
+    "wrongFormat": "O texto parece ser {detected}, não {expected}. Ele foi convertido para SRT mesmo assim, então confira o resultado.",
+    "suggestTool": "Uma opção mais adequada para este arquivo:",
+    "defaultFilename": "legendas",
+    "sampleName": "ferry-timetable.ttml",
+    "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<tt xmlns=\"http://www.w3.org/ns/ttml\" xmlns:tts=\"http://www.w3.org/ns/ttml#styling\" xml:lang=\"en\">\n  <head>\n    <styling>\n      <style xml:id=\"s1\" tts:color=\"white\" tts:fontFamily=\"proportionalSansSerif\"/>\n    </styling>\n    <layout>\n      <region xml:id=\"bottom\" tts:origin=\"10% 80%\" tts:extent=\"80% 15%\"/>\n    </layout>\n  </head>\n  <body>\n    <div>\n      <p xml:id=\"c1\" begin=\"00:00:01.000\" end=\"00:00:03.500\" region=\"bottom\" style=\"s1\">The ferry leaves every forty minutes.</p>\n      <p xml:id=\"c2\" begin=\"00:00:04.000\" end=\"00:00:07.250\" region=\"bottom\">Tickets are sold at the kiosk<br/>next to the pier.</p>\n      <p xml:id=\"c3\" begin=\"00:00:07.750\" end=\"00:00:10.000\" region=\"bottom\"><span tts:fontStyle=\"italic\">Last boat at 22:10.</span></p>\n      <p xml:id=\"c4\" begin=\"10.5s\" end=\"13s\" region=\"bottom\">Chuyến cuối lúc 22:10.</p>\n    </div>\n  </body>\n</tt>\n"
+  },
+  "steps": [
+    { "title": "Adicione o arquivo TTML ou DFXP", "body": "Solte um arquivo de legenda `.ttml`, `.dfxp` ou `.xml`, escolha-o ou cole o XML. O arquivo é reconhecido pelo conteúdo, não só pela extensão." },
+    { "title": "Escolha as opções de formatação", "body": "Trechos em itálico, negrito e sublinhado são mantidos como tags SRT por padrão. Marque a opção para removê-los e obter texto simples." },
+    { "title": "Veja o que foi descartado", "body": "Regiões, cores, fontes e outros estilos TTML não podem ser armazenados no SRT. Os avisos os listam com contagens, junto com os parágrafos que não puderam ser lidos." },
+    { "title": "Baixe o arquivo .srt", "body": "Cada parágrafo com tempo vira uma entrada SRT numerada." }
+  ],
+  "example": {
+    "intro": "Cada `<p>` com `begin` e `end` vira uma entrada. `<br/>` vira uma quebra de linha e um `<span>` em itálico vira `<i>`. Tempos de deslocamento como `10.5s` também são convertidos.",
+    "inputLabel": "Entrada TTML",
+    "input": "<body>\n  <div>\n    <p begin=\"00:00:04.000\" end=\"00:00:07.250\" region=\"bottom\">Tickets are sold at the kiosk<br/>next to the pier.</p>\n    <p begin=\"00:00:07.750\" end=\"00:00:10.000\"><span tts:fontStyle=\"italic\">Last boat at 22:10.</span></p>\n    <p begin=\"10.5s\" end=\"13s\">Chuyến cuối lúc 22:10.</p>\n  </div>\n</body>",
+    "outputLabel": "Saída SRT",
+    "output": "1\n00:00:04,000 --> 00:00:07,250\nTickets are sold at the kiosk\nnext to the pier.\n\n2\n00:00:07,750 --> 00:00:10,000\n<i>Last boat at 22:10.</i>\n\n3\n00:00:10,500 --> 00:00:13,000\nChuyến cuối lúc 22:10."
+  },
+  "sections": [
+    {
+      "heading": "TTML, DFXP e seus parentes",
+      "body": "**TTML** (Timed Text Markup Language) é um padrão do W3C para legendas escritas em XML. **DFXP** (Distribution Format Exchange Profile) é o nome de um dos primeiros perfis do TTML, e muitas ferramentas ainda exportam arquivos `.dfxp`; estruturalmente são o mesmo tipo de documento, e esta ferramenta lê os dois.\n\nVocê provavelmente encontrará o TTML quando as legendas vierem de sistemas de TV, de exportações de plataformas de streaming, de fornecedores profissionais de legendagem ou de players de vídeo antigos da era Flash. Perfis do setor como SMPTE-TT, EBU-TT e IMSC também se baseiam no TTML; o tempo e o texto deles são convertidos do mesmo jeito, enquanto os metadados específicos do perfil são descartados."
+    },
+    {
+      "heading": "Como o tempo é lido",
+      "body": "O TTML permite várias formas de expressar o tempo, e arquivos reais as misturam:\n\n- **Horário de relógio**: `begin=\"00:00:04.000\"` ou `00:00:04.25`.\n- **Tempo de deslocamento**: `begin=\"10.5s\"`, `\"1500ms\"` ou `\"2m\"`.\n- **Duração** no lugar do tempo final: `begin=\"4s\" dur=\"3.25s\"`.\n- **Quadros e ticks**: `00:00:04:12` (quadros) ou `\"40000000t\"` (ticks), interpretados com a taxa de quadros ou de ticks declarada no elemento `<tt>`.\n\nTodos os resultados são arredondados para milissegundos inteiros, que é a precisão do SRT. Se o tempo de um parágrafo não puder ser lido, ele é ignorado e listado nos avisos, em vez de ser adivinhado."
+    },
+    {
+      "heading": "O que o SRT mantém e o que não consegue",
+      "body": "Mantidos: o texto, as quebras de linha de `<br/>`, o tempo e o itálico, o negrito e o sublinhado de `tts:fontStyle`, `tts:fontWeight` e `tts:textDecoration`.\n\nRemovidos e informados:\n\n- **Regiões e posicionamento** (`tts:origin`, `tts:extent`, `tts:textAlign`). Legendas posicionadas no alto da tela no TTML aparecem embaixo na maioria dos players de SRT.\n- **Cores, fontes e fundos** de elementos `<style>` e de atributos `tts:` em linha.\n- **Metadados** em `<head>`, como títulos, agentes e avisos de direitos autorais.\n- **Identificadores de elementos** (`xml:id`); as entradas SRT são renumeradas a partir de 1.\n\nSe as legendas vão para um player web, converter para [WebVTT](/pt/subtitle-converter/) mantém mais informações de posicionamento. Para arquivos que nem abrem, veja [resolvendo problemas com formatos de legenda não compatíveis](/guides/troubleshoot-unsupported-subtitle-formats/)."
+    }
+  ],
+  "limitations": [
+    "Regiões, cores, fontes e outros estilos TTML são removidos; o relatório de perdas lista cada tipo.",
+    "Estilos animados (`<set>`) e tempos aninhados além dos parágrafos e seus pais são simplificados para uma entrada por parágrafo.",
+    "Legendas baseadas em imagem (perfis que referenciam imagens PNG) não contêm texto e não podem ser convertidas.",
+    "Um arquivo por vez, até 10 MB, em um navegador atual com JavaScript ativado."
+  ],
+  "faq": [
+    { "q": "Meu arquivo TTML é enviado?", "a": "Não. O XML é analisado no seu navegador e as legendas ficam no seu dispositivo." },
+    { "q": "Qual é a diferença entre TTML e DFXP?", "a": "O DFXP é um dos primeiros perfis do TTML. Arquivos com qualquer uma das extensões usam a mesma estrutura XML, e este conversor lida com ambos." },
+    { "q": "Meu arquivo termina em .xml. Vai funcionar?", "a": "Sim, se for um documento TTML (com elemento raiz `<tt>`). O formato é detectado pelo conteúdo." },
+    { "q": "Por que algumas legendas agora estão embaixo em vez de em cima?", "a": "O SRT não tem posicionamento padrão, então as regiões do TTML são descartadas. Os players mostram todas as entradas na posição padrão." },
+    { "q": "Ele lida com marcas de tempo baseadas em quadros?", "a": "Sim. Valores de quadros e ticks são convertidos com a taxa de quadros e a taxa de ticks declaradas no arquivo; quando nenhuma é declarada, valem os padrões do TTML." }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "Converter SRT para VTT grátis e privado, no navegador",
+    "description": "Converta legendas SRT para WebVTT para vídeo HTML5. Adiciona o cabeçalho WEBVTT, troca vírgulas por pontos e mantém o tempo em milissegundos. Local, sem envio."
+  },
+  "h1": "Converter SRT para WebVTT (VTT)",
+  "intro": "Transforme um arquivo SubRip `.srt` em um arquivo WebVTT `.vtt` que players de vídeo HTML5 carregam com o elemento `<track>`. O tempo, as quebras de linha e a marcação básica de itálico ou negrito são mantidos.",
+  "ui": {
+    "options": "Opções",
+    "keepIds": "Manter os números das entradas como identificadores",
+    "keepIdsHint": "Escreve o número de sequência do SRT acima de cada entrada. O WebVTT não precisa deles; ative se um script ou player localiza entradas por id.",
+    "previewTitle": "Antes e depois",
+    "previewNote": "As primeiras linhas do seu arquivo SRT ao lado das primeiras linhas do resultado em WebVTT.",
+    "wrongFormatTitle": "Este não é um arquivo SRT",
+    "wrongFormat": "O texto parece ser {detected}, não {expected}. Ele foi convertido para WebVTT mesmo assim, então confira o resultado com atenção.",
+    "suggestTool": "Uma opção mais adequada para este arquivo:",
+    "defaultFilename": "legendas",
+    "sampleName": "garden-tour.srt",
+    "sample": "1\n00:00:01,200 --> 00:00:04,000\nWelcome to the community garden tour.\n\n2\n00:00:04,500 --> 00:00:07,250\n<i>The tomatoes went in three weeks late this year.</i>\n\n3\n00:00:07,800 --> 00:00:11,000\nBring a hat – the greenhouse gets warm by noon.\nNhớ mang mũ – nhà kính nóng lên vào buổi trưa.\n\n4\n00:00:11,500 --> 00:00:14,120\n<b>Volunteers</b> meet by the tool shed on Saturdays.\n"
+  },
+  "steps": [
+    { "title": "Adicione o seu arquivo SRT", "body": "Solte o arquivo `.srt` na área de envio, escolha-o no seu dispositivo ou cole o texto da legenda. A codificação de caracteres é detectada automaticamente, então arquivos salvos em codificações antigas do Windows carregam corretamente." },
+    { "title": "Decida sobre os identificadores de entrada", "body": "Por padrão, os números das entradas são descartados, porque o WebVTT não exige. Marque **Manter os números das entradas como identificadores** se o seu player ou script usa id para acessar as entradas." },
+    { "title": "Confira o resultado", "body": "O texto WebVTT aparece na hora, com a contagem de entradas e a duração total. Problemas encontrados na origem, como um bloco malformado ignorado, são listados acima da prévia." },
+    { "title": "Baixe o arquivo .vtt", "body": "Baixar salva um arquivo `.vtt` em UTF-8 com o mesmo nome-base do seu arquivo SRT. Você também pode copiar o texto ou seguir direto para a ferramenta de sincronização ou para o editor." }
+  ],
+  "example": {
+    "intro": "Três coisas mudam: um cabeçalho `WEBVTT` é adicionado, a vírgula antes dos milissegundos vira ponto e os números de sequência são removidos (a menos que você os mantenha como identificadores).",
+    "inputLabel": "Entrada SRT",
+    "input": "1\n00:00:01,200 --> 00:00:04,000\nWelcome to the community garden tour.\n\n2\n00:00:04,500 --> 00:00:07,250\n<i>The tomatoes went in three weeks late.</i>",
+    "outputLabel": "Saída WebVTT",
+    "output": "WEBVTT\n\n00:00:01.200 --> 00:00:04.000\nWelcome to the community garden tour.\n\n00:00:04.500 --> 00:00:07.250\n<i>The tomatoes went in three weeks late.</i>"
+  },
+  "sections": [
+    {
+      "heading": "O que realmente muda entre SRT e WebVTT",
+      "body": "SRT e WebVTT são quase idênticos, e é por isso que um arquivo `.srt` apenas renomeado tantas vezes falha em silêncio no navegador. As diferenças que importam:\n\n- **Cabeçalho.** Um arquivo WebVTT precisa começar com a linha `WEBVTT`. Sem ela, os navegadores rejeitam o arquivo inteiro.\n- **Separador decimal.** O SRT escreve `00:01:02,500`; o WebVTT exige `00:01:02.500`. Uma vírgula torna a linha de tempo inválida.\n- **Números das entradas.** O SRT exige um número de sequência antes de cada entrada. No WebVTT, essa linha é um *identificador* opcional e pode ser qualquer texto.\n- **Marcação.** `<i>`, `<b>` e `<u>` funcionam nos dois formatos. A tag não oficial `<font color>` do SRT não faz parte do WebVTT; no WebVTT, as cores são aplicadas com CSS.\n\nAs marcas de tempo em si são copiadas exatamente, então uma entrada que começa em 4,5 segundos no SRT começa em 4,5 segundos no VTT. Nada é arredondado."
+    },
+    {
+      "heading": "Usando o arquivo VTT com o elemento HTML5 <track>",
+      "body": "Coloque o arquivo convertido ao lado do seu vídeo e faça referência a ele em um elemento `<track>`:\n\n```html\n<video controls>\n  <source src=\"talk.mp4\" type=\"video/mp4\">\n  <track kind=\"subtitles\" srclang=\"en\" label=\"English\" src=\"captions.vtt\" default>\n</video>\n```\n\n- `kind=\"subtitles\"` serve para traduções do diálogo; use `kind=\"captions\"` quando o texto também descreve sons para espectadores surdos ou com deficiência auditiva.\n- `srclang` é o idioma do texto e `label` é o que os espectadores veem no menu de legendas do player.\n- `default` ativa a faixa automaticamente. Deixe de fora para que as legendas sejam opcionais.\n\nVocê pode adicionar vários elementos `<track>`, um por idioma. Para um passo a passo, veja o guia sobre [converter SRT para WebVTT](/guides/convert-srt-to-webvtt/)."
+    },
+    {
+      "heading": "Por que as legendas ainda não aparecem: CORS e o tipo MIME text/vtt",
+      "body": "Se o arquivo converte sem problemas, mas o player não mostra nada, a causa geralmente é o servidor web, e não o arquivo:\n\n- **Mesma origem.** Os navegadores só carregam uma faixa da mesma origem da página. Se o arquivo `.vtt` está em uma CDN ou em outro domínio, esse servidor precisa enviar um cabeçalho `Access-Control-Allow-Origin` e o elemento `<video>` precisa de um atributo `crossorigin`.\n- **Tipo MIME.** Sirva o arquivo como `text/vtt`. Alguns servidores enviam arquivos `.vtt` como `application/octet-stream` ou `text/plain`, e certos navegadores então ignoram a faixa.\n- **Arquivos locais.** Abrir a página direto do disco (`file://`) bloqueia faixas na maioria dos navegadores. Teste por meio de um servidor web local.\n- **Codificação.** O arquivo que esta ferramenta gera é UTF-8, como o WebVTT exige, então textos acentuados e não latinos, como o vietnamita, aparecem corretamente."
+    }
+  ],
+  "limitations": [
+    "As tags `<font color>` e de posicionamento `{\\an8}` do SRT não têm equivalente direto no WebVTT; elas são informadas antes do download e podem ser descartadas.",
+    "Configurações de entrada como `line:` ou `position:` não são adicionadas. Edite o arquivo VTT depois se precisar de legendas em outro lugar que não a parte de baixo.",
+    "Um arquivo por vez, até 10 MB. Para vários arquivos, use o [conversor em lote](/pt/batch-subtitle-converter/).",
+    "Exige um navegador atual com JavaScript ativado. A conversão em si funciona offline depois que a página carrega."
+  ],
+  "faq": [
+    { "q": "Meu arquivo de legenda é enviado para algum lugar?", "a": "Não. O arquivo é lido e convertido por JavaScript na aba do seu navegador. Nada é enviado a um servidor, e o texto desaparece quando você fecha a aba." },
+    { "q": "Posso simplesmente renomear .srt para .vtt?", "a": "Não. Os navegadores rejeitam um arquivo sem o cabeçalho `WEBVTT`, e linhas de tempo com vírgulas são inválidas no WebVTT. Renomear funciona em alguns players de desktop tolerantes, mas não em vídeo HTML5." },
+    { "q": "O tempo vai mudar depois da conversão?", "a": "Não. As marcas de tempo são copiadas até o milissegundo; só o separador muda de vírgula para ponto. Se as legendas já estavam adiantadas ou atrasadas, corrija isso com a [ferramenta de sincronização](/pt/subtitle-sync/)." },
+    { "q": "Devo manter os números das entradas?", "a": "Normalmente não. Os players os ignoram. Mantenha só se o seu JavaScript usa `track.cues.getCueById()` ou se algum fluxo de trabalho os espera." },
+    { "q": "Funciona com YouTube ou Vimeo?", "a": "Os dois aceitam envio de WebVTT e também aceitam SRT diretamente, então a conversão é opcional nesses casos. O WebVTT é necessário principalmente para o seu próprio player HTML5." },
+    { "q": "Como converto no sentido contrário?", "a": "Use o [conversor de VTT para SRT](/pt/vtt-to-srt/). Ele remove o cabeçalho, renumera as entradas e informa recursos exclusivos do WebVTT que o SRT não comporta." }
+  ]
+}

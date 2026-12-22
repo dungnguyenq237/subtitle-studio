@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Remover marcas de tempo de legendas e transcrições",
+    "description": "Remova marcas de tempo e números de entrada de arquivos SRT, VTT e outras legendas, ou marcas [00:01:02] de transcrições. Números no diálogo ficam. Roda localmente."
+  },
+  "h1": "Remover marcas de tempo de legendas e transcrições",
+  "intro": "Cole um arquivo de legenda ou uma transcrição com marcas de tempo e receba só as palavras de volta. Linhas de tempo, números de entrada e marcas no corpo do texto como `[00:01:02]` são removidos; números que fazem parte do que as pessoas disseram são preservados.",
+  "ui": {
+    "dropHint": "Arquivos de legenda (SRT, VTT, ASS, SBV, TTML) ou transcrições com marcas de tempo · até {size}",
+    "options": "Opções",
+    "keepBlankLines": "Manter linhas em branco",
+    "keepBlankLinesHint": "Mantém as linhas vazias entre legendas ou parágrafos. Desativado, gera uma linha compacta por legenda.",
+    "stripFormatting": "Remover tags de formatação",
+    "stripFormattingHint": "Remove <i>, <b>, <font> e tags {\\…} do ASS para que só as palavras fiquem.",
+    "previewTitle": "Antes e depois",
+    "previewNote": "As primeiras linhas do seu texto com e sem marcas de tempo.",
+    "nothingLeft": "Não sobrou texto depois de remover as marcas de tempo. Verifique se o arquivo contém diálogo.",
+    "detectedSubtitle": "Legendas {format}",
+    "detectedTranscript": "Transcrição",
+    "statLines": "{count} linhas",
+    "statRemoved": "{count} linhas removidas",
+    "statWords": "{count} palavras",
+    "defaultFilename": "transcricao",
+    "sampleName": "small-town-radio-ep12.txt",
+    "sample": "[00:00:00] Host: Welcome to episode 12 of Small Town Radio.\n[00:00:06] Host: Today we talk about the 1998 flood and the bridge that survived it.\n[00:00:15] Guest: I was nine. We watched the water from the school roof for 3 days.\n\n[00:01:02] Host: How long did the cleanup take?\n[00:01:05] Guest: About four months. The bakery on 5th Street reopened first.\n[00:01:12] Guest: Tiệm bánh mì là nơi mở cửa lại đầu tiên.\n"
+  },
+  "steps": [
+    { "title": "Adicione texto ou um arquivo", "body": "Solte um arquivo de legenda (SRT, VTT, ASS, SBV ou TTML) ou uma transcrição exportada de uma reunião, podcast ou aplicativo de fala para texto. Você também pode colar o texto diretamente." },
+    { "title": "Escolha o layout", "body": "Mantenha as linhas em branco para preservar os espaços entre legendas ou parágrafos, ou desative a opção para um texto compacto." },
+    { "title": "Compare antes e depois", "body": "A prévia mostra o original ao lado do texto limpo, com a contagem de linhas restantes e removidas, para você confirmar que nada importante se perdeu." },
+    { "title": "Copie ou baixe", "body": "Copie o texto ou salve-o como um arquivo `.txt` em UTF-8." }
+  ],
+  "example": {
+    "intro": "As marcas de tempo entre colchetes no início de cada linha são removidas. Os rótulos de falantes e números como 12, 1998 e 5th Street ficam, porque fazem parte do conteúdo.",
+    "inputLabel": "Transcrição com marcas de tempo",
+    "input": "[00:00:00] Host: Welcome to episode 12 of Small Town Radio.\n[00:00:06] Host: Today we talk about the 1998 flood.\n[00:01:05] Guest: The bakery on 5th Street reopened first.",
+    "outputLabel": "Texto limpo",
+    "output": "Host: Welcome to episode 12 of Small Town Radio.\nHost: Today we talk about the 1998 flood.\nGuest: The bakery on 5th Street reopened first."
+  },
+  "sections": [
+    {
+      "heading": "Quais marcas de tempo são removidas",
+      "body": "A ferramenta reconhece dois tipos de entrada e trata cada um de um jeito.\n\n**Arquivos de legenda.** Em SRT, WebVTT, SBV, ASS e TTML, o tempo tem lugar fixo: o número de sequência e a linha `-->` no SRT, a linha de tempo e o cabeçalho no WebVTT, o intervalo de tempo no SBV, os campos de cada linha `Dialogue:` no ASS e os atributos `begin`/`end` no TTML. Essas partes são removidas e o texto da legenda é mantido.\n\n**Transcrições.** Exportações de gravadores de reunião, ferramentas de podcast e serviços de fala para texto costumam colocar uma marca no início de cada linha ou fala, por exemplo:\n\n- `[00:01:02] Texto` ou `(01:02) Texto`\n- `00:01:02 Falante: Texto`\n- `01:02 - Texto`\n\nEssas marcas são removidas onde quer que iniciem uma linha."
+    },
+    {
+      "heading": "Números no diálogo são protegidos",
+      "body": "Uma busca e substituição ingênua que apaga todo número, ou todo padrão `hh:mm:ss`, também destrói conteúdo: anos, preços, endereços, placares e horários que as pessoas mencionam (\"o último barco sai às 22:10\"). Esta ferramenta remove uma marca de tempo apenas onde ela funciona como marca de tempo, no início de uma linha ou como linha de tempo de legenda, e não mexe em números no meio de uma frase.\n\nDe qualquer forma, sempre dê uma olhada na prévia de antes e depois. Uma transcrição em que uma linha realmente começa com um horário (\"10:30 é quando abrimos\") pode parecer exatamente uma marca."
+    },
+    {
+      "heading": "Quando usar esta em vez de um conversor",
+      "body": "Use **Remover marcas de tempo** quando a entrada é uma transcrição com marcas escritas no texto, ou quando você não tem certeza do formato do arquivo e só quer as palavras.\n\nUse [SRT para TXT](/pt/srt-to-txt/) ou [VTT para TXT](/pt/vtt-to-txt/) quando você parte de um arquivo de legenda de verdade e quer mais controle: juntar linhas em parágrafos, manter ou descartar nomes de falantes ou remover as linhas repetidas de legendas geradas automaticamente. O guia [remover marcas de tempo de legendas](/guides/remove-timestamps-from-subtitles/) compara as abordagens."
+    }
+  ],
+  "limitations": [
+    "Uma linha que realmente começa com um horário falado (por exemplo \"10:30 works for me\") pode ser confundida com uma marca; confira a prévia.",
+    "Marcas de tempo no meio de uma linha são mantidas, para não remover horários que fazem parte do diálogo.",
+    "Duplicatas de legendas automáticas em rolagem não são unidas aqui; use [VTT para TXT](/pt/vtt-to-txt/) para elas.",
+    "Um arquivo por vez, até 10 MB, em um navegador atual com JavaScript ativado."
+  ],
+  "faq": [
+    { "q": "Meu texto é enviado para algum lugar?", "a": "Não. As marcas de tempo são removidas por código que roda no seu navegador; o texto nunca sai do seu dispositivo." },
+    { "q": "Ela apaga números que fazem parte do texto?", "a": "Não. Só marcas no início de uma linha e linhas de tempo de legenda são removidas. Anos, preços e horários mencionados em uma frase ficam." },
+    { "q": "Funciona com transcrições do Zoom, Teams ou de podcasts?", "a": "Sim, desde que as marcas de tempo estejam no início de cada linha ou fala, que é como a maioria das exportações de transcrição é organizada." },
+    { "q": "O que acontece com os nomes dos falantes?", "a": "Eles são mantidos. Só a marca de tempo na frente do nome é removida." },
+    { "q": "Posso colocar as marcas de tempo de volta depois?", "a": "Não. A informação de tempo é descartada. Guarde o arquivo original se talvez precise do tempo de novo." }
+  ]
+}

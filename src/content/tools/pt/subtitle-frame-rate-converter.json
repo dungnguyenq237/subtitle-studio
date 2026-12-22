@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Conversor de taxa de quadros de legendas: 23.976, 25, 29.97",
+    "description": "Reajuste legendas feitas para uma taxa de quadros para tocarem certo em outra, como de 25 para 23.976 fps. Proporções exatas, prévia antes e depois e sem envio."
+  },
+  "h1": "Converter o tempo das legendas entre taxas de quadros",
+  "intro": "Legendas feitas para uma versão de 25 fps ficam saindo de sincronia quando tocadas com um vídeo de 23.976 fps, e o contrário também. Escolha a taxa para a qual as legendas foram feitas e a taxa em que o seu vídeo roda. Cada marca de tempo é então multiplicada pela proporção exata entre as duas.",
+  "ui": {
+    "outputFormat": "Formato de saída",
+    "outputFormatHint": "Mantenha o formato de origem ou converta enquanto reajusta o tempo.",
+    "keepFormat": "Igual ao original",
+    "secondsValue": "{value} s",
+    "defaultName": "legendas",
+    "previewTitle": "Antes e depois",
+    "colOriginal": "Início original",
+    "unchanged": "sem alteração",
+    "before": "Antes",
+    "after": "Depois",
+    "timelineCaption": "Linha do tempo de {count} entradas perto do fim, de {from} a {to}. As barras mostram os horários reais de início e fim; a tabela abaixo lista os mesmos valores.",
+    "ratesLegend": "Taxas de quadros",
+    "fromLabel": "As legendas foram feitas para",
+    "toLabel": "O seu vídeo roda a",
+    "fpsOption": "{fps} fps",
+    "customOption": "Personalizada…",
+    "customFrom": "Taxa de origem personalizada",
+    "customTo": "Taxa de destino personalizada",
+    "customHint": "Um decimal como 47.952 ou uma fração como 24000/1001.",
+    "swap": "Inverter",
+    "swapLabel": "Inverter as duas taxas de quadros",
+    "swapped": "Invertido: agora {from} → {to}.",
+    "ratesHint": "Novo horário = horário antigo × taxa de origem ÷ taxa de destino. As durações das entradas são multiplicadas pela mesma proporção.",
+    "invalidRate": "Informe uma taxa de quadros entre 1 e 300, como decimal (23.976) ou fração (24000/1001).",
+    "sameTitle": "Mesma taxa de quadros",
+    "same": "As duas taxas são iguais, então o tempo não vai mudar.",
+    "laterTitle": "O tempo é esticado em {amount}",
+    "laterText": "{from} → {to}: todo horário é multiplicado por {ratio}, então as legendas vão se movendo cada vez mais para mais tarde. Uma entrada em {ref} passa para {after}.",
+    "earlierTitle": "O tempo é comprimido em {amount}",
+    "earlierText": "{from} → {to}: todo horário é multiplicado por {ratio}, então as legendas vão se movendo cada vez mais para mais cedo. Uma entrada em {ref} passa para {after}.",
+    "fileLast": "Neste arquivo, a última entrada termina agora em {before} e, depois da conversão, em {after} ({diff}).",
+    "palTitle": "Aceleração do PAL",
+    "palText": "As versões de filmes em 25 fps costumam ser o original de 24 fps tocado cerca de 4 % mais rápido. As legendas de uma versão PAL se desalinham cerca de 2,5 segundos por minuto em relação a um vídeo de 23.976 ou 24 fps; esta conversão elimina essa dessincronização.",
+    "smallTitle": "Diferença pequena",
+    "smallText": "Em 1:30:00, isso muda o tempo em apenas {diff} (1:30:00 vira {after}). Se as suas legendas estão erradas pelo mesmo valor em todo lugar, use o Sincronizar legendas."
+  },
+  "steps": [
+    { "title": "Carregue o arquivo de legenda", "body": "Solte um arquivo SRT, VTT, ASS, SBV ou TTML, cole-o ou experimente o arquivo de exemplo (sincronizado para uma versão de 25 fps)." },
+    { "title": "Escolha as duas taxas de quadros", "body": "**As legendas foram feitas para** é a versão de onde as legendas vieram; **O seu vídeo roda a** é o arquivo que você está assistindo. Use **Inverter** se estiverem ao contrário." },
+    { "title": "Leia o resumo", "body": "A ferramenta mostra a direção e o tamanho da mudança e para onde vai a sua última entrada. Compare os horários originais e novos na prévia." },
+    { "title": "Baixe", "body": "Mantenha o formato original ou escolha outro e depois baixe o arquivo com o tempo reajustado." }
+  ],
+  "example": {
+    "intro": "Um documentário legendado a partir de uma versão de 25 fps (PAL), convertido para um vídeo de 23.976 fps. Todo horário é multiplicado por 25 ÷ (24000/1001) = 1.042708, então a última linha se move 3 min 45,5 s para mais tarde.",
+    "inputLabel": "Entrada (sincronizada para 25 fps)",
+    "input": "WEBVTT\n\n00:00:12.100 --> 00:00:15.500\nThe river rises in the highlands, two thousand metres up.\n\n00:47:22.500 --> 00:47:26.000\n<i>Con sông này nuôi sống cả làng chúng tôi.</i>\n\n01:27:55.000 --> 01:27:59.500\nAt last, it reaches the sea.",
+    "outputLabel": "Saída (para 23.976 fps)",
+    "output": "WEBVTT\n\n00:00:12.617 --> 00:00:16.162\nThe river rises in the highlands, two thousand metres up.\n\n00:49:23.898 --> 00:49:27.548\n<i>Con sông này nuôi sống cả làng chúng tôi.</i>\n\n01:31:40.286 --> 01:31:44.979\nAt last, it reaches the sea."
+  },
+  "sections": [
+    {
+      "heading": "A aceleração do PAL, explicada com números",
+      "body": "Os filmes de cinema são rodados a 24 quadros por segundo; o vídeo derivado do NTSC usa 24000/1001 ≈ 23.976. A televisão PAL e muitos DVDs europeus tocam os mesmos quadros a 25 por segundo. Nada é cortado: o filme inteiro simplesmente roda cerca de 4 % mais rápido.\n\n- Um filme de 1:30:00 a 24 fps roda 1:30:00 × 24 ÷ 25 = **1:26:24** a 25 fps.\n- Legendas sincronizadas com essa versão PAL ficam cerca de 2,6 s adiantadas depois de um minuto de um vídeo de 23.976 fps, e 2 min 34 s adiantadas depois de uma hora.\n- Converter **25 → 23.976** multiplica todo horário por 1.042708. Uma linha em 1:00:00 nas legendas PAL passa para **1:02:33.750**.\n\nO inverso também acontece. Legendas feitas para um vídeo de 23.976 fps e tocadas com uma versão PAL ficam atrasadas; converta **23.976 → 25**."
+    },
+    {
+      "heading": "Quando não usar esta ferramenta",
+      "body": "Meça primeiro o erro no início e no fim do vídeo:\n\n- **Mesmo erro em todo lugar** (por exemplo, 2 s de atraso no início e 2 s de atraso no fim): a taxa de quadros está certa, só o início está errado. Use o [Sincronizar legendas](/pt/subtitle-sync/).\n- **O erro cresce cerca de 2,5 s por minuto**: diferença de 25 contra 23.976/24 fps. Esta ferramenta corrige isso com exatidão.\n- **O erro cresce, mas em uma taxa que não corresponde a nenhum par de taxas de quadros**: a causa é outra, como uma edição diferente ou uma gravação que começou tarde. Use o [Corretor de dessincronia](/pt/subtitle-drift-fixer/) com dois pontos medidos.\n\n**23.976 e 29.97 normalmente andam juntos sem conversão.** Transmissões NTSC e DVDs costumam exibir filme de 23.976 fps a 29.97 fps repetindo campos (pulldown 3:2). A duração total não muda, então legendas marcadas em horas, minutos e segundos continuam corretas. Converter entre essas duas taxas acrescentaria um erro de 25 %."
+    },
+    {
+      "heading": "Descobrindo a taxa de quadros do seu vídeo",
+      "body": "No VLC, abra **Ferramentas › Informações do codec** enquanto o vídeo toca; o fluxo de vídeo lista a taxa de quadros. O MediaInfo e a maioria dos editores de vídeo também mostram. A taxa de origem das legendas costuma estar no nome do arquivo da versão de onde vieram (\"PAL\", \"25fps\") ou em uma nota de quem as fez. Se estiver em dúvida, tente a conversão e confira por amostragem uma linha perto do fim do vídeo. Com o par errado, o erro no fim aumenta em vez de desaparecer."
+    }
+  ],
+  "limitations": [
+    "A conversão corrige apenas a velocidade. Se as legendas também começam no momento errado, complete com o [Sincronizar legendas](/pt/subtitle-sync/).",
+    "As marcas de tempo são arredondadas para o milissegundo mais próximo depois da escala. Taxas como 23.976 são tratadas como a fração exata 24000/1001, então o arredondamento nunca se acumula em um arquivo longo.",
+    "SRT, WebVTT e os outros formatos compatíveis guardam o horário de relógio, não números de quadros, então a ferramenta não tem como saber para qual taxa um arquivo foi feito. Quem escolhe é você.",
+    "As durações das entradas acompanham o tempo. Converter 23.976 → 25 deixa cada entrada cerca de 4 % mais curta na tela."
+  ],
+  "faq": [
+    { "q": "Qual taxa vai em qual caixa?", "a": "**As legendas foram feitas para** é a taxa de quadros do vídeo com o qual as legendas foram originalmente sincronizadas. **O seu vídeo roda a** é a taxa de quadros do arquivo que você quer assistir. Se o resultado se desalinhar para o outro lado, pressione **Inverter**." },
+    { "q": "Minhas legendas ficam cada vez mais atrasadas, cerca de 4 %. Esta é a ferramenta certa?", "a": "Muito provavelmente. Uma dessincronização de 4 % (cerca de 2,5 s por minuto) é a diferença típica entre 25 e 23.976/24 fps. Se as legendas estão ficando mais atrasadas, provavelmente foram feitas para 23.976 ou 24 fps e o seu vídeo é de 25 fps, então converta 23.976 → 25 (ou 24 → 25)." },
+    { "q": "Devo converter de 23.976 para 29.97?", "a": "Normalmente não. Um vídeo de 29.97 fps feito a partir de filme costuma usar pulldown e tem a mesma duração da versão de 23.976 fps, então o tempo das legendas já combina. Confira o erro no fim antes de converter." },
+    { "q": "Qual é a exatidão da conversão?", "a": "A proporção é calculada com frações exatas, então 23.976 é na verdade 24000/1001, e cada marca de tempo é arredondada uma única vez, para o milissegundo mais próximo. Em um arquivo de 2 horas, cada entrada fica a menos de 0,5 ms do horário matematicamente exato." },
+    { "q": "Posso usar uma taxa de quadros que não está na lista?", "a": "Sim. Escolha **Personalizada…** e informe um decimal como `47.952` ou uma fração como `48000/1001`. Os decimais NTSC comuns são convertidos nas suas frações exatas /1001." },
+    { "q": "Isto altera o meu vídeo?", "a": "Não. Só as marcas de tempo da legenda mudam. O arquivo de vídeo nunca é aberto nem enviado, e o arquivo de legenda é processado no seu navegador." }
+  ]
+}

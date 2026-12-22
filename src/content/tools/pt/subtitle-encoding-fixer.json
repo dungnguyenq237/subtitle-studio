@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "title": "Corretor de codificação: conserte texto ilegível em UTF-8",
+    "description": "Corrija caracteres ilegíveis em legendas, como “Tiáº¿ng Viá»‡t”. Compare codificações possíveis lado a lado, repare mojibake e salve arquivos SRT ou VTT em UTF-8."
+  },
+  "h1": "Corrigir caracteres ilegíveis em legendas",
+  "intro": "Se as letras acentuadas aparecem como símbolos, o arquivo de legenda provavelmente foi lido com a codificação de caracteres errada. Compare as codificações prováveis lado a lado, repare o mojibake e salve o arquivo em UTF-8, que os players modernos esperam.",
+  "ui": {
+    "panelTitle": "Codificação",
+    "pasteNote": "O texto colado já foi decodificado pelo seu navegador, então a codificação original não pode ser alterada aqui. Só o reparo de mojibake se aplica. Para comparar codificações, carregue o arquivo original.",
+    "candidatesTitle": "Codificações possíveis",
+    "candidatesHint": "Ordenadas pela plausibilidade do texto decodificado. Escolha aquela em que a prévia fica correta.",
+    "bestGuess": "Melhor palpite",
+    "score": "Pontuação {score}",
+    "replacements": "{count} ilegíveis",
+    "confidence.high": "Confiança alta",
+    "confidence.medium": "Confiança média",
+    "confidence.low": "Confiança baixa",
+    "manualLabel": "Ler o arquivo como",
+    "manualHint": "Arquivos em vietnamita de programas antigos do Windows costumam ser Windows-1258. Arquivos da Europa Ocidental costumam ser Windows-1252.",
+    "mojibakeLabel": "Corrigir mojibake",
+    "mojibakeHint": "Para texto que foi decodificado com a codificação errada e depois salvo, como “Ã©” em vez de “é” ou “Tiáº¿ng” em vez de “Tiếng”.",
+    "bomLabel": "Adicionar marca de ordem de bytes UTF-8 (BOM)",
+    "bomHint": "Deixe desativado, a menos que um player antigo ou programa do Windows mostre texto ilegível sem ela.",
+    "vietnameseTitle": "Legendas em vietnamita",
+    "vietnameseNote": "Arquivos Unicode (UTF-8) e Windows-1258 podem ser decodificados aqui. Arquivos escritos para fontes antigas VNI ou TCVN3 (ABC) não são uma codificação de caracteres: as letras dependem de uma fonte especial, e esta ferramenta não consegue convertê-las. Use um conversor de texto vietnamita para esses casos e depois volte para salvar em UTF-8.",
+    "resultTitle": "Resultado em UTF-8",
+    "bomFound": "Este arquivo começa com uma marca de ordem de bytes (BOM) de {encoding}. Ela é removida do texto. Escolha abaixo se quer adicionar um BOM UTF-8 ao arquivo exportado.",
+    "decodedAs": "Lido como {encoding}",
+    "pastedMeta": "Texto colado",
+    "exportAs": "UTF-8 {bom}",
+    "withBom": "com BOM",
+    "withoutBom": "sem BOM",
+    "fixesMeta": "{count} correções de mojibake",
+    "mojibakeFixed": "{count} sequências ilegíveis foram convertidas de volta aos caracteres pretendidos. Confira com atenção nomes e palavras raras.",
+    "mojibakeNone": "Nenhum padrão típico de mojibake foi encontrado, então o texto não foi alterado.",
+    "lostTitle": "{count} caracteres não podem ser lidos",
+    "lostTextFile": "Eles aparecem como �. Tente outra codificação acima. Se todas as codificações os mostram, esses caracteres já estavam perdidos quando o arquivo foi salvo e não podem ser recuperados.",
+    "lostTextPaste": "Eles aparecem como �. Os caracteres originais foram perdidos antes de o texto chegar a esta página e não podem ser recuperados. Carregue o arquivo original, se tiver.",
+    "uncertainty": "A detecção de codificação é um palpite informado, não uma certeza. Arquivos curtos e arquivos com poucas letras acentuadas são os mais difíceis de identificar. Leia a prévia antes de baixar.",
+    "statusLoaded": "{name} carregado. {count} codificações possíveis encontradas.",
+    "statusMojibake": "{name} parece conter mojibake, então Corrigir mojibake foi ativado. Compare a prévia com o que você espera.",
+    "statusPasted": "Texto carregado. Só o reparo de mojibake pode ser aplicado a texto colado.",
+    "statusChosen": "Exibindo o texto lido como {encoding}.",
+    "enc.utf-8": "UTF-8 (Unicode)",
+    "enc.utf-16le": "UTF-16 LE (Unicode)",
+    "enc.utf-16be": "UTF-16 BE (Unicode)",
+    "enc.windows-1252": "Windows-1252 (Europa Ocidental)",
+    "enc.windows-1258": "Windows-1258 (vietnamita)",
+    "enc.iso-8859-1": "ISO-8859-1 (Latin-1)",
+    "enc.windows-1250": "Windows-1250 (Europa Central)",
+    "enc.windows-1251": "Windows-1251 (cirílico)",
+    "enc.shift_jis": "Shift_JIS (japonês)",
+    "enc.gb18030": "GB18030 (chinês simplificado)",
+    "enc.big5": "Big5 (chinês tradicional)",
+    "enc.euc-kr": "EUC-KR (coreano)"
+  },
+  "steps": [
+    {
+      "title": "Carregue o arquivo original",
+      "body": "Escolha o arquivo de legenda que mostra caracteres ilegíveis. Carregar o arquivo, e não texto colado, permite que a ferramenta leia os bytes originais."
+    },
+    {
+      "title": "Compare as codificações",
+      "body": "Cada cartão mostra o arquivo decodificado com uma codificação diferente. Escolha aquela em que as letras acentuadas aparecem corretas ou selecione uma na lista."
+    },
+    {
+      "title": "Repare o mojibake, se necessário",
+      "body": "Se o texto já foi salvo de forma ilegível, como “Tiáº¿ng”, ative **Corrigir mojibake**."
+    },
+    {
+      "title": "Baixe em UTF-8",
+      "body": "Confira a prévia e baixe. Adicione um BOM só se um player antigo precisar."
+    }
+  ],
+  "example": {
+    "intro": "Legendas em vietnamita salvas em UTF-8, abertas como Windows-1252 e salvas de novo, antes e depois do reparo de mojibake:",
+    "inputLabel": "Ilegível",
+    "input": "1\n00:00:01,000 --> 00:00:03,500\nChÃ o buá»•i sÃ¡ng, máº¹ Æ¡i!",
+    "outputLabel": "Reparado",
+    "output": "1\n00:00:01,000 --> 00:00:03,500\nChào buổi sáng, mẹ ơi!"
+  },
+  "sections": [
+    {
+      "heading": "O que é mojibake",
+      "body": "Um arquivo de texto é armazenado como bytes, e a codificação é a regra que transforma bytes em letras. Se um programa lê os bytes com uma regra diferente da usada para gravá-los, o resultado é mojibake: letras erradas no lugar das certas.\n\nO caso mais comum é um arquivo UTF-8 lido como Windows-1252. Em UTF-8, “é” é armazenado como dois bytes. O Windows-1252 lê cada byte como um caractere próprio, então “é” vira “Ã©”. Se o texto ilegível for então salvo, o arquivo passa a conter de fato “Ã©”. Escolher outra codificação já não ajuda, porque a distorção agora faz parte do texto. **Corrigir mojibake** reverte essa etapa nos padrões mais comuns."
+    },
+    {
+      "heading": "Por que legendas em vietnamita quebram tanto",
+      "body": "O vietnamita usa muitas letras com marcas empilhadas (ắ, ề, ữ). Em UTF-8, a maioria delas ocupa três bytes, então uma decodificação errada distorce quase todas as palavras: “Tiếng Việt” vira “Tiáº¿ng Viá»‡t”.\n\nArquivos vietnamitas mais antigos têm outras origens:\n\n- **Windows-1258** é uma codificação de verdade, usada por programas antigos do Windows. Esta ferramenta consegue lê-la.\n- **VNI e TCVN3 (ABC)** eram sistemas baseados em fontes. O arquivo contém bytes ocidentais comuns que só parecem vietnamitas com uma fonte especial instalada. Não são codificações, então esta ferramenta não consegue decodificá-los. Converta-os primeiro com um conversor vietnamita dedicado.\n\nO guia sobre [corrigir a codificação de legendas em vietnamita](/guides/fix-vietnamese-subtitle-encoding/) percorre cada caso."
+    },
+    {
+      "heading": "A marca de ordem de bytes (BOM), explicada",
+      "body": "Um BOM é um marcador invisível bem no início de um arquivo que diz “isto é Unicode”. Em UTF-8, são três bytes: `EF BB BF`. A maioria dos players e sites modernos não precisa dele, e algumas ferramentas antigas o mostram como caracteres soltos (`ï»¿`) no início da primeira legenda. Alguns programas antigos do Windows e players de TV, porém, só reconhecem UTF-8 quando o BOM está presente.\n\nSe o arquivo original tinha um BOM, a ferramenta avisa e o remove do texto. Por padrão, a exportação não tem BOM. Ative a opção só se o seu player mostrar texto ilegível sem ele."
+    }
+  ],
+  "limitations": [
+    "Caracteres que foram trocados por `?` ou `�` antes de o arquivo chegar até você estão perdidos. Nenhuma ferramenta consegue restaurá-los, porque a informação original não está mais no arquivo.",
+    "A detecção é um palpite ordenado. Arquivos curtos, ou com poucas letras fora do inglês, podem ser decodificados de modo plausível em mais de uma codificação, então leia a prévia.",
+    "Texto vietnamita baseado em fontes VNI e TCVN3 (ABC) não é compatível.",
+    "O reparo de mojibake reverte UTF-8 lido como Windows-1252 ou Latin-1. Texto distorcido duas vezes, ou por outras codificações, pode ser reparado só em parte."
+  ],
+  "faq": [
+    {
+      "q": "Por que as minhas legendas mostram “Ã©” ou “Ä‘” em vez de letras acentuadas?",
+      "a": "O arquivo é UTF-8, mas foi lido como Windows-1252 ou Latin-1. Se é o player que faz isso, salvar o arquivo em UTF-8 (opcionalmente com BOM) costuma resolver. Se o texto ilegível está no próprio arquivo, ative **Corrigir mojibake**."
+    },
+    {
+      "q": "Qual codificação devo escolher para vietnamita?",
+      "a": "Tente primeiro UTF-8 e depois Windows-1258. Se nenhuma das prévias ficar correta e o arquivo veio de um programa vietnamita antigo, ele pode usar fontes VNI ou TCVN3, que esta ferramenta não consegue converter."
+    },
+    {
+      "q": "Vocês conseguem recuperar caracteres exibidos como pontos de interrogação?",
+      "a": "Não. Quando um programa trocou um caractere por `?` ou `�` e salvou o arquivo, o caractere original foi perdido. Procure uma cópia anterior do arquivo."
+    },
+    {
+      "q": "Devo adicionar um BOM?",
+      "a": "Normalmente não. Adicione só se um player antigo ou programa do Windows ainda mostrar texto ilegível depois de você salvar em UTF-8."
+    },
+    {
+      "q": "Por que não posso escolher a codificação de um texto colado?",
+      "a": "Quando o texto é colado, o seu sistema já transformou os bytes em caracteres. Os bytes originais se foram, então só o reparo de mojibake pode ajudar. Carregue o arquivo original para comparar codificações."
+    },
+    {
+      "q": "Meu arquivo é enviado para detectar a codificação?",
+      "a": "Não. A detecção e a conversão rodam no seu navegador. O arquivo nunca sai do seu dispositivo."
+    }
+  ]
+}

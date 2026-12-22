@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Conversor em lote: converta vários SRT/VTT para ZIP",
+    "description": "Converta até 500 arquivos de legenda de uma vez entre SRT, WebVTT, ASS, SBV, TTML, TXT, CSV e JSON. Ajuste o tempo, escolha as quebras de linha e baixe um ZIP."
+  },
+  "h1": "Converter vários arquivos de legenda de uma vez",
+  "intro": "Adicione uma pasta inteira de legendas, escolha um formato de saída (ou um diferente por arquivo), ajuste o tempo se quiser e baixe os resultados um a um ou juntos em um ZIP. Os arquivos são convertidos um de cada vez no seu navegador.",
+  "ui": {
+    "dropHint": "Até {count} arquivos · {size} por arquivo · {total} no total",
+    "settingsTitle": "Configurações de conversão",
+    "fmt.srt": "SRT (SubRip)",
+    "fmt.vtt": "WebVTT (.vtt)",
+    "fmt.ass": "ASS (Advanced SubStation)",
+    "fmt.sbv": "SBV (YouTube)",
+    "fmt.ttml": "TTML / DFXP",
+    "fmt.txt": "Transcrição em texto simples",
+    "fmt.csv": "Planilha CSV",
+    "fmt.json": "JSON",
+    "offsetLabel": "Deslocar todos os tempos (ms)",
+    "offsetHint": "Valores positivos fazem as legendas aparecerem mais tarde; valores negativos, mais cedo. 1000 ms = 1 segundo.",
+    "eolLabel": "Quebras de linha",
+    "eol.lf": "LF (Unix, macOS, web)",
+    "eol.crlf": "CRLF (Windows, players antigos)",
+    "bomLabel": "Adicionar marca de ordem de bytes UTF-8 (BOM)",
+    "bomHint": "Necessária apenas para alguns programas antigos do Windows e players de TV.",
+    "convertAll": "Converter tudo",
+    "retry": "Tentar de novo os com falha",
+    "fallbackNote": "O processamento em segundo plano não está disponível neste navegador, então os arquivos são convertidos na própria página. A página pode responder devagar em lotes grandes.",
+    "filesTitle": "Arquivos",
+    "col.file": "Arquivo",
+    "col.detected": "Detectado",
+    "col.target": "Converter para",
+    "col.actions": "Ações",
+    "targetShared": "Compartilhado: {format}",
+    "targetFor": "Formato de saída para {name}",
+    "downloadOne": "Baixar {name} convertido",
+    "downloadShort": "Salvar",
+    "downloadZip": "Baixar todos os convertidos em ZIP",
+    "clearList": "Limpar lista",
+    "memoryNote": "Os arquivos são processados um de cada vez e ficam apenas na memória desta aba. Feche a aba ou limpe a lista para liberar essa memória.",
+    "status.queued": "Na fila",
+    "status.converting": "Convertendo…",
+    "status.done": "Concluído · {count} entradas · {format}",
+    "status.failed": "Falhou",
+    "status.cancelled": "Não convertido",
+    "clampedNote": "{count} entradas começariam antes de 0:00 e foram movidas para 0:00.",
+    "lossNote": "Não mantido neste formato: {items}",
+    "totals": "{count} arquivos · {size} de {limit} · {done} convertidos · {failed} com falha",
+    "busy": "Aguarde o fim da conversão atual ou cancele-a primeiro.",
+    "added": "{count} arquivos adicionados. Escolha as configurações e selecione Converter tudo.",
+    "rejected": "{count} arquivos não foram adicionados porque um lote é limitado a {files} arquivos e {size} no total.",
+    "tooManyFiles": "Você selecionou {count} arquivos, mas só é possível adicionar mais {max} a este lote. Selecione menos arquivos.",
+    "tooLargeBatch": "Estes arquivos levariam o lote a {size}, acima do limite de {limit}. Selecione menos arquivos ou converta em vários lotes.",
+    "badOffset": "Informe o deslocamento de tempo como um número inteiro de milissegundos, por exemplo 1500 ou -250.",
+    "progress": "Convertendo {name} ({done} de {total} concluídos)",
+    "progressDone": "{done} de {total} arquivos processados.",
+    "statusDone": "Todos os {done} arquivos convertidos. Baixe-os um a um ou em um ZIP.",
+    "statusPartial": "{done} arquivos convertidos, {failed} com falha. Cada arquivo com falha mostra o motivo. Corrija esses arquivos e escolha Tentar de novo os com falha.",
+    "statusCancelled": "Cancelado. {done} arquivos convertidos; {skipped} não foram processados.",
+    "cancelling": "Cancelando…",
+    "cleared": "Lista de arquivos limpa.",
+    "zipping": "Criando um ZIP com {count} arquivos…",
+    "zipped": "{filename} criado com {count} arquivos."
+  },
+  "steps": [
+    { "title": "Adicione os arquivos", "body": "Solte arquivos de legenda ou escolha vários de uma vez: até 500 arquivos e 50 MB no total. O formato e a codificação de cada arquivo são detectados automaticamente." },
+    { "title": "Escolha as configurações", "body": "Escolha o formato de saída, um deslocamento de tempo opcional e as quebras de linha. Use a lista por arquivo para dar um formato diferente a arquivos individuais." },
+    { "title": "Converta", "body": "Selecione **Converter tudo**. Os arquivos são processados um de cada vez, com um status para cada um. Você pode cancelar a qualquer momento." },
+    { "title": "Baixe", "body": "Salve arquivos individuais ou baixe tudo o que foi convertido com sucesso em um único ZIP. Corrija qualquer arquivo com falha e selecione **Tentar de novo os com falha**." }
+  ],
+  "example": {
+    "intro": "Três arquivos de origem convertidos para WebVTT. Os nomes ficam iguais, exceto pela extensão. Dois arquivos que terminariam com o mesmo nome recebem um sufixo numerado no ZIP.",
+    "inputLabel": "Arquivos adicionados",
+    "input": "episode-01.srt\nepisode-02.vtt\nepisode-03.sbv\nepisode-03.srt",
+    "outputLabel": "subtitles-vtt.zip",
+    "output": "episode-01.vtt\nepisode-02.vtt\nepisode-03.vtt\nepisode-03 (2).vtt"
+  },
+  "sections": [
+    {
+      "heading": "Como os arquivos de saída são nomeados",
+      "body": "Cada saída mantém o nome original com a nova extensão, então `movie.en.srt` vira `movie.en.vtt`. Códigos de idioma no nome (`.en`, `.vi`) são mantidos, e os players os usam para associar legendas a um vídeo.\n\nSe duas saídas ficariam com o mesmo nome, por exemplo `episode-03.srt` e `episode-03.sbv` ambos convertidos para VTT, a segunda vira `episode-03 (2).vtt`. Caracteres não permitidos em nomes de arquivo no Windows ou no macOS são substituídos, e nomes muito longos são encurtados."
+    },
+    {
+      "heading": "Memória, velocidade e lotes grandes",
+      "body": "Tudo roda na aba do seu navegador, então os limites existem para manter a aba responsiva: 500 arquivos, 10 MB por arquivo e 50 MB no total. Os arquivos são convertidos **um de cada vez** em um worker em segundo plano, o que mantém a página utilizável enquanto um lote roda. Cada resultado convertido é guardado como dados UTF-8 compactos até você baixá-lo.\n\nPara coleções muito grandes, converta em vários lotes e limpe a lista entre eles para liberar memória. Cancelar interrompe o worker em segundo plano imediatamente. Os arquivos já convertidos continuam disponíveis para download."
+    },
+    {
+      "heading": "Deslocamento de tempo compartilhado e detalhes de formato",
+      "body": "O deslocamento de tempo move todas as entradas de todos os arquivos pelo mesmo valor. É útil quando uma temporada inteira foi sincronizada com uma versão que tinha uma abertura diferente. Se um deslocamento moveria uma entrada para antes de 0:00, essa entrada começa em 0:00 e o status do arquivo avisa. Para dessincronização progressiva que cresce ao longo de um arquivo, use o [Corretor de dessincronia](/pt/subtitle-drift-fixer/) nesse arquivo.\n\nAlguns formatos não comportam tudo. Converter ASS para SRT descarta estilos e posicionamento, e o texto simples descarta o tempo. Quando algo se perde, o status do arquivo diz o quê. Para conferir um arquivo em detalhe antes, use o [Conversor de legendas](/pt/subtitle-converter/). Se os caracteres saírem ilegíveis, passe o arquivo pelo [Corretor de codificação](/pt/subtitle-encoding-fixer/)."
+    }
+  ],
+  "limitations": [
+    "Limites: 500 arquivos, 10 MB por arquivo e 50 MB por lote. Coleções maiores exigem vários lotes.",
+    "Um único deslocamento de tempo se aplica a todos os arquivos. A sincronização por arquivo e a correção de dessincronia são ferramentas separadas.",
+    "A codificação é detectada por arquivo. Um arquivo em uma codificação antiga incomum pode precisar antes do [Corretor de codificação](/pt/subtitle-encoding-fixer/).",
+    "Pastas dentro de arquivos ZIP não são lidas. Extraia um arquivo compactado antes de adicionar os arquivos dele."
+  ],
+  "faq": [
+    { "q": "Quantos arquivos posso converter de uma vez?", "a": "Até 500 arquivos e 50 MB no total por lote, com cada arquivo de até 10 MB. Coleções maiores podem ser convertidas em vários lotes." },
+    { "q": "Arquivos diferentes podem usar formatos de saída diferentes?", "a": "Sim. Cada arquivo tem o seu próprio menu **Converter para**. Deixe em **Compartilhado** para usar o formato escolhido nas configurações." },
+    { "q": "O que acontece se um arquivo falhar?", "a": "Os outros arquivos continuam sendo convertidos. O arquivo com falha mostra o motivo, como a ausência de entradas legíveis. Corrija-o, adicione-o de novo se precisar e selecione **Tentar de novo os com falha**." },
+    { "q": "Dois arquivos com o mesmo nome vão se sobrescrever no ZIP?", "a": "Não. Nomes que entrariam em conflito recebem um sufixo numerado, como `episode (2).vtt`, então todos os arquivos são mantidos." },
+    { "q": "Devo escolher quebras de linha LF ou CRLF?", "a": "LF funciona com players web, YouTube e a maioria dos programas modernos. Escolha CRLF só para programas antigos do Windows ou players de hardware que mostram tudo em uma linha." },
+    { "q": "Meus arquivos são enviados para a conversão?", "a": "Não. A conversão roda em um worker em segundo plano dentro do seu navegador. Nada é enviado a um servidor." }
+  ]
+}

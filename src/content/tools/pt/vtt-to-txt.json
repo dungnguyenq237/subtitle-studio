@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "VTT para TXT: texto limpo de WebVTT e legendas automáticas",
+    "description": "Extraia texto simples de legendas WebVTT. Remove cabeçalhos, configurações de entrada e tags de tempo e elimina as linhas repetidas das legendas automáticas em rolagem."
+  },
+  "h1": "Converter WebVTT (VTT) para texto simples",
+  "intro": "Extraia texto legível de um arquivo de legendas `.vtt`, inclusive das bagunçadas legendas em rolagem geradas por reconhecimento automático de fala. Cabeçalhos, configurações de entrada, blocos NOTE e tags de tempo por palavra são removidos.",
+  "ui": {
+    "options": "Opções",
+    "dedupeRolling": "Remover duplicatas de legendas em rolagem",
+    "dedupeRollingHint": "Legendas geradas automaticamente repetem cada linha enquanto a seguinte aparece. Isto mantém cada linha uma só vez.",
+    "mergeParagraphs": "Juntar linhas em parágrafos",
+    "mergeParagraphsHint": "Junta o texto em frases corridas, em vez de uma linha de legenda por linha.",
+    "keepSpeakers": "Manter nomes de falantes",
+    "keepSpeakersHint": "Escreve tags de voz como <v Mai> como \"Mai:\". Desative para texto sem nomes.",
+    "stripFormatting": "Remover tags de formatação",
+    "stripFormattingHint": "Remove <i>, <b>, classes <c> e tags semelhantes para que só as palavras fiquem.",
+    "previewTitle": "Antes e depois",
+    "previewNote": "As primeiras linhas do seu arquivo de legendas ao lado das primeiras linhas do texto extraído.",
+    "wrongFormatTitle": "Este não é um arquivo WebVTT",
+    "wrongFormat": "O texto parece ser {detected}, não {expected}. O texto foi extraído mesmo assim, então confira o resultado.",
+    "suggestTool": "Uma opção mais adequada para este arquivo:",
+    "defaultFilename": "transcricao",
+    "sampleName": "shelf-build-auto-captions.vtt",
+    "sample": "WEBVTT\nKind: captions\nLanguage: en\n\n00:00:00.000 --> 00:00:02.400 align:start position:0%\nokay<00:00:00.480><c> so</c><00:00:00.720><c> the</c><00:00:00.960><c> first</c><00:00:01.300><c> thing</c><00:00:01.600><c> we</c><00:00:01.900><c> do</c>\n\n00:00:02.400 --> 00:00:05.200 align:start position:0%\nokay so the first thing we do\nis<00:00:02.900><c> measure</c><00:00:03.400><c> the</c><00:00:03.700><c> board</c><00:00:04.200><c> twice</c>\n\n00:00:05.200 --> 00:00:07.900 align:start position:0%\nis measure the board twice\nand mark the cut with a pencil\n\n00:00:07.900 --> 00:00:10.600 align:start position:0%\nand mark the cut with a pencil\nthen clamp it to the bench\n\nNOTE speaker switches to Vietnamese here\n\n00:00:10.600 --> 00:00:13.000 align:start position:0%\nthen clamp it to the bench\nrồi kẹp chặt nó vào bàn\n"
+  },
+  "steps": [
+    { "title": "Adicione o arquivo VTT", "body": "Solte um arquivo `.vtt`, escolha-o ou cole as legendas. Legendas geradas automaticamente e baixadas de plataformas de vídeo funcionam, inclusive as com tags de tempo por palavra." },
+    { "title": "Remova as duplicatas", "body": "Deixe **Remover duplicatas de legendas em rolagem** ativado para legendas automáticas, em que cada linha aparece duas vezes enquanto o texto rola. Desative para legendas feitas à mão." },
+    { "title": "Escolha o layout", "body": "Deixe uma linha de legenda por linha ou marque **Juntar linhas em parágrafos** para um texto que se lê como um artigo." },
+    { "title": "Copie ou baixe", "body": "Salve um arquivo `.txt` em UTF-8 ou copie o texto para as suas anotações, editor ou ferramenta de tradução." }
+  ],
+  "example": {
+    "intro": "Legendas em rolagem mostram cada linha duas vezes: uma embaixo e depois em cima, enquanto a linha seguinte aparece. Com a remoção de duplicatas, cada linha é mantida uma só vez e as tags de tempo por palavra `<00:00:00.480><c>` desaparecem.",
+    "inputLabel": "Entrada WebVTT (legendas automáticas)",
+    "input": "WEBVTT\nKind: captions\nLanguage: en\n\n00:00:00.000 --> 00:00:02.400 align:start position:0%\nokay<00:00:00.480><c> so</c><00:00:00.720><c> the</c><00:00:00.960><c> first</c> thing we do\n\n00:00:02.400 --> 00:00:05.200 align:start position:0%\nokay so the first thing we do\nis measure the board twice\n\n00:00:05.200 --> 00:00:07.900 align:start position:0%\nis measure the board twice\nand mark the cut with a pencil",
+    "outputLabel": "Saída em texto",
+    "output": "okay so the first thing we do\nis measure the board twice\nand mark the cut with a pencil"
+  },
+  "sections": [
+    {
+      "heading": "Por que arquivos VTT automáticos parecem tão bagunçados",
+      "body": "Legendas automáticas são feitas para exibição ao vivo, não para leitura como documento. Três hábitos tornam o arquivo bruto difícil de usar:\n\n- **Linhas em rolagem.** O player mostra duas linhas por vez e as rola para cima. Para isso, cada entrada repete a linha anterior acima da nova, então toda frase aparece duas vezes no arquivo.\n- **Tempo por palavra.** Tags como `<00:00:01.300><c> thing</c>` dizem ao player quando revelar cada palavra. São úteis na tela e ruído em qualquer outro lugar.\n- **Metadados do cabeçalho.** Linhas como `Kind: captions` e `Language: en` ficam sob o cabeçalho `WEBVTT` e não são diálogo.\n\nEsta ferramenta remove os três. A remoção de duplicatas só descarta uma linha quando ela repete exatamente a linha imediatamente anterior, então uma frase que o falante realmente diz duas vezes em lugares diferentes é mantida."
+    },
+    {
+      "heading": "O que é removido e o que fica",
+      "body": "Removido: o cabeçalho `WEBVTT` e suas linhas de metadados, identificadores de entrada, marcas de tempo, configurações de entrada (`align:start position:0%`), blocos `NOTE`, `STYLE` e `REGION`, tags de tempo por palavra e, por padrão, tags de formatação.\n\nMantido: cada palavra do diálogo, descrições de sons escritas como texto (como `[music]`) e nomes de falantes das tags de voz `<v>`, escritos como `Nome:` a menos que você desative.\n\nAs quebras de linha são normalizadas: finais de linha do Windows e do Mac antigo viram quebras de linha padrão, e linhas de legenda vazias são descartadas."
+    },
+    {
+      "heading": "Legendas automáticas ainda precisam de uma revisão humana",
+      "body": "O reconhecimento de fala raramente coloca pontuação e maiúsculas com confiabilidade, e entende mal nomes e termos técnicos. Depois de extrair o texto:\n\n- Leia uma vez com o vídeo para achar palavras mal entendidas.\n- Acrescente pontuação de fim de frase antes de usar **Juntar linhas em parágrafos**, ou os parágrafos ficarão longos.\n- Se você quer legendas em vez de uma transcrição, converta as legendas limpas com [VTT para SRT](/pt/vtt-to-srt/) e ajuste o tempo no [editor](/pt/subtitle-editor/).\n\nO guia sobre [extrair uma transcrição de legendas](/guides/extract-transcript-from-subtitles/) mostra toda a limpeza."
+    }
+  ],
+  "limitations": [
+    "A remoção de duplicatas mira repetições consecutivas exatas; legendas que reformulam a frase ao rolar podem deixar sobreposições parciais.",
+    "Legendas automáticas costumam não ter pontuação, então parágrafos juntados podem ficar longos até você adicionar pontos finais.",
+    "As marcas de tempo não são incluídas. Guarde o VTT original se precisar do tempo depois.",
+    "Um arquivo por vez, até 10 MB, em um navegador atual com JavaScript ativado."
+  ],
+  "faq": [
+    { "q": "O arquivo de legendas é enviado?", "a": "Não. Tudo acontece na aba do seu navegador; as legendas nunca são enviadas a lugar nenhum." },
+    { "q": "Por que meu texto tem todas as linhas duas vezes?", "a": "É assim que as legendas em rolagem são armazenadas. Ative **Remover duplicatas de legendas em rolagem** e cada linha aparecerá uma só vez." },
+    { "q": "Ela também funciona com arquivos VTT feitos à mão?", "a": "Sim. Desative a remoção de duplicatas para eles; raramente muda algo, mas garante que repetições intencionais sejam mantidas." },
+    { "q": "O que acontece com os nomes dos falantes?", "a": "Tags de voz como `<v Mai>` viram `Mai:` no início da linha. Desmarque **Manter nomes de falantes** para descartá-los." },
+    { "q": "Posso obter o texto de um arquivo SRT?", "a": "Use [SRT para TXT](/pt/srt-to-txt/), que tem as mesmas opções de layout. Para transcrições com marcas no corpo do texto, como `[00:01:02]`, use [Remover marcas de tempo](/pt/remove-timestamps/)." }
+  ]
+}

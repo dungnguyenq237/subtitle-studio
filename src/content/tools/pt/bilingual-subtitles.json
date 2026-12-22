@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "title": "Legendas bilíngues: combine dois idiomas em um arquivo",
+    "description": "Combine duas faixas de legenda em um único arquivo SRT ou ASS bilíngue. Associe entradas por tempo ou número, corrija pares à mão e escolha cores, no navegador."
+  },
+  "h1": "Criador de legendas bilíngues",
+  "intro": "Combine duas faixas de legenda, por exemplo inglês e vietnamita, em um único arquivo que mostra os dois idiomas ao mesmo tempo. As entradas são associadas por marca de tempo ou por número, e você pode corrigir qualquer par à mão antes de baixar um arquivo SRT, ASS ou WebVTT.",
+  "ui": {
+    "primaryLabel": "Faixa principal",
+    "primaryTitle": "Solte o arquivo de legenda principal",
+    "secondaryLabel": "Segundo idioma",
+    "secondaryTitle": "Solte o arquivo do segundo idioma",
+    "secondaryHint": "Qualquer formato compatível. Os tempos podem diferir um pouco da faixa principal.",
+    "optionsTitle": "Associação e layout",
+    "matchLegend": "Associar entradas",
+    "matchTime": "Por marca de tempo",
+    "matchIndex": "Por número da entrada",
+    "matchHint": "A associação por marca de tempo lida com quantidades diferentes de entradas. Os números das entradas só funcionam quando os dois arquivos foram divididos do mesmo jeito.",
+    "toleranceLabel": "Tolerância de tempo",
+    "toleranceHint": "Quão distantes dois horários de início podem estar e ainda contar como a mesma linha.",
+    "orderLabel": "Ordem dos idiomas",
+    "orderPrimary": "Idioma principal primeiro (linha de cima)",
+    "orderSecondary": "Segundo idioma primeiro (linha de cima)",
+    "formatHint": "O ASS aceita cores e estilos de forma confiável. O SRT funciona em mais players.",
+    "colorsLabel": "Colorir cada idioma",
+    "colorsHint": "A saída ASS usa dois estilos. A saída SRT usa tags <font color>, que nem todo player aceita.",
+    "colorPrimary": "Cor do idioma principal",
+    "colorSecondary": "Cor do segundo idioma",
+    "keepUnmatchedLabel": "Manter entradas sem par como entradas próprias",
+    "keepUnmatchedHint": "Quando desativado, as linhas sem par na outra faixa ficam de fora do resultado.",
+    "alignTitle": "Prévia do alinhamento",
+    "alignHint": "Confira cada par. Use o menu ou os botões de seta para associar uma linha a outra entrada, desfazer o par ou decidir se uma linha sem par fica no arquivo.",
+    "realign": "Recalcular alinhamento",
+    "shiftFollowingLabel": "Os botões de seta também deslocam todos os pares seguintes",
+    "shiftFollowingHint": "Útil quando uma linha a mais ou a menos tira todos os pares seguintes do compasso.",
+    "resultTitle": "Arquivo de legenda bilíngue",
+    "loadedTrack": "{track}: {name} carregado ({format}, {count} entradas).",
+    "needSecondary": "Agora adicione a faixa do segundo idioma.",
+    "needPrimary": "Agora adicione a faixa principal.",
+    "alignedSummary": "Pares associados: {pairs}. Linhas principais sem par: {primary}. Linhas do segundo idioma sem par: {secondary}.",
+    "manualReset": "O alinhamento foi recalculado, então as correções manuais foram apagadas.",
+    "status_matched": "Associado",
+    "status_offset": "Conferir tempo",
+    "status_manual": "Editado",
+    "status_shared": "Compartilhado",
+    "status_primary_only": "Só principal",
+    "status_secondary_only": "Só segundo idioma",
+    "statPairs": "Pares",
+    "statPrimaryOnly": "Só principal",
+    "statSecondaryOnly": "Só segundo idioma",
+    "statManual": "Editados por você",
+    "pagerLabel": "Páginas da tabela",
+    "pageOf": "Página {page} de {pages}",
+    "pagePrev": "Página anterior",
+    "pageNext": "Próxima página",
+    "keepOwn": "Manter como entrada própria",
+    "shiftUp": "Associar a linha principal {n} à entrada anterior do segundo idioma",
+    "shiftDown": "Associar a linha principal {n} à próxima entrada do segundo idioma",
+    "unpair": "Desfazer par",
+    "unpairLabel": "Desfazer o par da linha principal {n}",
+    "pairWith": "Entrada do segundo idioma associada à linha principal {n}",
+    "noPairing": "Sem par",
+    "colPrimary": "Texto principal",
+    "colSecondary": "Texto do segundo idioma",
+    "colDelta": "Δ ms",
+    "colActions": "Corrigir",
+    "srtColorNote": "As cores são escritas como tags <font color>. O VLC e muitos players de desktop as exibem; algumas TVs, sites e editores as ignoram ou mostram as tags como texto. Escolha ASS para cores confiáveis.",
+    "vttColorNote": "As cores não são aplicadas na saída WebVTT. Escolha ASS ou SRT para colorir cada idioma.",
+    "assNote": "Cada idioma é um estilo ASS separado (Primary e Secondary), então você pode alterar o estilo depois em um editor de ASS.",
+    "unmatchedTitle": "Algumas linhas não têm par na outra faixa",
+    "unmatchedPrimary": "Entradas principais sem par: {list}",
+    "unmatchedSecondary": "Entradas do segundo idioma sem par: {list}",
+    "droppedNote": "Linhas sem par deixadas de fora do resultado: {count}.",
+    "keptNote": "As linhas sem par são mantidas como entradas próprias. Revise-as na prévia do alinhamento."
+  },
+  "steps": [
+    { "title": "Adicione a faixa principal", "body": "Solte, escolha ou cole a legenda em cujo tempo você mais confia, geralmente a do idioma original. O tempo dela é usado em cada linha combinada." },
+    { "title": "Adicione o segundo idioma", "body": "Carregue a outra faixa na segunda caixa. Ela pode ter outro formato e suas entradas podem estar divididas de outro jeito." },
+    { "title": "Revise o alinhamento", "body": "Associe por marca de tempo (com tolerância) ou por número da entrada. As linhas que pedem atenção são rotuladas; refaça o par, desfaça-o ou mantenha-as com os controles de cada linha." },
+    { "title": "Escolha ordem, cores e formato", "body": "Coloque qualquer um dos idiomas em cima, colora cada um se quiser e escolha SRT, ASS ou WebVTT." },
+    { "title": "Baixe e teste", "body": "Baixe o arquivo e reproduza-o com o seu vídeo. Continue no [editor de legendas](/pt/subtitle-editor/) se algumas linhas precisarem de reescrita." }
+  ],
+  "example": {
+    "intro": "Duas faixas com tempos um pouco diferentes viram uma única entrada que mostra os dois idiomas. O tempo da faixa principal é mantido.",
+    "inputLabel": "Faixas em inglês e vietnamita",
+    "input": "English (primary)\n1\n00:00:01,000 --> 00:00:03,200\nGood morning! Did you sleep well?\n\nVietnamese (second language)\n1\n00:00:01,150 --> 00:00:03,300\nChào buổi sáng! Em ngủ ngon không?",
+    "outputLabel": "SRT bilíngue",
+    "output": "1\n00:00:01,000 --> 00:00:03,200\nGood morning! Did you sleep well?\nChào buổi sáng! Em ngủ ngon không?"
+  },
+  "sections": [
+    {
+      "heading": "Legendas bilíngues para aprender idiomas",
+      "body": "Ver uma linha em um idioma que você conhece ao lado do idioma que está aprendendo permite conferir o sentido na hora, sem pausar o vídeo. Alguns hábitos tornam isso mais eficaz:\n\n- **Comece com o idioma em que você é mais forte em cima** e inverta a ordem quando conseguir acompanhar a maior parte dos diálogos.\n- **Use uma cor mais discreta para o idioma de apoio**, para que o olhar vá primeiro ao idioma que você está praticando.\n- **Reveja cenas curtas** só com o idioma de estudo, usando a mesma fonte de legenda, para testar o que você lembra.\n\nSe você só tem legendas em um idioma, o [fluxo de tradução](/pt/subtitle-translator/) ajuda a produzir primeiro a segunda faixa. O guia sobre [legendas para aprender idiomas](/guides/subtitles-for-language-learning/) tem mais ideias."
+    },
+    {
+      "heading": "Legibilidade: dois idiomas na tela",
+      "body": "Dois idiomas dobram a carga de leitura, então o resultado é mais fácil de acompanhar quando cada idioma ocupa **no máximo duas linhas**. Quatro linhas de texto cobrem boa parte da imagem e são difíceis de ler no tempo em que uma linha fica na tela.\n\n- Se uma faixa tem entradas longas, encurte-as no [editor de legendas](/pt/subtitle-editor/) antes de combinar.\n- Associar por marca de tempo é mais seguro do que por número de entrada quando os tradutores juntaram ou dividiram linhas.\n- Uma pequena diferença constante entre as faixas é normal. Se uma faixa está sempre adiantada ou atrasada em mais de um segundo, corrija-a primeiro com o [sincronizar legendas](/pt/subtitle-sync/) e depois combine.\n- Quando uma entrada do segundo idioma cobre duas entradas principais, você pode associá-la às duas (ela aparece duas vezes) ou mantê-la como entrada própria."
+    },
+    {
+      "heading": "Cores e compatibilidade com players",
+      "body": "Arquivos **ASS** armazenam as cores como estilos. Players que renderizam ASS, como VLC, mpv e MPC-HC, as exibem de forma confiável, e os dois estilos (Primary e Secondary) podem ser alterados depois em um editor de ASS como o Aegisub.\n\nO **SRT** não tem suporte oficial a cores. As cores são escritas como tags `<font color=\"#rrggbb\">`, uma convenção não oficial que muitos players de desktop entendem. Algumas TVs, dispositivos de streaming, editores de vídeo e sites ignoram as tags, e alguns as exibem como texto literal. Se estiver em dúvida, teste no dispositivo em que vai assistir ou escolha ASS.\n\nAs cores no **WebVTT** exigem classes CSS definidas pelo player web, então esta ferramenta grava um WebVTT simples com dois idiomas."
+    }
+  ],
+  "limitations": [
+    "Cada linha combinada usa o horário de início e de fim da faixa principal. Linhas do segundo idioma mais longas são cortadas para essa janela.",
+    "O menu de associação lista só entradas próximas; use os botões de seta para ir mais longe.",
+    "Na saída ASS, os dois idiomas são eventos separados empilhados pelo player. Players sem tratamento de colisão podem desenhá-los um sobre o outro.",
+    "Formatação além de itálico, negrito e sublinhado (posições, karaokê, efeitos) não é levada para o arquivo combinado.",
+    "Esta ferramenta não traduz. As duas faixas já precisam existir; veja o [fluxo de tradução](/pt/subtitle-translator/) para criar uma."
+  ],
+  "faq": [
+    { "q": "Isto envia as minhas legendas ao Google ou a uma IA?", "a": "Não. Os dois arquivos são lidos e combinados por código que roda no seu navegador. Nada é enviado e nenhum serviço de tradução é contatado." },
+    { "q": "E se os dois arquivos têm quantidades diferentes de entradas?", "a": "Associe por marca de tempo. Linhas cujos horários de início estão dentro da tolerância formam um par, e toda linha sem par é listada por número de entrada para você associá-la à mão, mantê-la como entrada própria ou deixá-la de fora." },
+    { "q": "Qual tolerância de tempo devo usar?", "a": "500 ms serve para a maioria das faixas feitas para o mesmo vídeo. Aumente quando uma faixa está um pouco atrasada o tempo todo. Se a diferença for maior que um ou dois segundos, desloque essa faixa antes com o [sincronizar legendas](/pt/subtitle-sync/)." },
+    { "q": "Acentos e alfabetos não latinos sobrevivem?", "a": "Sim. O arquivo é gravado em UTF-8, então os diacríticos do vietnamita, chinês, japonês, árabe e outros alfabetos são mantidos exatamente como aparecem nas suas faixas. Se uma faixa já mostra caracteres ilegíveis, repare-a com o [corretor de codificação](/pt/subtitle-encoding-fixer/) antes de combinar." },
+    { "q": "Por que as minhas cores não aparecem?", "a": "Seu player provavelmente ignora as tags `<font>` do SRT. Exporte em ASS, que armazena as cores como estilos, ou veja se o seu player tem uma opção para ativar a estilização das legendas." },
+    { "q": "Posso colocar o segundo idioma em cima?", "a": "Sim. Escolha qual idioma vem primeiro em Ordem dos idiomas. Em SRT e WebVTT, o primeiro idioma é a linha de cima; em ASS, o primeiro idioma fica empilhado acima do outro." }
+  ]
+}

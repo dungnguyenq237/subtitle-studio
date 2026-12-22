@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "title": "Sincronizar legendas: adiante ou atrase o tempo de SRT e VTT",
+    "description": "Adiante ou atrase legendas por um valor exato, ao milissegundo. Calcule o deslocamento a partir de dois horários, ajuste um intervalo de entradas e confira antes de baixar."
+  },
+  "h1": "Adiantar ou atrasar o tempo das legendas",
+  "intro": "Corrija legendas que estão sempre adiantadas ou atrasadas movendo todas as entradas pelo mesmo valor. Digite um deslocamento, ajuste em passos ou deixe a calculadora descobri-lo a partir de uma linha que você consegue ouvir. Você vê o resultado antes de baixar.",
+  "ui": {
+    "outputFormat": "Formato de saída",
+    "outputFormatHint": "Mantenha o formato de origem ou converta enquanto reajusta o tempo.",
+    "keepFormat": "Igual ao original",
+    "secondsValue": "{value} s",
+    "defaultName": "legendas",
+    "previewTitle": "Antes e depois",
+    "colOriginal": "Início original",
+    "unchanged": "sem alteração",
+    "before": "Antes",
+    "after": "Depois",
+    "timelineCaption": "Linha do tempo de {count} entradas, de {from} a {to}. As barras mostram os horários reais de início e fim; a tabela abaixo lista os mesmos valores.",
+    "offsetLegend": "Deslocamento",
+    "offsetLabel": "Deslocamento",
+    "offsetHint": "Segundos como 2.5 ou -1.25, ou uma marca de tempo como -00:00:02.500. Negativo significa mais cedo.",
+    "earlierBy": "{step} s mais cedo",
+    "laterBy": "{step} s mais tarde",
+    "stepLegend": "Tamanho do passo",
+    "step100": "0.1 s",
+    "step500": "0.5 s",
+    "step1000": "1 s",
+    "noShift": "Nenhum deslocamento ainda. Informe um valor ou use os botões Mais cedo e Mais tarde.",
+    "noShiftShort": "Sem deslocamento",
+    "shiftLater": "As legendas vão aparecer {value} mais tarde.",
+    "shiftEarlier": "As legendas vão aparecer {value} mais cedo.",
+    "offsetInvalid": "Informe o deslocamento em segundos (2.5 ou -1.25) ou como marca de tempo (-00:00:02.500), até 24 horas.",
+    "offsetTooLarge": "A diferença é maior que 24 horas. Confira os dois horários.",
+    "calcTitle": "Calcule o deslocamento a partir de dois horários",
+    "calcIntro": "Pause o vídeo em uma linha falada com clareza. Anote quando a legenda dela aparece agora e quando a linha é realmente falada.",
+    "calcCurrent": "A legenda aparece em",
+    "calcCurrentHint": "Por exemplo 00:12:41,300 ou 12:41.3",
+    "calcCorrect": "A linha é falada em",
+    "calcCorrectHint": "Por exemplo 00:12:43,800",
+    "calcEmpty": "Informe os dois horários para calcular o deslocamento.",
+    "calcInvalid": "Um dos horários não é válido. Use h:mm:ss,mmm, m:ss ou segundos.",
+    "calcNone": "Os dois horários são iguais, então não é preciso deslocar.",
+    "calcLater": "Deslocamento {signed}: as legendas precisam aparecer {value} mais tarde.",
+    "calcEarlier": "Deslocamento {signed}: as legendas precisam aparecer {value} mais cedo.",
+    "calcUseFirst": "Usar o início da primeira entrada",
+    "calcApply": "Usar este deslocamento",
+    "calcApplied": "Deslocamento definido como {signed}.",
+    "rangeLegend": "Quais entradas",
+    "rangeScope": "Aplicar o deslocamento a",
+    "rangeAll": "Todas as entradas",
+    "rangePart": "Um intervalo de entradas",
+    "rangeFrom": "A partir da entrada nº",
+    "rangeTo": "Até a entrada nº",
+    "rangeHint": "Os dois números de entrada estão incluídos. As entradas fora do intervalo mantêm o seu tempo.",
+    "rangeInvalid": "Escolha números de entrada entre 1 e {count}, com o primeiro número não maior que o segundo.",
+    "negativeLegend": "Entradas que começariam antes de 00:00:00",
+    "negativeHint": "Isso só importa quando você adianta as legendas.",
+    "negativeClampLabel": "Movê-las para 00:00:00",
+    "negativeClampHint": "As entradas afetadas começam em zero e ficam menos tempo na tela. Entradas que terminariam antes de zero são removidas.",
+    "negativeDropLabel": "Removê-las",
+    "negativeDropHint": "Apaga as entradas que começariam antes de zero.",
+    "negativeTitle": "Entradas que começariam antes de 00:00:00: {count}",
+    "negativeClampResult": "Movidas para 00:00:00: {count}. O texto delas é mantido, mas elas ficam menos tempo na tela.",
+    "negativeClampZero": "Removidas porque terminariam em 00:00:00 ou antes: {count}.",
+    "negativeDropResult": "Removidas do resultado: {count}.",
+    "allDropped": "Todas as entradas seriam removidas. Use um deslocamento menor.",
+    "overlapTitle": "O intervalo deslocado agora se sobrepõe às entradas vizinhas",
+    "overlapText": "Novas sobreposições nas bordas do intervalo: {count}. Confira-as na prévia ou corrija-as com o Reparo de legendas."
+  },
+  "steps": [
+    { "title": "Carregue o arquivo de legenda", "body": "Solte um arquivo SRT, VTT, ASS, SBV ou TTML, cole o texto ou experimente o arquivo de exemplo. Nada é enviado." },
+    { "title": "Defina o deslocamento", "body": "Digite um valor como `-2.5`, ajuste em passos com **Mais cedo** e **Mais tarde** ou use a calculadora com uma linha que você ouve no vídeo." },
+    { "title": "Confira a prévia", "body": "A linha do tempo e a tabela mostram cada entrada antes e depois do deslocamento. As linhas alteradas ficam destacadas e mostram a mudança exata." },
+    { "title": "Baixe", "body": "Mantenha o formato original ou escolha outro. O arquivo mantém o nome, então a maioria dos players o carrega com o vídeo automaticamente." }
+  ],
+  "example": {
+    "intro": "Legendas que aparecem 2 segundos atrasadas, deslocadas com um valor de `-2` (2 segundos mais cedo). As durações e o texto continuam os mesmos.",
+    "inputLabel": "Entrada (2 s atrasada)",
+    "input": "1\n00:00:03,200 --> 00:00:05,600\nGood morning, and welcome to the market tour.\n\n2\n00:00:06,100 --> 00:00:08,900\nThe stalls open well before sunrise.\n\n3\n00:00:09,400 --> 00:00:12,000\n<i>Chào buổi sáng! Hôm nay mình đi chợ nhé.</i>",
+    "outputLabel": "Saída (deslocamento −2.000 s)",
+    "output": "1\n00:00:01,200 --> 00:00:03,600\nGood morning, and welcome to the market tour.\n\n2\n00:00:04,100 --> 00:00:06,900\nThe stalls open well before sunrise.\n\n3\n00:00:07,400 --> 00:00:10,000\n<i>Chào buổi sáng! Hôm nay mình đi chợ nhé.</i>"
+  },
+  "sections": [
+    {
+      "heading": "Descubra o deslocamento certo em menos de um minuto",
+      "body": "O deslocamento é **horário correto − horário atual da legenda**. Um resultado positivo significa que as legendas devem aparecer mais tarde; um negativo, mais cedo.\n\n1. Pause em uma linha que você ouve com clareza, de preferência uma que comece logo depois de um silêncio.\n2. Anote quando a legenda dela aparece agora, por exemplo `00:12:41,300`.\n3. Anote quando a linha é realmente falada, por exemplo `00:12:43,800`.\n4. O deslocamento é 43,8 − 41,3 = **+2,5 segundos**, então as legendas precisam aparecer 2,5 s mais tarde.\n\nA calculadora acima faz essa subtração por você e preenche o deslocamento. Antes de baixar, confira uma segunda linha perto do fim do vídeo. Se ela também estiver cerca de 2,5 s atrasada, um único deslocamento corrige o arquivo todo. Se o erro ali for claramente diferente, digamos 2,5 s no início mas 6 s no fim, o tempo está se desalinhando aos poucos (dessincronização progressiva). Um deslocamento fixo não resolve isso; use o [Corretor de dessincronia](/pt/subtitle-drift-fixer/)."
+    },
+    {
+      "heading": "O que acontece com entradas empurradas para antes de 00:00:00",
+      "body": "Adiantar as legendas pode empurrar as primeiras entradas para antes do início do vídeo. Suponha que a primeira entrada vá de `00:00:01,000` a `00:00:02,500` e você desloque −2 s:\n\n- **Movê-las para 00:00:00**: a entrada vira `00:00:00,000 --> 00:00:00,500`. O texto é mantido, mas fica 0,5 s na tela em vez de 1,5 s.\n- **Removê-las**: a entrada é apagada do resultado.\n\nUma entrada que terminaria em zero ou antes não tem mais tempo de tela, então é removida nas duas opções. A ferramenta conta as entradas afetadas antes de você baixar, para que nada seja cortado ou apagado sem que você saiba. Títulos de abertura e logotipos costumam ser as únicas entradas afetadas; se uma delas tem diálogo de verdade, um deslocamento menor ou uma [edição manual](/pt/subtitle-editor/) é a melhor solução."
+    },
+    {
+      "heading": "Deslocando só parte de um arquivo",
+      "body": "Às vezes só uma parte do arquivo está errada. Um caso típico é uma gravação em que uma abertura foi cortada ou um intervalo comercial foi incluído. As entradas 1–40 batem e, da entrada 41 em diante, tudo está 12 segundos atrasado.\n\nEscolha **Um intervalo de entradas**, informe da entrada 41 até o número da última entrada e desloque `-12`. As entradas fora do intervalo mantêm o seu tempo. Mover um intervalo pode fazer a primeira ou a última entrada dele se sobrepor a uma vizinha. A ferramenta informa as novas sobreposições para você conferi-las na prévia ou limpá-las com o [Reparo de legendas](/pt/subtitle-repair/)."
+    },
+    {
+      "heading": "Tornando permanente o ajuste de atraso de um player",
+      "body": "Muitos players conseguem atrasar as legendas enquanto você assiste. O VLC, por exemplo, usa as teclas G e H para mudar o atraso das legendas em passos de 50 ms. Esse ajuste vale só para a reprodução atual. Quando um valor funcionar, informe a mesma quantidade aqui (um atraso de 750 ms no VLC equivale a um deslocamento de `0.75`) para gravá-lo no arquivo, valendo para qualquer player e dispositivo."
+    }
+  ],
+  "limitations": [
+    "Um único deslocamento só corrige um atraso constante. Um tempo que piora ao longo do vídeo precisa do [Corretor de dessincronia](/pt/subtitle-drift-fixer/) ou do [Conversor de taxa de quadros](/pt/subtitle-frame-rate-converter/).",
+    "A ferramenta não escuta o áudio. Você mede o deslocamento; ela o aplica com exatidão.",
+    "Não há prévia de vídeo aqui. Para conferir com a imagem, continue no [Editor de legendas](/pt/subtitle-editor/).",
+    "O ASS e o SSA guardam os tempos em centésimos de segundo, então um deslocamento como 0.125 s é arredondado para 10 ms na saída ASS.",
+    "Converter para outro formato durante o deslocamento pode descartar estilos ou posicionamento que o formato de destino não consegue armazenar. O painel de resultado lista tudo o que foi afetado."
+  ],
+  "faq": [
+    { "q": "Devo informar um número positivo ou negativo?", "a": "Negativo se as legendas aparecem **tarde demais** (precisam vir mais cedo), positivo se aparecem **cedo demais**. Se estiver em dúvida, use a calculadora: informe quando a legenda aparece e quando a linha é falada, e ela dá o sinal." },
+    { "q": "Posso deslocar em milissegundos?", "a": "Sim. Os tempos são tratados em milissegundos inteiros. Informe `-0.25` ou `-00:00:00.250` para um quarto de segundo mais cedo. O passo de **0.1 s** é útil para ajustes finos a olho." },
+    { "q": "As legendas batem no início, mas ficam atrasadas no fim. E agora?", "a": "Isso é dessincronização progressiva, não um atraso, então nenhum deslocamento único resolve. Use o [Corretor de dessincronia](/pt/subtitle-drift-fixer/) com uma linha de referência no início e outra no fim. Se o erro é de cerca de 4 % (aproximadamente 2,5 segundos por minuto), a causa geralmente é uma diferença entre 25 e 23.976 fps: veja o [Conversor de taxa de quadros](/pt/subtitle-frame-rate-converter/)." },
+    { "q": "Por que o meu player não reconhece o novo arquivo?", "a": "A maioria dos players só carrega legendas automaticamente quando o arquivo tem o mesmo nome do vídeo (por exemplo `holiday.mp4` e `holiday.srt`) e está na mesma pasta. O download mantém o nome original da legenda; se o navegador acrescentar ` (1)`, renomeie." },
+    { "q": "Meu arquivo de legenda é enviado para algum lugar?", "a": "Não. O arquivo é lido e deslocado no seu navegador, e o resultado é criado no seu dispositivo. Você pode até se desconectar da internet depois que a página carregar." }
+  ]
+}

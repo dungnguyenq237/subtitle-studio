@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "Converter SBV para SRT: legendas do YouTube para SubRip",
+    "description": "Converta arquivos de legenda .sbv do YouTube para SRT. Reescreve os intervalos SBV separados por vírgula como marcas de tempo SRT e numera cada entrada. Local, sem envio."
+  },
+  "h1": "Converter SBV (YouTube) para SRT",
+  "intro": "Transforme um arquivo SubViewer `.sbv`, o formato de legenda que o YouTube Studio oferece para download há tempos, em um arquivo `.srt` padrão para editores de vídeo, players e outras plataformas.",
+  "ui": {
+    "options": "Opções",
+    "lineEnding": "Quebras de linha",
+    "lineEndingHint": "Use Windows (CRLF) só para players de hardware antigos ou programas que exijam.",
+    "lineEndingLf": "Padrão (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Antes e depois",
+    "previewNote": "As primeiras linhas do seu arquivo SBV ao lado das primeiras linhas do resultado em SRT.",
+    "wrongFormatTitle": "Este não é um arquivo SBV",
+    "wrongFormat": "O texto parece ser {detected}, não {expected}. Ele foi convertido para SRT mesmo assim, então confira o resultado.",
+    "suggestTool": "Uma opção mais adequada para este arquivo:",
+    "defaultFilename": "legendas",
+    "sampleName": "repotting-video.sbv",
+    "sample": "0:00:00.600,0:00:03.200\nHi everyone, welcome back to the channel.\n\n0:00:03.700,0:00:07.000\nToday: repotting a fiddle-leaf fig\nwithout making a mess.\n\n0:00:07.500,0:00:10.900\nYou'll need fresh soil, a bigger pot,\nand an old newspaper.\n\n0:00:11.300,0:00:14.000\nXin chào các bạn xem từ Việt Nam!\n\n0:01:02.000,0:01:05.400\n[soil rustling]\nThat's it – water it well and wait a week.\n"
+  },
+  "steps": [
+    { "title": "Adicione o arquivo SBV", "body": "Solte o arquivo `.sbv` que você baixou do YouTube Studio, escolha-o ou cole o texto dele." },
+    { "title": "Confira o tempo", "body": "Cada intervalo de tempo SBV é convertido em uma linha de tempo SRT. A contagem de entradas e a duração total aparecem acima do resultado." },
+    { "title": "Escolha as quebras de linha, se necessário", "body": "As quebras de linha padrão servem para quase tudo. Escolha as do Windows só para um dispositivo antigo que as exija." },
+    { "title": "Baixe o arquivo .srt", "body": "Salve o arquivo SRT ou siga para a ferramenta de sincronização ou para o editor para ajustá-lo." }
+  ],
+  "example": {
+    "intro": "O SBV coloca início e fim em uma linha, separados por vírgula, e não tem números de entrada. O SRT precisa de um número, uma seta entre os tempos, horas com dois dígitos e uma vírgula antes dos milissegundos.",
+    "inputLabel": "Entrada SBV",
+    "input": "0:00:00.600,0:00:03.200\nHi everyone, welcome back to the channel.\n\n0:00:03.700,0:00:07.000\nToday: repotting a fiddle-leaf fig\nwithout making a mess.",
+    "outputLabel": "Saída SRT",
+    "output": "1\n00:00:00,600 --> 00:00:03,200\nHi everyone, welcome back to the channel.\n\n2\n00:00:03,700 --> 00:00:07,000\nToday: repotting a fiddle-leaf fig\nwithout making a mess."
+  },
+  "sections": [
+    {
+      "heading": "Sobre o formato SBV",
+      "body": "O SBV (SubViewer) é um formato de texto mínimo: um intervalo de tempo, o texto da legenda e uma linha em branco. O YouTube Studio o oferece como opção de download, então muitos criadores acabam com arquivos `.sbv` ao exportar legendas que escreveram ou corrigiram no YouTube.\n\nO formato não tem números de entrada, estilos, posicionamento nem cabeçalho. Essa simplicidade torna a conversão para SRT sem perdas: toda informação de um arquivo SBV tem lugar no SRT. As horas são escritas com um único dígito (`0:01:02.000`), então arquivos com mais de dez horas não são esperados."
+    },
+    {
+      "heading": "Por que converter SBV para SRT",
+      "body": "Fora do YouTube, o suporte a SBV é escasso. A maioria dos editores de vídeo, players, TVs e outras plataformas de vídeo espera SRT ou WebVTT. Motivos comuns para converter:\n\n- **Reaproveitar legendas do YouTube** no Vimeo, em uma plataforma de cursos ou em vídeos sociais.\n- **Editar em um editor de vídeo** que importa SRT, mas não SBV.\n- **Reproduzir um vídeo baixado localmente** com legendas no VLC ou na TV.\n- **Traduzir** com ferramentas que só aceitam SRT.\n\nSe as legendas vão para o seu próprio site, converta para SRT e depois use [SRT para VTT](/pt/srt-to-vtt/), ou use o [conversor de legendas](/pt/subtitle-converter/) para ir direto ao WebVTT. O guia sobre [adicionar legendas no YouTube](/guides/add-subtitles-to-youtube/) cobre o caminho de volta."
+    },
+    {
+      "heading": "Problemas comuns com arquivos SBV",
+      "body": "- **Linhas de tempo malformadas.** Arquivos editados à mão às vezes usam um traço ou uma seta no lugar da vírgula entre início e fim. A leitura tolerante aceita as variantes comuns e lista qualquer bloco que precisou ignorar.\n- **Legendas sobrepostas.** A sincronização automática do YouTube pode gerar legendas que se sobrepõem por alguns milissegundos. Elas são convertidas como estão; confira-as com o [verificador de qualidade](/pt/subtitle-quality-checker/).\n- **Linhas em branco ausentes.** Se duas legendas vêm coladas sem uma linha em branco, a segunda linha de tempo é tratada como texto. Os avisos apontam blocos que parecem errados."
+    }
+  ],
+  "limitations": [
+    "O SBV não carrega estilos, então a saída SRT também não tem; adicione itálico depois no [editor](/pt/subtitle-editor/), se precisar.",
+    "Erros de tempo na origem, como sobreposições, são convertidos sem alteração.",
+    "Um arquivo por vez, até 10 MB, em um navegador atual com JavaScript ativado."
+  ],
+  "faq": [
+    { "q": "Meu arquivo de legendas é enviado?", "a": "Não. A conversão roda no seu navegador e as legendas ficam no seu dispositivo." },
+    { "q": "Algo se perde ao converter SBV para SRT?", "a": "Não. O SBV só armazena tempo e texto, e o SRT comporta os dois com exatidão, então a conversão é sem perdas." },
+    { "q": "O YouTube consegue usar o arquivo SRT?", "a": "Sim. O YouTube Studio aceita envios em SRT além de SBV, então você pode enviar de volta o arquivo convertido se o editar em outro lugar." },
+    { "q": "Por que há números de entrada no SRT, mas não no SBV?", "a": "O SRT exige um número de sequência antes de cada entrada; o SBV não tem. O conversor numera as entradas a partir de 1 em ordem de tempo." },
+    { "q": "Como converto SRT de volta para SBV?", "a": "Use o [conversor de SRT para SBV](/pt/srt-to-sbv/)." }
+  ]
+}

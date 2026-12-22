@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "SRT para TXT: extraia uma transcrição limpa das legendas",
+    "description": "Transforme um arquivo de legendas SRT em texto simples. Remove números e marcas de tempo, tira tags, mantém nomes de falantes e junta linhas em parágrafos. Sem envio."
+  },
+  "h1": "Converter SRT para texto simples (TXT)",
+  "intro": "Extraia o diálogo de um arquivo SubRip como texto legível: sem números de sequência, sem marcas de tempo, sem tags. Use para transcrições, notas de episódio, tradução ou revisão.",
+  "ui": {
+    "options": "Opções",
+    "stripFormatting": "Remover tags de formatação",
+    "stripFormattingHint": "Remove <i>, <b>, <u>, <font> e tags semelhantes para que só as palavras fiquem.",
+    "mergeParagraphs": "Juntar linhas em parágrafos",
+    "mergeParagraphsHint": "Junta as entradas em frases corridas, em vez de uma legenda por linha. Ideal para ler e citar.",
+    "keepSpeakers": "Manter nomes de falantes",
+    "keepSpeakersHint": "Mantém rótulos escritos em maiúsculas, como \"ANNA:\", no início da linha. Desative para um texto sem nomes.",
+    "blankLineBetween": "Linha em branco entre as legendas",
+    "blankLineBetweenHint": "Separa as legendas com uma linha vazia. Ignorado quando as linhas são juntadas em parágrafos.",
+    "previewTitle": "Antes e depois",
+    "previewNote": "As primeiras linhas do seu arquivo SRT ao lado das primeiras linhas do texto extraído.",
+    "wrongFormatTitle": "Este não é um arquivo SRT",
+    "wrongFormat": "O texto parece ser {detected}, não {expected}. O texto foi extraído mesmo assim, então confira o resultado.",
+    "suggestTool": "Uma opção mais adequada para este arquivo:",
+    "defaultFilename": "transcricao",
+    "sampleName": "planning-call.srt",
+    "sample": "1\n00:00:00,800 --> 00:00:03,400\nANNA: Thanks for joining the weekly\nplanning call.\n\n2\n00:00:03,600 --> 00:00:06,900\nWe'll start with the library move,\nthen the budget.\n\n3\n00:00:09,300 --> 00:00:12,100\nTOM: The shelves arrive on <i>Tuesday</i>,\nnot Monday.\n\n4\n00:00:12,400 --> 00:00:15,800\nANNA: Good. Then we can unpack\nthe reference section first.\n\n5\n00:00:18,200 --> 00:00:21,000\nLAN: Tôi sẽ gửi danh sách sách mới\ntrước thứ Sáu.\n"
+  },
+  "steps": [
+    {
+      "title": "Adicione o arquivo SRT",
+      "body": "Solte o arquivo de legenda, escolha-o ou cole o texto SRT. A codificação é detectada automaticamente."
+    },
+    {
+      "title": "Escolha um layout",
+      "body": "Mantenha uma legenda por linha para preservar a segmentação original, adicione linhas em branco entre as legendas para facilitar a leitura rápida ou junte tudo em parágrafos para ler."
+    },
+    {
+      "title": "Escolha o que manter",
+      "body": "As tags de formatação são removidas por padrão. Rótulos de falantes como `ANNA:` ficam, a menos que você desmarque **Manter nomes de falantes**."
+    },
+    {
+      "title": "Baixe ou copie",
+      "body": "Salve o resultado como um arquivo `.txt` em UTF-8 ou copie direto para um documento, e-mail ou ferramenta de tradução."
+    }
+  ],
+  "example": {
+    "intro": "Com **Juntar linhas em parágrafos** ativado, frases divididas entre várias legendas são unidas de novo. Um novo parágrafo começa quando uma frase termina e a legenda seguinte vem depois de uma pausa de mais de dois segundos.",
+    "inputLabel": "Entrada SRT",
+    "input": "1\n00:00:00,800 --> 00:00:03,400\nANNA: Thanks for joining the weekly\nplanning call.\n\n2\n00:00:03,600 --> 00:00:06,900\nWe'll start with the library move,\nthen the budget.\n\n3\n00:00:09,300 --> 00:00:12,100\nTOM: The shelves arrive on <i>Tuesday</i>,\nnot Monday.",
+    "outputLabel": "Saída em texto",
+    "output": "ANNA: Thanks for joining the weekly planning call. We'll start with the library move, then the budget.\n\nTOM: The shelves arrive on Tuesday, not Monday."
+  },
+  "sections": [
+    {
+      "heading": "Uma linha por legenda ou parágrafos corridos?",
+      "body": "As legendas são cortadas em pedaços curtos para caber na tela e respeitar a velocidade de leitura, não para acompanhar as frases. Uma única frase costuma se espalhar por duas ou três legendas, cada uma quebrada em duas linhas. Como você quer isso de volta depende do trabalho:\n\n- **Uma legenda por linha** mantém a segmentação original. Escolha quando o texto for traduzido e reinserido depois, ou quando alguém precisar reencontrar uma linha no vídeo.\n- **Linha em branco entre as legendas** é o mesmo, com espaço extra para anotar ou revisar uma impressão.\n- **Parágrafos** reconstroem as frases. Escolha para transcrições, posts de blog, atas de reunião ou qualquer coisa que as pessoas leiam como prosa.\n\nAs quebras de linha dentro de uma legenda são sempre unidas com um espaço, porque existem apenas para caber na tela."
+    },
+    {
+      "heading": "O que acontece com tags e nomes de falantes",
+      "body": "Arquivos SRT costumam conter tags parecidas com HTML (`<i>`, `<b>`, `<font color=\"#ffff00\">`) e, às vezes, códigos de posicionamento como `{\\an8}`. Com **Remover tags de formatação** ativado, todos saem e as palavras dentro ficam. Desative só se for passar o texto a uma ferramenta que entenda essas tags.\n\nLegendas para espectadores surdos ou com deficiência auditiva costumam começar as linhas com um rótulo de falante como `TOM:`. Eles são mantidos por padrão porque deixam a transcrição muito mais fácil de acompanhar. Desmarque **Manter nomes de falantes** quando precisar só do diálogo, por exemplo para contar palavras ou alimentar uma memória de tradução.\n\nDescrições de sons como `[door slams]` fazem parte do texto e são mantidas como estão."
+    },
+    {
+      "heading": "Usos típicos de uma transcrição de SRT",
+      "body": "- **Tradução.** Envie o texto a um tradutor e depois leve a tradução de volta para o tempo original com o [fluxo de tradução](/pt/subtitle-translator/).\n- **Revisão.** Erros de ortografia são muito mais fáceis de ver em texto contínuo do que em um editor de legendas.\n- **Acessibilidade e SEO.** Uma transcrição ao lado de um vídeo ajuda quem não pode reproduzir o áudio e torna o conteúdo pesquisável.\n- **Citações e anotações.** Copie um trecho de uma aula ou entrevista sem a poluição do tempo.\n\nSe a sua origem for um arquivo WebVTT do YouTube ou de outra plataforma, use [VTT para TXT](/pt/vtt-to-txt/), que também remove as linhas duplicadas das legendas em rolagem. Para texto com marcas de tempo escritas no corpo, como `[00:01:02]`, use [Remover marcas de tempo](/pt/remove-timestamps/)."
+    }
+  ],
+  "limitations": [
+    "As quebras de parágrafo se baseiam na pontuação de fim de frase e nas pausas entre legendas; legendas escritas sem ponto final podem gerar parágrafos muito longos.",
+    "Rótulos de falantes só podem ser removidos quando escritos em maiúsculas no início da linha (por exemplo `TOM:`); outros nomes são mantidos como texto comum.",
+    "O tempo não é incluído no texto. Guarde o arquivo SRT caso precise ressincronizar depois.",
+    "Um arquivo por vez, até 10 MB, em um navegador atual com JavaScript ativado."
+  ],
+  "faq": [
+    {
+      "q": "Meu arquivo é enviado a um servidor?",
+      "a": "Não. O texto é extraído no seu navegador e nunca é enviado."
+    },
+    {
+      "q": "Posso manter as marcas de tempo no texto?",
+      "a": "Esta ferramenta as remove por princípio. Se você quer uma tabela com os tempos, converta para CSV com o [conversor de legendas](/pt/subtitle-converter/)."
+    },
+    {
+      "q": "Por que algumas frases ainda aparecem divididas?",
+      "a": "Sem **Juntar linhas em parágrafos**, cada legenda fica na própria linha, então uma frase que ocupa duas legendas ocupa duas linhas. Ative a opção para juntá-las de novo."
+    },
+    {
+      "q": "Os números no diálogo serão removidos?",
+      "a": "Não. Só a linha do número de sequência e a linha de tempo de cada legenda são removidas. Números falados no diálogo permanecem."
+    },
+    {
+      "q": "Funciona com legendas em outros idiomas?",
+      "a": "Sim. A saída é UTF-8, então vietnamita, japonês, árabe e outros alfabetos são mantidos exatamente. Se os acentos parecem quebrados no arquivo original, corrija primeiro com o [corretor de codificação](/pt/subtitle-encoding-fixer/)."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": "Conversor de legendas: SRT, VTT, ASS, SBV, TTML, TXT, CSV",
+    "description": "Converta legendas entre SRT, WebVTT, ASS, SSA, SBV, TTML/DFXP, TXT, CSV e JSON. Detecta o formato, avisa sobre estilos perdidos e roda no seu navegador."
+  },
+  "h1": "Conversor de legendas",
+  "intro": "Converta um arquivo de legenda de qualquer formato comum para qualquer outro. O formato de origem é detectado automaticamente, só destinos adequados são oferecidos e tudo o que o formato de destino não consegue armazenar é listado antes do download.",
+  "ui": {
+    "options": "Conversão",
+    "sourceHint": "Detectado pelo conteúdo do arquivo. Altere se a detecção estiver errada.",
+    "targetHint": "Formatos que não conseguem representar o seu arquivo ficam desativados.",
+    "fmtSrt": "SRT (SubRip)",
+    "fmtVtt": "WebVTT (.vtt)",
+    "fmtAss": "ASS (Advanced SubStation Alpha)",
+    "fmtSsa": "SSA (SubStation Alpha)",
+    "fmtSbv": "SBV (SubViewer do YouTube)",
+    "fmtTtml": "TTML (Timed Text XML)",
+    "fmtDfxp": "DFXP (perfil do TTML)",
+    "fmtTxt": "Texto simples (.txt)",
+    "fmtCsv": "Planilha (.csv)",
+    "fmtJson": "JSON (.json)",
+    "keepIds": "Manter identificadores das entradas",
+    "keepIdsHint": "Escreve números SRT ou ids WebVTT acima de cada entrada. Os players não precisam deles.",
+    "stripFormatting": "Remover itálico, negrito e sublinhado",
+    "stripFormattingHint": "Deixe desativado para manter a ênfase básica quando o formato de destino a aceitar.",
+    "keepSpeakers": "Manter nomes de falantes",
+    "mergeParagraphs": "Juntar linhas em parágrafos",
+    "dedupeRolling": "Remover duplicatas de legendas em rolagem",
+    "lineEnding": "Quebras de linha",
+    "lineEndingHint": "Use Windows (CRLF) só para players de hardware antigos ou programas que exijam.",
+    "lineEndingLf": "Padrão (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "bom": "Adicionar marca de ordem de bytes UTF-8 (BOM)",
+    "bomHint": "Ajuda alguns players antigos do Windows e programas de planilha a detectar UTF-8. Deixe desativado para uso na web.",
+    "previewTitle": "Antes e depois",
+    "previewNote": "As primeiras linhas do seu arquivo ao lado das primeiras linhas do resultado convertido.",
+    "matrixTitle": "O que cada formato consegue armazenar",
+    "matrixIntro": "Converter para um formato com menos recursos descarta informações. Esta tabela mostra os recursos de cada formato de legenda; o conversor avisa sobre tudo o que precisa deixar de fora.",
+    "matrixCaption": "Matriz de recursos dos formatos de legenda: recursos por formato",
+    "matrixFeature": "Recurso",
+    "matrixFootnote": "Parcial significa que o formato ou os players comuns o aceitam só de forma limitada ou fora do padrão. CSV e JSON são exportações de dados com tempo e texto, voltadas a planilhas e scripts.",
+    "capTiming": "Tempo",
+    "capMultiline": "Várias linhas por entrada",
+    "capBasic": "Itálico, negrito, sublinhado",
+    "capStyle": "Cores e fontes",
+    "capPosition": "Posicionamento",
+    "capSpeaker": "Falante / voz",
+    "capIds": "Identificadores de entrada",
+    "capComments": "Comentários",
+    "capYes": "Sim",
+    "capPartial": "Parcial",
+    "capNo": "Não",
+    "noteMs": "milissegundos",
+    "noteCs": "centésimos de segundo",
+    "noteClock": "relógio, deslocamento, quadros ou ticks",
+    "noteTags": "tags <i> <b> <u>",
+    "noteOverride": "alterações {\\i1} {\\b1}",
+    "noteTts": "atributos de estilo tts:",
+    "noteFont": "tag <font>, depende do player",
+    "noteCss": "via CSS e blocos STYLE",
+    "noteStyles": "estilos nomeados e alterações",
+    "noteAn": "códigos {\\an8} em alguns players",
+    "noteSettings": "configurações de entrada e regiões",
+    "notePos": "\\pos, \\move, alinhamento",
+    "noteRegions": "regiões",
+    "noteVoice": "tags de voz <v>",
+    "noteNameField": "campo Name",
+    "noteAgent": "ttm:agent, depende do perfil",
+    "noteAsText": "só como texto na linha",
+    "noteSeq": "apenas números de sequência",
+    "noteAnyId": "qualquer texto",
+    "noteXmlId": "xml:id",
+    "noteNote": "blocos NOTE",
+    "noteCommentEvt": "eventos Comment",
+    "noteXmlComment": "comentários XML",
+    "noteBreakN": "quebras \\N",
+    "noteBr": "<br/>",
+    "defaultFilename": "legendas",
+    "sampleName": "museum-audio-guide.vtt",
+    "sample": "WEBVTT\n\nSTYLE\n::cue(v[voice=\"Guide\"]) { color: #ffe08a; }\n\nNOTE Draft 4 – check the dates with the archive team\n\nroom-1\n00:00:01.000 --> 00:00:04.500\n<v Guide>Welcome to the east wing.\nThis room holds maps from 1820 to 1910.\n\nroom-1b\n00:00:05.000 --> 00:00:08.200 line:10% align:center\n<v Guide><i>Please do not touch the glass cases.</i>\n\nroom-2\n00:00:08.800 --> 00:00:12.000\n<v Visitor>Are the maps originals?\n\nroom-2b\n00:00:12.400 --> 00:00:16.000\n<v Guide>Most are. The copies have a <b>blue label</b>.\nBản sao có nhãn màu xanh.\n"
+  },
+  "steps": [
+    { "title": "Adicione um arquivo de legenda", "body": "Solte um arquivo em qualquer formato compatível, escolha-o ou cole o texto. O formato é detectado pelo conteúdo e mostrado em **Formato de origem**; altere se a detecção estiver errada." },
+    { "title": "Escolha o formato de saída", "body": "Escolha SRT, WebVTT, ASS, SBV, TTML, texto simples, CSV ou JSON. Destinos que não conseguem representar o seu arquivo ficam desativados." },
+    { "title": "Ajuste os detalhes", "body": "As opções aparecem de acordo com o formato escolhido: identificadores para WebVTT, layout para texto simples e quebras de linha ou marca de ordem de bytes para programas exigentes. Suas escolhas ficam guardadas neste navegador." },
+    { "title": "Revise e baixe", "body": "Leia os avisos de perdas, confira a prévia e baixe o arquivo com a extensão correta." }
+  ],
+  "example": {
+    "intro": "Convertendo WebVTT para SRT: os blocos STYLE e NOTE, as configurações de entrada e os identificadores de texto são removidos (e informados), as tags de voz são descartadas e as entradas são renumeradas.",
+    "inputLabel": "Entrada WebVTT",
+    "input": "WEBVTT\n\nNOTE Draft 4\n\nroom-1\n00:00:01.000 --> 00:00:04.500\n<v Guide>Welcome to the east wing.\n\nroom-1b\n00:00:05.000 --> 00:00:08.200 line:10%\n<v Guide><i>Please do not touch the glass.</i>",
+    "outputLabel": "Saída SRT",
+    "output": "1\n00:00:01,000 --> 00:00:04,500\nWelcome to the east wing.\n\n2\n00:00:05,000 --> 00:00:08,200\n<i>Please do not touch the glass.</i>"
+  },
+  "sections": [
+    {
+      "heading": "Escolhendo o formato de destino",
+      "body": "- **SRT** é o padrão seguro: quase todo player, editor, TV e formulário de envio o lê.\n- **WebVTT** é necessário para legendas HTML5 `<track>` em sites e mantém posicionamento e vozes de falantes.\n- **ASS** é para legendas estilizadas: fontes, cores, posições e tipografia, principalmente no VLC, no mpv e em codificadores de vídeo.\n- **SBV** é o formato simples de legenda do YouTube, só com tempo e texto.\n- **TTML** serve a fluxos de TV e streaming que exigem legendas em XML.\n- **TXT** dá uma transcrição sem tempo; **CSV** abre em uma planilha para revisão ou tradução; **JSON** é para desenvolvedores que processam entradas em código.\n\nO guia [SRT vs WebVTT vs ASS](/guides/srt-vs-webvtt-vs-ass/) compara os três principais formatos com mais profundidade."
+    },
+    {
+      "heading": "Por que algumas informações se perdem",
+      "body": "Os formatos de legenda foram criados para trabalhos diferentes, então não armazenam as mesmas coisas. Converter de um formato mais rico (ASS, WebVTT, TTML) para um mais simples (SRT, SBV, TXT) significa que alguns detalhes ficam sem lugar. Exemplos típicos:\n\n- Fontes, cores e posições `{\\pos}` do ASS desaparecem no SRT.\n- Tags de voz e configurações de entrada do WebVTT desaparecem no SRT.\n- Toda a formatação desaparece em SBV e TXT.\n\nNada é descartado em silêncio. O aviso acima do resultado nomeia cada tipo de perda e quantas entradas ela afeta, para você escolher outro destino ou corrigir o arquivo antes de publicar. O guia sobre [preservar a formatação das legendas](/guides/preserve-subtitle-formatting/) explica quais caminhos mantêm mais."
+    },
+    {
+      "heading": "Quebras de linha, marcas de ordem de bytes e codificações",
+      "body": "A saída é sempre UTF-8, que atende a todos os idiomas, inclusive vietnamita, chinês e árabe. Existem duas opções para programas mais antigos:\n\n- **Quebras de linha do Windows (CRLF).** Alguns players de hardware e ferramentas antigas do Windows as esperam. Programas modernos leem qualquer uma.\n- **BOM UTF-8.** Uma marca de ordem de bytes no início do arquivo ajuda alguns players antigos do Windows e aplicativos de planilha a reconhecer UTF-8, para que caracteres acentuados não virem símbolos. Players web não precisam dela.\n\nSe a própria entrada mostra caracteres ilegíveis, repare-a primeiro com o [corretor de codificação](/pt/subtitle-encoding-fixer/). Para converter muitos arquivos de uma vez, use o [conversor em lote](/pt/batch-subtitle-converter/)."
+    }
+  ],
+  "limitations": [
+    "Estilos, posicionamento e metadados só são mantidos quando o formato de destino consegue armazená-los; todo o resto é informado e descartado.",
+    "Formatos de legenda baseados em imagem (SUB/IDX de DVD/Blu-ray, PGS) e arquivos `.sub` MicroDVD baseados em quadros não são compatíveis.",
+    "Texto simples não tem tempo, então cada linha recebe uma duração padrão; ajuste-a depois no [editor](/pt/subtitle-editor/).",
+    "Um arquivo por vez, até 10 MB, em um navegador atual com JavaScript ativado."
+  ],
+  "faq": [
+    { "q": "Meu arquivo é enviado a um servidor?", "a": "Não. Detecção, conversão e download acontecem no seu navegador. O texto das legendas nunca sai do seu dispositivo." },
+    { "q": "Por que um formato de saída está esmaecido?", "a": "Algumas combinações não fazem sentido para a origem detectada; esses destinos ficam desativados. Se o formato de origem foi detectado errado, escolha-o manualmente em **Formato de origem**." },
+    { "q": "O formato foi detectado errado. O que posso fazer?", "a": "Selecione o formato correto em **Formato de origem**. A detecção depende do conteúdo do arquivo, então arquivos muito curtos ou incomuns podem ser ambíguos." },
+    { "q": "Qual formato devo usar no meu site?", "a": "WebVTT. Os players de vídeo HTML5 só carregam WebVTT pelo elemento `<track>`. Veja [SRT para VTT](/pt/srt-to-vtt/) para os detalhes." },
+    { "q": "Posso abrir a exportação CSV no Excel ou no Google Planilhas?", "a": "Sim. As células vêm entre aspas, e valores que iniciariam uma fórmula recebem um prefixo para que a planilha os trate como texto. Ative a opção BOM se o Excel mostrar letras acentuadas de forma incorreta." },
+    { "q": "Existe uma ferramenta específica para a minha conversão?", "a": "Para os pares mais comuns, sim: [SRT para VTT](/pt/srt-to-vtt/), [VTT para SRT](/pt/vtt-to-srt/), [ASS para SRT](/pt/ass-to-srt/) e outras oferecem opções ajustadas a esse par." }
+  ]
+}

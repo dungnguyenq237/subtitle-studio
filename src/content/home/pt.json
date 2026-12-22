@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "Subtitle Studio – Editor e conversor de legendas grátis",
+    "description": "Edite, converta, sincronize e repare legendas SRT, VTT, ASS, SBV e TTML grátis no navegador. Os arquivos são processados localmente: sem envio, sem conta, sem marca d'água."
+  },
+  "hero": {
+    "eyebrow": "Seu ateliê privado de acabamento de legendas",
+    "h1": "Edite, converta e sincronize legendas.",
+    "lead": "Ferramentas de legenda gratuitas que funcionam direto no seu navegador.",
+    "formatsLabel": "Formatos compatíveis",
+    "dropTitle": "Solte um arquivo de legenda para ver o que ele precisa",
+    "workspaceLabel": "Verificar um arquivo de legenda",
+    "noscript": "O verificador de arquivos precisa de JavaScript. Todas as ferramentas estão listadas abaixo; cada página explica o que a ferramenta faz e como usá-la."
+  },
+  "retention": {
+    "label": "Suas ferramentas"
+  },
+  "popular": {
+    "heading": "Ferramentas populares",
+    "intro": "As ferramentas mais usadas: conversão de formato, ajuste de tempo, reparo e o editor completo.",
+    "all": "Ver todas as ferramentas"
+  },
+  "categories": {
+    "heading": "Ferramentas por tarefa",
+    "intro": "Seis grupos, um para cada etapa do acabamento de um arquivo de legenda."
+  },
+  "demo": {
+    "heading": "Experimente com um exemplo curto",
+    "intro": "Estas quatro legendas aparecem 1,5 segundo depois do diálogo, e uma delas passa rápido demais. Ajuste o tempo, troque o formato de saída e corrija a linha rápida. Tudo abaixo é calculado ao vivo pelo mesmo motor que as ferramentas usam.",
+    "cues": [
+      "Luzes apagadas. Monitores ligados.",
+      "Cada linha deve entrar junto com a voz.",
+      "Esta passa tão rápido que ninguém\nconsegue terminar de ler.",
+      "Verificado, corrigido e pronto para exportar."
+    ],
+    "timingTitle": "1. Tempo",
+    "offsetLabel": "Deslocamento de tempo",
+    "offsetHint": "Arraste o controle ou use as setas do teclado. Valores negativos mostram as legendas mais cedo.",
+    "earlier": "{value} s mais cedo",
+    "later": "{value} s mais tarde",
+    "reset": "Zerar deslocamento",
+    "trackDialogue": "Diálogo",
+    "trackSubtitles": "Legendas",
+    "formatTitle": "2. Formato",
+    "formatLabel": "Formato de saída",
+    "qualityTitle": "3. Qualidade",
+    "fixLabel": "Corrigir velocidade de leitura",
+    "fixHint": "Mantém a linha rápida na tela por tempo suficiente para ler, sem sobrepor a seguinte.",
+    "outputLabel": "Saída ao vivo",
+    "staticCaption": "Arquivo de legenda de exemplo (SRT)"
+  },
+  "why": {
+    "heading": "Por que o Subtitle Studio",
+    "intro": "Fatos diretos sobre como as ferramentas funcionam.",
+    "items": {
+      "browser": { "title": "Roda no seu navegador", "body": "Converter, sincronizar e reparar acontece no seu dispositivo. Não há nada para instalar." },
+      "local": { "title": "Seus arquivos ficam locais", "body": "O texto das legendas é processado nesta aba e não é enviado. Fechar a aba apaga tudo." },
+      "account": { "title": "Sem precisar de conta", "body": "Toda ferramenta principal funciona sem cadastro, e nada recebe marca d'água." },
+      "formats": { "title": "Os formatos mais comuns", "body": "SRT, WebVTT, ASS/SSA, SBV, TTML/DFXP e texto simples, com um aviso antes de uma conversão descartar a estilização." },
+      "accessible": { "title": "Controles acessíveis", "body": "Operáveis pelo teclado, foco visível, rotulados para leitores de tela, temas claro e escuro, com respeito à redução de movimento." },
+      "free": { "title": "Ferramentas principais grátis", "body": "Converter, sincronizar, reparar e verificar legendas não custa nada." },
+      "open": { "title": "Código aberto", "body": "O código é público, então você pode conferir exatamente como seus arquivos são tratados.", "link": "Ver o código no GitHub" }
+    }
+  },
+  "guides": {
+    "heading": "Guias",
+    "intro": "Ajuda passo a passo para os problemas mais comuns.",
+    "all": "Todos os guias"
+  },
+  "faq": {
+    "heading": "Perguntas frequentes",
+    "items": [
+      {
+        "q": "Meus arquivos de legenda são enviados?",
+        "a": "Não. Os arquivos são lidos e processados por JavaScript dentro da aba do seu navegador, e o conteúdo não é enviado a um servidor. Como em qualquer site, o servidor recebe os registros de conexão padrão quando você abre uma página, mas nunca as suas legendas. Leia [como os arquivos são tratados](page:privacy)."
+      },
+      {
+        "q": "Quais formatos de legenda são compatíveis?",
+        "a": "SubRip (SRT), WebVTT (VTT), Advanced SubStation Alpha (ASS/SSA), SBV do YouTube, TTML/DFXP e texto simples. O [Conversor de legendas](tool:subtitle-converter) também exporta CSV e JSON. Os formatos diferem no que podem armazenar: converter ASS para SRT, por exemplo, descarta estilos e posicionamento, e as ferramentas avisam antes de isso acontecer."
+      },
+      {
+        "q": "Preciso enviar o meu vídeo?",
+        "a": "Não. O [Editor de legendas](tool:subtitle-editor) reproduz um arquivo de vídeo do seu dispositivo dentro do navegador para você conferir o tempo com a imagem. O vídeo nunca é enviado. Se um vídeo toca ou não depende dos codecs que o seu navegador aceita; MP4 (H.264) e WebM funcionam em quase todo lugar."
+      },
+      {
+        "q": "Minhas legendas estão adiantadas ou atrasadas. Qual ferramenta devo usar?",
+        "a": "Se todas as linhas estão erradas pelo mesmo valor, desloque todas com o [Sincronizar legendas](tool:subtitle-sync). Se elas começam sincronizadas e vão se afastando durante o vídeo, use o [Corretor de dessincronia](tool:subtitle-drift-fixer) com dois pontos de referência. A dessincronização causada por taxas de quadros diferentes, como 23.976 e 25 fps, é corrigida com exatidão pelo [Conversor de taxa de quadros](tool:subtitle-frame-rate-converter)."
+      },
+      {
+        "q": "Existe limite de tamanho de arquivo?",
+        "a": "Cada arquivo de legenda pode ter até {maxFile}, e uma conversão em lote pode somar até {maxBatch}. As legendas de um longa-metragem costumam ter bem menos de 1 MB, então a maioria dos arquivos fica muito abaixo do limite."
+      },
+      {
+        "q": "Funciona em celulares e tablets?",
+        "a": "Sim. As ferramentas funcionam nos navegadores móveis atuais, como Safari no iOS e Chrome no Android, com controles do tamanho do toque. Sessões longas de edição ficam mais confortáveis em uma tela maior, com teclado, onde os atalhos do editor estão disponíveis."
+      },
+      {
+        "q": "E a codificação de caracteres?",
+        "a": "Os arquivos são lidos como UTF-8 quando possível; caso contrário, a codificação antiga mais provável, como Windows-1252, Windows-1258 ou Shift_JIS, é detectada automaticamente. Letras ilegíveis como “Ã©” ou “Tiáº¿ng” indicam que o arquivo foi decodificado com a codificação errada. O [Corretor de codificação](tool:subtitle-encoding-fixer) mostra uma prévia dos candidatos prováveis e salva em UTF-8 limpo."
+      },
+      {
+        "q": "Como obtenho o meu resultado?",
+        "a": "Selecione **Baixar** para salvar o arquivo no seu dispositivo, ou **Copiar** para colocar o texto na área de transferência. Os resultados em lote são baixados em um único arquivo ZIP. Nada é guardado em um servidor, então baixe o resultado antes de fechar a aba."
+      },
+      {
+        "q": "Quais navegadores são compatíveis?",
+        "a": "Uma versão atual do Chrome, Edge, Firefox ou Safari com JavaScript ativado. Navegadores muito antigos não são compatíveis. A prévia de vídeo depende dos codecs do navegador, então um vídeo MKV ou HEVC pode não tocar, mesmo que as legendas ainda possam ser editadas."
+      }
+    ]
+  },
+  "toolsHub": {
+    "meta": {
+      "title": "Todas as ferramentas de legendas | Subtitle Studio",
+      "description": "Todas as ferramentas grátis do Subtitle Studio em um só lugar: conversores, sincronização, dessincronia, reparo, codificação, juntar, dividir, bilíngue e qualidade."
+    },
+    "h1": "Todas as ferramentas de legendas",
+    "intro": "Todas as ferramentas rodam no seu navegador e funcionam sem conta. Navegue por tarefa ou pesquise por nome ou formato.",
+    "count": "{count} ferramentas em {categories} categorias",
+    "searchLabel": "Pesquisar ferramentas",
+    "searchPlaceholder": "Por exemplo: sincronizar, SRT, codificação",
+    "jumpLabel": "Ir para uma categoria",
+    "helper": {
+      "heading": "De qual ferramenta eu preciso?",
+      "intro": "Comece pelo problema que você está vendo.",
+      "items": {
+        "offset": "Todas as linhas estão adiantadas ou atrasadas pelo mesmo valor",
+        "drift": "Sincronizadas no início, depois cada vez mais atrasadas",
+        "fps": "Taxa de quadros errada, por exemplo PAL 25 fps contra 23.976",
+        "garbled": "Letras acentuadas aparecem ilegíveis, como “Ã©” ou “Tiáº¿ng”",
+        "rejected": "Um player ou plataforma rejeita o arquivo",
+        "format": "Você precisa de um formato diferente",
+        "transcript": "Você quer só as palavras, sem marcas de tempo",
+        "fast": "As linhas passam rápido demais para ler",
+        "bilingual": "Você quer dois idiomas na tela ao mesmo tempo",
+        "batch": "Você tem uma pasta inteira de arquivos para converter"
+      }
+    }
+  },
+  "ui": {
+    "summaryTitle": "Seu arquivo em resumo",
+    "statFormat": "Formato",
+    "statCues": "Entradas",
+    "statDuration": "Duração",
+    "statIssues": "Problemas estruturais",
+    "statWarnings": "Avisos de legibilidade",
+    "statNone": "Nenhum",
+    "loaded": "{name} carregado.",
+    "parseError": "Não foi possível ler este arquivo como legendas ({message}). O reparo ou o conversor ainda podem conseguir recuperá-lo.",
+    "actionsTitle": "Próximos passos recomendados",
+    "actionsHint": "A ferramenta abre com a sua legenda já carregada. Ela fica guardada apenas nesta aba do navegador.",
+    "moreActions": "Mais coisas que você pode fazer",
+    "recommended": "Recomendado",
+    "reasonIssues": "Problemas estruturais encontrados neste arquivo: {count}.",
+    "reasonEncoding": "Alguns caracteres parecem ilegíveis, o que geralmente indica codificação errada.",
+    "reasonWarnings": "Entradas que podem ser rápidas ou longas demais para ler: {count}.",
+    "reasonFormat": "A maioria dos players e editores espera SRT.",
+    "reasonText": "Texto simples não tem tempo, então extrair ou traduzir as palavras é o passo seguinte mais comum.",
+    "reasonClean": "Nenhum problema encontrado. Escolha o que quer fazer a seguir.",
+    "handoffFailed": "Não foi possível passar o arquivo para a ferramenta automaticamente (ele pode ser grande demais, ou o armazenamento do navegador está desativado). Selecione o link de novo para abrir a ferramenta e escolha o arquivo lá.",
+    "actionConvertTo": "Converter para {format}",
+    "actionConvertToDesc": "Mude o formato sem redigitar nenhuma linha.",
+    "actionConvert": "Converter para outro formato",
+    "actionConvertDesc": "SRT, WebVTT, ASS, SBV, TTML, TXT, CSV ou JSON.",
+    "actionEdit": "Editar entradas e texto",
+    "actionEditDesc": "Altere o texto, divida ou una entradas e ajuste tempos individuais.",
+    "actionTiming": "Corrigir o tempo",
+    "actionTimingDesc": "Adiante ou atrase todas as entradas por um valor exato.",
+    "actionQuality": "Verificar a qualidade",
+    "actionQualityDesc": "Encontre entradas rápidas demais, longas demais ou sobrepostas.",
+    "actionRepair": "Reparar o arquivo",
+    "actionRepairDesc": "Corrija numeração, marcas de tempo quebradas, entradas vazias e sobreposições.",
+    "actionEncoding": "Corrigir caracteres ilegíveis",
+    "actionEncodingDesc": "Veja uma prévia das codificações prováveis e salve em UTF-8 limpo.",
+    "actionExtract": "Extrair o texto",
+    "actionExtractDesc": "Obtenha uma transcrição limpa, sem marcas de tempo nem números.",
+    "actionTranslate": "Preparar uma tradução",
+    "actionTranslateDesc": "Exporte as linhas, traduza e importe de volta com o tempo original.",
+    "actionMerge": "Juntar com outro arquivo",
+    "actionMergeDesc": "Una este arquivo a uma segunda parte ou a outro idioma.",
+    "actionPreview": "Visualizar com vídeo",
+    "actionPreviewDesc": "Assista às legendas sobre um vídeo do seu dispositivo. O vídeo não é enviado.",
+    "demoOffset": "{value} s",
+    "demoLate": "As legendas aparecem {value} s depois do diálogo.",
+    "demoEarly": "As legendas aparecem {value} s antes do diálogo.",
+    "demoInSync": "Sincronizado: cada legenda começa junto com a sua fala.",
+    "demoClamped": "Entradas mantidas em 0:00 porque, de outra forma, começariam antes do vídeo: {count}.",
+    "demoQualityOk": "Nenhum aviso de legibilidade.",
+    "demoFixed": "Corrigido: a entrada {cue} agora fica {seconds} s na tela.",
+    "demoIssueCps": "Entrada {cue}: {value} caracteres por segundo (limite {limit}).",
+    "demoIssueWpm": "Entrada {cue}: {value} palavras por minuto (limite {limit}).",
+    "demoIssueCpl": "Entrada {cue}: uma linha tem {value} caracteres (limite {limit}).",
+    "demoIssueShort": "Entrada {cue}: fica na tela por apenas {value} s.",
+    "demoIssueOther": "Entrada {cue}: {message}",
+    "demoUnavailable": "A prévia ao vivo não pôde rodar neste navegador. O exemplo acima mostra o arquivo original.",
+    "hubResults": "{count} de {total} ferramentas exibidas.",
+    "hubNone": "Nenhuma ferramenta corresponde a “{query}”. Tente um formato como SRT ou uma tarefa como sincronizar.",
+    "hubClear": "Limpar pesquisa"
+  }
+}

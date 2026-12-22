@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Corretor de dessincronia: sincronia em dois pontos",
+    "description": "Corrija legendas que vão saindo de sincronia aos poucos. Informe o horário correto de uma linha do início e de uma do fim, e cada entrada é esticada ou comprimida, no navegador."
+  },
+  "h1": "Corrigir legendas que saem de sincronia aos poucos",
+  "intro": "Quando as legendas batem no início, mas ficam cada vez mais fora do ponto no restante do vídeo, um único deslocamento não resolve. Informe o horário correto de uma linha do início e de uma do fim. Cada entrada é então esticada ou comprimida na mesma proporção, e as duas linhas caem exatamente onde deveriam.",
+  "ui": {
+    "outputFormat": "Formato de saída",
+    "outputFormatHint": "Mantenha o formato de origem ou converta enquanto reajusta o tempo.",
+    "keepFormat": "Igual ao original",
+    "secondsValue": "{value} s",
+    "defaultName": "legendas",
+    "previewTitle": "Antes e depois",
+    "colOriginal": "Início original",
+    "unchanged": "sem alteração",
+    "before": "Antes",
+    "after": "Depois",
+    "timelineCaption": "Linha do tempo de {count} entradas perto do fim, de {from} a {to}. As barras mostram os horários reais de início e fim; a tabela abaixo lista os mesmos valores.",
+    "firstLegend": "Ponto de referência do início",
+    "lastLegend": "Ponto de referência do fim",
+    "pickCue": "Escolha uma entrada",
+    "pickCueHint": "Copia o horário de início atual da entrada para o campo abaixo.",
+    "pickCueEmpty": "Escolha uma entrada…",
+    "firstOriginal": "Horário atual da linha do início",
+    "lastOriginal": "Horário atual da linha do fim",
+    "useFirst": "Usar o início da primeira entrada",
+    "useLast": "Usar o início da última entrada",
+    "firstTarget": "Horário correto da linha do início",
+    "lastTarget": "Horário correto da linha do fim",
+    "targetHint": "Quando a linha é realmente falada no seu vídeo, por exemplo 00:00:04,000 ou 0:04.",
+    "resultsTitle": "Correção",
+    "statOffset": "Deslocamento em 00:00:00",
+    "statScale": "Escala",
+    "statStart": "Mudança na primeira entrada",
+    "statEnd": "Mudança na última entrada",
+    "verifyTitle": "Pontos de referência",
+    "verifyOk": "{point}: {from} → {to}, correspondência exata",
+    "verifyOff": "{point}: {from} vira {to}, {diff} de diferença em relação ao horário correto",
+    "errorTime": "Informe os quatro horários como h:mm:ss,mmm, m:ss ou segundos.",
+    "errorEqual": "As linhas do início e do fim têm o mesmo horário atual, então não é possível calcular a correção. Escolha uma linha perto do início e outra perto do fim.",
+    "errorReversed": "O horário atual da linha do fim vem antes do da linha do início. Troque os dois pontos.",
+    "errorTargets": "O horário correto da linha do fim deve vir depois do horário correto da linha do início.",
+    "identityTitle": "Nenhuma correção ainda",
+    "identity": "Os horários corretos são iguais aos atuais, então o arquivo não muda. Informe quando cada linha é realmente falada.",
+    "warnScaleTitle": "Mudança de velocidade incomumente grande",
+    "warnScale": "A escala {scale} ({percent}) está fora de 0.9–1.1. A dessincronização real raramente passa de poucos por cento, então verifique se há um erro de digitação, como minutos informados como horas.",
+    "warnOffsetTitle": "Deslocamento muito grande",
+    "warnOffset": "O deslocamento em 00:00:00 é {offset}, mais de uma hora. Confira se os dois pontos se referem ao mesmo vídeo.",
+    "tipDistanceTitle": "Os pontos de referência estão próximos",
+    "tipDistance": "As duas linhas estão a menos de 10 minutos uma da outra. Linhas perto do início e do fim do vídeo dão um resultado mais preciso.",
+    "tipConstantTitle": "Isto parece um atraso constante",
+    "tipConstant": "A escala é praticamente 1, então todas as entradas se movem pelo mesmo valor. O Sincronizar legendas faz o mesmo com um único deslocamento.",
+    "negativeTitle": "Entradas antes de 00:00:00",
+    "negativeText": "Movidas para 00:00:00: {clamped}. Removidas porque terminariam antes de zero: {dropped}.",
+    "allBeforeZero": "Todas as entradas terminariam antes de 00:00:00. Confira os horários de referência.",
+    "loadedNext": "Agora informe os horários corretos de uma linha do início e de uma do fim."
+  },
+  "steps": [
+    { "title": "Carregue o arquivo de legenda", "body": "Solte o arquivo, cole o texto ou experimente o arquivo de exemplo. A primeira e a última entrada são preenchidas como pontos de referência." },
+    { "title": "Meça duas linhas no vídeo", "body": "Reproduza o vídeo e anote quando uma linha do início e uma do fim são realmente faladas. Linhas que começam logo depois de uma pausa são as mais fáceis de medir." },
+    { "title": "Informe os horários corretos", "body": "Digite-os nos campos **Horário correto**. O deslocamento, a escala e a mudança nas duas pontas se atualizam na hora, e os dois pontos de referência são conferidos." },
+    { "title": "Confira e baixe", "body": "Compare os horários originais e corrigidos na prévia e depois baixe no mesmo formato ou em outro." }
+  ],
+  "example": {
+    "intro": "Neste arquivo de 47 minutos, a primeira linha está 1,0 s atrasada e a última, 4,0 s atrasada. Os pontos de referência são a entrada 1 (`0:05.000` → `0:04.000`) e a entrada 10 (`46:58.000` → `46:54.000`). O resultado é uma escala de 0.998934 (−0,107 %); a entrada do meio se move 2,150 s.",
+    "inputLabel": "Entrada (entradas 1, 5 e 10)",
+    "input": "1\n00:00:05,000 --> 00:00:08,000\nWelcome to the evening pottery class.\n\n5\n00:18:03,300 --> 00:18:06,800\n<i>Từ từ thôi, đất còn ướt lắm.</i>\n\n10\n00:46:58,000 --> 00:47:02,000\nThanks for joining us tonight.",
+    "outputLabel": "Saída (os dois pontos de referência exatos)",
+    "output": "1\n00:00:04,000 --> 00:00:06,997\nWelcome to the evening pottery class.\n\n5\n00:18:01,150 --> 00:18:04,646\n<i>Từ từ thôi, đất còn ướt lắm.</i>\n\n10\n00:46:54,000 --> 00:46:57,996\nThanks for joining us tonight."
+  },
+  "sections": [
+    {
+      "heading": "Atraso fixo ou dessincronia progressiva?",
+      "body": "Meça o erro em dois lugares antes de escolher uma ferramenta.\n\n- **Atraso fixo**: as legendas estão 2 s atrasadas no início e continuam 2 s atrasadas no fim. Todas as entradas precisam do mesmo deslocamento, então use o [Sincronizar legendas](/pt/subtitle-sync/).\n- **Dessincronia progressiva**: o erro cresce com o tempo. No exemplo acima, ele é de 1,0 s em 0:05 e de 4,0 s em 46:58.\n\nCom dessincronia progressiva, nenhum deslocamento único funciona. Um deslocamento de −1 s corrige o início, mas deixa o fim 3 s atrasado. Um de −4 s corrige o fim, mas faz a primeira linha aparecer 3 s adiantada. O corretor de dessincronia encontra a reta que passa pelas duas medições:\n\n- escala = (46:54.000 − 0:04.000) ÷ (46:58.000 − 0:05.000) = 2810 ÷ 2813 = **0.998934**, ou −0,107 %\n- deslocamento = 4.000 − 5.000 × 0.998934 = **−0,995 s**\n\nCada novo horário é o horário antigo × escala + deslocamento. A entrada 1 cai em 0:04.000 e a entrada 10 em 46:54.000. Uma entrada no meio, em 18:03.300, se move −2,150 s: entre as duas correções, como deve ser."
+    },
+    {
+      "heading": "Escolhendo bons pontos de referência",
+      "body": "- **Bem separados**: use uma linha dos primeiros minutos e uma dos últimos minutos. Um erro de 0,1 s na sua medição pesa muito menos em 45 minutos do que em 5.\n- **Fáceis de ouvir**: escolha linhas que começam logo depois de um silêncio, não no meio de falas sobrepostas.\n- **Mesma versão do vídeo**: se uma cena foi removida ou adicionada entre os dois pontos, o erro dá um salto nesse ponto em vez de crescer de forma suave. Uma única reta não corrige isso. Divida o arquivo no salto com o [Dividir legendas](/pt/split-subtitles/), corrija cada parte e depois junte-as de novo com o [Juntar legendas](/pt/merge-subtitles/).\n\nDepois de corrigir, confira por amostragem uma linha do meio. Se ela continuar claramente fora, o erro não é linear e precisa ser corrigido por trechos."
+    },
+    {
+      "heading": "De onde vem a dessincronia",
+      "body": "A causa mais comum é uma diferença de taxa de quadros: legendas sincronizadas para uma versão de um vídeo, reproduzidas com outra que roda em velocidade diferente. Proporções típicas:\n\n| Legendas feitas para | O vídeo roda a | Escala | Erro após 90 minutos |\n|---|---|---|---|\n| 25 fps | 23.976 fps | 1.042708 | cerca de 3 min 51 s |\n| 25 fps | 24 fps | 1.041667 | 3 min 45 s |\n| 23.976 fps | 24 fps | 0.999001 | cerca de 5,4 s |\n\nSe a escala calculada for próxima de uma dessas, o [Conversor de taxa de quadros](/pt/subtitle-frame-rate-converter/) faz o mesmo trabalho sem que você meça nada. Uma escala que não corresponde a nenhuma proporção padrão geralmente indica uma edição diferente ou uma gravação que começou tarde. O [guia sobre dessincronia](/guides/fix-subtitle-drift/) trata desses casos passo a passo."
+    }
+  ],
+  "limitations": [
+    "A correção é uma reta. Ela não corrige um tempo que dá salto em um corte ou muda de direção no meio do caminho; corrija esses arquivos por trechos.",
+    "O resultado é tão preciso quanto as suas duas medições. Um erro de 0,2 s em um horário de referência desloca as entradas próximas a ele em cerca do mesmo valor.",
+    "As durações das entradas também mudam com a escala. Em 0.998934, uma entrada de 4 segundos fica 4 ms mais curta, o que você não vai notar; escalas bem maiores mudam o tempo de leitura de forma perceptível.",
+    "Entradas que cairiam antes de 00:00:00 passam a começar em zero, e entradas que terminariam antes de zero são removidas. As duas situações são contadas em um aviso.",
+    "Não há reprodução de vídeo nesta ferramenta. Para conferir o resultado com a imagem, continue no [Editor de legendas](/pt/subtitle-editor/)."
+  ],
+  "faq": [
+    { "q": "Como descubro os horários corretos?", "a": "Reproduza o vídeo em qualquer player que mostre o tempo atual, pause onde uma linha do início é falada e anote o horário; depois faça o mesmo com uma linha perto do fim. No VLC, você pode avançar um quadro de cada vez com a tecla E para ter mais precisão." },
+    { "q": "O que significa uma escala de 0.9989?", "a": "Todo horário é multiplicado por 0.9989 antes de o deslocamento ser somado, então quanto mais adiante no vídeo está uma entrada, mais ela se move para mais cedo: cerca de 1,1 s a cada 1000 s de vídeo. Uma escala acima de 1 move as entradas posteriores progressivamente para mais tarde." },
+    { "q": "Por que há marcas de verificação ao lado dos pontos de referência?", "a": "A ferramenta passa os seus dois horários de referência pela correção calculada e compara o resultado com os horários corretos que você informou. Uma marca de verificação significa que coincidem ao milissegundo. Se um deles difere em 1 ms, é arredondamento para milissegundos inteiros e não será visível." },
+    { "q": "Quando devo usar o Conversor de taxa de quadros em vez disto?", "a": "Quando você sabe as duas taxas de quadros, por exemplo legendas de uma versão de 25 fps e um vídeo de 23.976 fps. O conversor aplica a proporção exata e não exige medição. Use o corretor de dessincronia quando a causa é desconhecida ou a proporção não é padrão." },
+    { "q": "Por que recebo um aviso para escalas fora de 0.9–1.1?", "a": "A maior diferença comum de taxa de quadros muda o tempo em cerca de 4,3 %. Uma escala com 10 % de diferença ou mais quase sempre vem de um erro de digitação, como `1:02:00` informado no lugar de `0:01:02`, ou de uma entrada de referência de outra parte do vídeo." },
+    { "q": "Posso corrigir um arquivo que sai de sincronia e também tem um corte no meio?", "a": "Sim, por partes. Divida o arquivo no corte com o [Dividir legendas](/pt/split-subtitles/), passe cada parte pelo corretor de dessincronia com os seus próprios pontos de referência e depois combine-as com o [Juntar legendas](/pt/merge-subtitles/) na mesma linha do tempo." }
+  ]
+}

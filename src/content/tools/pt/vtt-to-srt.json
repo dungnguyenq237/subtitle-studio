@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "Converter VTT para SRT: WebVTT para SubRip online",
+    "description": "Converta legendas WebVTT para SRT. Remove configurações de entrada e blocos NOTE, renumera as entradas e pode transformar tags de voz em nomes. Privado, no navegador."
+  },
+  "h1": "Converter WebVTT (VTT) para SRT",
+  "intro": "Transforme um arquivo de legendas `.vtt` em um arquivo SubRip `.srt` para editores de vídeo, players e formulários de envio que só aceitam SRT. As entradas são renumeradas e tudo o que o SRT não comporta é listado antes do download.",
+  "ui": {
+    "options": "Opções",
+    "voicePrefix": "Transformar tags de voz em nomes de falantes",
+    "voicePrefixHint": "Escreve <v Mai> como \"Mai: \" no início da entrada. Sem isso, os nomes das vozes são descartados, porque o SRT não tem campo de voz.",
+    "stripFormatting": "Remover itálico, negrito e sublinhado",
+    "stripFormattingHint": "Deixe desativado para manter <i>, <b> e <u>, que a maioria dos players exibe.",
+    "lineEnding": "Quebras de linha",
+    "lineEndingHint": "Use Windows (CRLF) só para players de hardware antigos ou programas que exijam.",
+    "lineEndingLf": "Padrão (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Antes e depois",
+    "previewNote": "As primeiras linhas do seu arquivo WebVTT ao lado das primeiras linhas do resultado em SRT.",
+    "wrongFormatTitle": "Este não é um arquivo WebVTT",
+    "wrongFormat": "O texto parece ser {detected}, não {expected}. Ele foi convertido para SRT mesmo assim, então confira o resultado com atenção.",
+    "suggestTool": "Uma opção mais adequada para este arquivo:",
+    "defaultFilename": "legendas",
+    "sampleName": "soldering-workshop.vtt",
+    "sample": "WEBVTT - Workshop recording\n\nNOTE Recorded at the maker space, rough cut 2\n\nintro\n00:00:00.500 --> 00:00:03.000\n<v Mai>Today we're soldering a simple LED badge.\n\nstep-1\n00:00:03.400 --> 00:00:06.800 align:start position:10%\n<v Jonas>First, check that the iron tip is <i>clean and shiny</i>.\n\nstep-2\n00:00:07.200 --> 00:00:10.500 line:0\n<v Mai>Hold each joint for about two seconds,\nthen let it cool on its own.\n\n00:00:11.000 --> 00:00:13.750\n<b>Safety glasses on</b> before you trim the leads.\nĐeo kính bảo hộ trước khi cắt chân linh kiện.\n"
+  },
+  "steps": [
+    { "title": "Carregue o arquivo WebVTT", "body": "Solte um arquivo `.vtt`, escolha um no seu dispositivo ou cole o texto das legendas. Arquivos exportados do YouTube, Zoom, Vimeo e de players HTML5 funcionam." },
+    { "title": "Escolha como os falantes são tratados", "body": "Se as legendas usam tags de voz como `<v Mai>`, deixe **Transformar tags de voz em nomes de falantes** ativado para escrevê-las como `Mai: ` no texto. Caso contrário, os nomes são descartados." },
+    { "title": "Revise o que o SRT não consegue manter", "body": "Configurações de entrada, comentários NOTE, blocos STYLE e identificadores de texto não têm lugar no SRT. Eles são listados acima do resultado, com o número de entradas afetadas." },
+    { "title": "Baixe o arquivo .srt", "body": "As entradas são numeradas a partir de 1 e os tempos usam o separador de vírgula que o SRT exige. Escolha quebras de linha do Windows só se um player antigo insistir." }
+  ],
+  "example": {
+    "intro": "O cabeçalho, o bloco NOTE e as configurações de entrada desaparecem, os identificadores de texto viram números de sequência e `.` vira `,` nas marcas de tempo. Com os nomes de falantes ativados, a tag de voz vira um prefixo.",
+    "inputLabel": "Entrada WebVTT",
+    "input": "WEBVTT\n\nNOTE Recorded at the maker space\n\nintro\n00:00:00.500 --> 00:00:03.000\n<v Mai>Today we're soldering an LED badge.\n\nstep-1\n00:00:03.400 --> 00:00:06.800 align:start\n<v Jonas>Check that the tip is <i>clean</i>.",
+    "outputLabel": "Saída SRT",
+    "output": "1\n00:00:00,500 --> 00:00:03,000\nMai: Today we're soldering an LED badge.\n\n2\n00:00:03,400 --> 00:00:06,800\nJonas: Check that the tip is <i>clean</i>."
+  },
+  "sections": [
+    {
+      "heading": "O que é mantido e o que se perde",
+      "body": "O WebVTT consegue descrever muito mais que o SRT, então este é o sentido em que informações podem desaparecer. O conversor mantém:\n\n- **O tempo**, até o milissegundo.\n- **As quebras de linha** dentro de cada entrada.\n- **Itálico, negrito e sublinhado** (`<i>`, `<b>`, `<u>`), amplamente compatíveis nos players de SRT.\n\nEle não consegue levar adiante:\n\n- **Configurações de entrada** como `align:start`, `line:0` ou `position:10%`. O SRT não tem sintaxe de posicionamento, então toda entrada volta à posição padrão do player.\n- **Blocos NOTE, STYLE e REGION.** Comentários e CSS são removidos.\n- **Classes e texto ruby** como `<c.yellow>` ou `<ruby>`. O texto fica; a marcação sai.\n- **Identificadores de texto** como `intro` ou `step-1`. O SRT precisa de números simples, então as entradas são renumeradas 1, 2, 3…\n\nCada um desses itens é informado com uma contagem antes do download, para você saber exatamente o que mudou."
+    },
+    {
+      "heading": "Vozes de falantes no SRT",
+      "body": "O WebVTT indica quem está falando com tags de voz: `<v Jonas>Check the tip.` Os players podem estilizar cada voz de forma diferente, e os leitores de tela podem anunciá-las. O SRT não tem esse campo.\n\nCom **Transformar tags de voz em nomes de falantes** ativado, o nome é escrito no texto como `Jonas: Check the tip.`, a convenção usual para legendas SRT voltadas a espectadores surdos ou com deficiência auditiva. Desative para legendas de tradução em que os nomes dos falantes só atrapalhariam; os nomes são então descartados e informados como perdidos."
+    },
+    {
+      "heading": "Quando você precisa de SRT em vez de WebVTT",
+      "body": "O WebVTT é o formato da web, mas boa parte do mundo do vídeo ainda espera o SubRip:\n\n- **Editores de vídeo.** Muitos aplicativos de edição importam legendas SRT de forma mais confiável que WebVTT. Veja os guias para [Premiere Pro](/guides/import-subtitles-into-premiere-pro/) e [CapCut](/guides/import-subtitles-into-capcut/).\n- **TVs e players de hardware** que leem legendas de um pen drive USB geralmente reconhecem apenas `.srt` ao lado do arquivo de vídeo.\n- **Programas de desktop mais antigos** e alguns bancos de legendas aceitam só SRT.\n\nSe você baixou legendas geradas automaticamente e só precisa das palavras, o [conversor de VTT para TXT](/pt/vtt-to-txt/) é mais adequado: ele também remove as linhas repetidas típicas das legendas em rolagem."
+    }
+  ],
+  "limitations": [
+    "Posicionamento, regiões, estilos CSS e comentários NOTE não podem ser representados em SRT e são removidos (cada um é informado).",
+    "Legendas automáticas em rolagem mantêm suas linhas sobrepostas e repetidas; limpe-as na [ferramenta de reparo de legendas](/pt/subtitle-repair/) ou no editor.",
+    "Um arquivo por vez, até 10 MB. Use o [conversor em lote](/pt/batch-subtitle-converter/) para pastas de arquivos.",
+    "Exige um navegador atual com JavaScript ativado."
+  ],
+  "faq": [
+    { "q": "O arquivo é enviado a um servidor?", "a": "Não. A conversão acontece inteiramente no seu navegador. O texto das legendas nunca sai do seu dispositivo." },
+    { "q": "Por que os nomes das minhas entradas foram trocados por números?", "a": "O SRT exige um número de sequência antes de cada entrada, contando a partir de 1. Identificadores do WebVTT como `intro` não são válidos nele, então as entradas são renumeradas em ordem de tempo." },
+    { "q": "Para onde foram as posições das legendas?", "a": "O SRT não tem um jeito padrão de posicionar legendas, então configurações de entrada do WebVTT, como `line:0`, são removidas e listadas nos avisos. Os players mostram as entradas na posição padrão, geralmente embaixo, ao centro." },
+    { "q": "O itálico sobrevive à conversão?", "a": "Sim. `<i>`, `<b>` e `<u>` são mantidos, a menos que você marque a opção de removê-los. Outras tags do WebVTT, como classes, são removidas e o texto dentro delas é mantido." },
+    { "q": "Meu arquivo VTT tem BOM ou quebras de linha do Windows. Isso é um problema?", "a": "Não. Marcas de ordem de bytes (BOM) e quebras de linha CRLF são tratadas automaticamente na leitura do arquivo." },
+    { "q": "Posso converter o SRT de volta para VTT depois?", "a": "Sim, com o [conversor de SRT para VTT](/pt/srt-to-vtt/). O que foi removido nesta conversão, como as configurações de entrada, não volta." }
+  ]
+}

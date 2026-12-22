@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "Converter SRT para SBV: SubRip para SubViewer do YouTube",
+    "description": "Converta legendas SRT para o formato SBV usado pelo YouTube Studio. Remove números de entrada e tags e escreve intervalos de tempo SBV. Privado, no navegador."
+  },
+  "h1": "Converter SRT para SBV",
+  "intro": "Transforme um arquivo SubRip `.srt` em um arquivo SubViewer `.sbv`, o formato simples de legenda que o YouTube Studio lê e grava. Os números de entrada e as tags de formatação são removidos porque o SBV não as comporta.",
+  "ui": {
+    "options": "Opções",
+    "lineEnding": "Quebras de linha",
+    "lineEndingHint": "As quebras de linha padrão funcionam no YouTube. Use Windows (CRLF) só se outra ferramenta exigir.",
+    "lineEndingLf": "Padrão (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Antes e depois",
+    "previewNote": "As primeiras linhas do seu arquivo SRT ao lado das primeiras linhas do resultado em SBV.",
+    "wrongFormatTitle": "Este não é um arquivo SRT",
+    "wrongFormat": "O texto parece ser {detected}, não {expected}. Ele foi convertido para SBV mesmo assim, então confira o resultado.",
+    "suggestTool": "Uma opção mais adequada para este arquivo:",
+    "defaultFilename": "legendas",
+    "sampleName": "bike-repair-tip.srt",
+    "sample": "1\n00:00:00,000 --> 00:00:02,800\nQuick tip before we start.\n\n2\n00:00:03,100 --> 00:00:06,450\nIf the chain slips, check the <i>rear derailleur</i>\nbefore buying new parts.\n\n3\n00:00:06,900 --> 00:00:10,200\nA quarter turn on the barrel adjuster\nis often all it needs.\n\n4\n00:00:10,600 --> 00:00:13,900\n<b>Mẹo nhỏ:</b> vặn nhẹ từng chút một.\n"
+  },
+  "steps": [
+    { "title": "Adicione o arquivo SRT", "body": "Solte o arquivo `.srt`, escolha-o ou cole o texto SRT." },
+    { "title": "Revise os avisos", "body": "Itálico, negrito e outras tags não podem ser armazenados no SBV. Se o seu arquivo as usa, um aviso lista quantas entradas são afetadas." },
+    { "title": "Confira a prévia", "body": "Cada entrada agora começa com uma única linha de tempo `início,fim`, sem número." },
+    { "title": "Baixe e envie", "body": "Salve o arquivo `.sbv` e envie-o no YouTube Studio, em Legendas, escolhendo a opção de enviar um arquivo com tempo." }
+  ],
+  "example": {
+    "intro": "A linha do número de sequência desaparece, os tempos de início e fim são unidos por vírgula, com horas de um dígito e um ponto antes dos milissegundos, e as tags são removidas.",
+    "inputLabel": "Entrada SRT",
+    "input": "1\n00:00:00,000 --> 00:00:02,800\nQuick tip before we start.\n\n2\n00:00:03,100 --> 00:00:06,450\nIf the chain slips, check the <i>rear derailleur</i>\nbefore buying new parts.",
+    "outputLabel": "Saída SBV",
+    "output": "0:00:00.000,0:00:02.800\nQuick tip before we start.\n\n0:00:03.100,0:00:06.450\nIf the chain slips, check the rear derailleur\nbefore buying new parts."
+  },
+  "sections": [
+    {
+      "heading": "Você realmente precisa de SBV?",
+      "body": "O YouTube Studio aceita SRT, WebVTT e vários outros formatos diretamente, então, para um envio simples, muitas vezes dá para pular esta conversão. O SBV ainda é útil quando:\n\n- Um fluxo de trabalho ou colega espera o mesmo formato que o YouTube exporta, para comparar ou juntar arquivos linha a linha.\n- Você usa uma ferramenta feita em torno das exportações SBV do YouTube.\n- Você quer legendas sem nenhuma marcação, porque o YouTube exibe tags de formatação de modo inconsistente.\n\nO guia [adicionar legendas no YouTube](/guides/add-subtitles-to-youtube/) compara as opções de envio."
+    },
+    {
+      "heading": "O que muda na conversão",
+      "body": "- **Os números das entradas são removidos.** O SBV identifica legendas apenas pela posição e pelo tempo.\n- **As linhas de tempo são reescritas.** `00:00:03,100 --> 00:00:06,450` vira `0:00:03.100,0:00:06.450`. A precisão de milissegundos é mantida.\n- **A formatação é removida.** O SBV não tem tags, então `<i>`, `<b>`, `<u>` e `<font>` são retiradas e o texto delas é mantido. Códigos de posicionamento como `{\\an8}` também são removidos.\n- **As quebras de linha dentro de uma entrada ficam.** O YouTube as exibe como linhas de legenda separadas.\n\nAs entradas são escritas em ordem de tempo. Se o seu arquivo SRT tinha entradas fora de ordem, a saída é ordenada."
+    },
+    {
+      "heading": "Antes de enviar ao YouTube",
+      "body": "A exibição de legendas do YouTube tem limites próprios. Algumas verificações poupam uma rodada de correções:\n\n- Mantenha as linhas curtas; cerca de 42 caracteres por linha se lê bem em celulares.\n- Evite mais de duas linhas por legenda.\n- Garanta que nenhuma legenda dure menos de cerca de um segundo.\n\nO [verificador de qualidade de legendas](/pt/subtitle-quality-checker/) sinaliza linhas longas, velocidades de leitura altas e legendas sobrepostas antes do envio."
+    }
+  ],
+  "limitations": [
+    "Itálico, negrito, sublinhado, cores e posicionamento são removidos porque o SBV não consegue armazená-los; um aviso mostra quantas entradas foram afetadas.",
+    "Vozes de falantes e identificadores não são representados; rótulos de falantes escritos no texto são mantidos.",
+    "Um arquivo por vez, até 10 MB, em um navegador atual com JavaScript ativado."
+  ],
+  "faq": [
+    { "q": "Meu arquivo é enviado para ser convertido?", "a": "Não. O arquivo SBV é criado no seu navegador. Nada é enviado a este site nem ao YouTube até que você mesmo o envie." },
+    { "q": "Por que o meu itálico desapareceu?", "a": "O SBV é texto simples e não tem como marcar itálico. As palavras são mantidas; as tags são removidas e informadas." },
+    { "q": "Posso enviar SRT ao YouTube em vez disso?", "a": "Sim. O YouTube Studio aceita SRT diretamente. Converta para SBV apenas se o seu fluxo de trabalho precisar especificamente do formato SBV." },
+    { "q": "Vídeos longos, de mais de uma hora, funcionam?", "a": "Sim. O SBV escreve as horas com um único dígito, o que cobre vídeos de até dez horas." },
+    { "q": "Como converto um arquivo SBV de volta para SRT?", "a": "Use o [conversor de SBV para SRT](/pt/sbv-to-srt/)." }
+  ]
+}
