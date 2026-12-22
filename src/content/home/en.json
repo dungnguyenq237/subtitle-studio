@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "Subtitle Studio – Free Online Subtitle Editor & Converter",
+    "description": "Edit, convert, sync and repair SRT, VTT, ASS, SBV and TTML subtitles free in your browser. Files are processed locally: no upload, no account, no watermark."
+  },
+  "hero": {
+    "eyebrow": "Your private subtitle finishing room",
+    "h1": "Edit, convert and sync subtitles.",
+    "lead": "Free subtitle tools that work directly in your browser.",
+    "formatsLabel": "Supported formats",
+    "dropTitle": "Drop a subtitle file to see what it needs",
+    "workspaceLabel": "Check a subtitle file",
+    "noscript": "The file checker needs JavaScript. Every tool is listed below; each tool page explains what it does and how to use it."
+  },
+  "retention": {
+    "label": "Your tools"
+  },
+  "popular": {
+    "heading": "Popular tools",
+    "intro": "The tools people reach for most: format conversion, timing fixes, repair and the full editor.",
+    "all": "See all tools"
+  },
+  "categories": {
+    "heading": "Tools by task",
+    "intro": "Six groups, one for each stage of finishing a subtitle file."
+  },
+  "demo": {
+    "heading": "Try it on a short example",
+    "intro": "These four subtitles arrive 1.5 seconds after the dialogue, and one of them flashes past too quickly. Shift the timing, switch the output format and fix the fast line. Everything below is computed live by the same engine the tools use.",
+    "cues": [
+      "Lights down. Monitors on.",
+      "Every line should land with the voice.",
+      "This one flashes past before anyone\ncan finish reading it.",
+      "Checked, fixed and ready to export."
+    ],
+    "timingTitle": "1. Timing",
+    "offsetLabel": "Timing offset",
+    "offsetHint": "Drag the slider or use the arrow keys. Negative values show subtitles earlier.",
+    "earlier": "Earlier by {value} s",
+    "later": "Later by {value} s",
+    "reset": "Reset offset",
+    "trackDialogue": "Dialogue",
+    "trackSubtitles": "Subtitles",
+    "formatTitle": "2. Format",
+    "formatLabel": "Output format",
+    "qualityTitle": "3. Quality",
+    "fixLabel": "Fix reading speed",
+    "fixHint": "Keeps the fast line on screen long enough to read, without overlapping the next one.",
+    "outputLabel": "Live output",
+    "staticCaption": "Sample subtitle file (SRT)"
+  },
+  "why": {
+    "heading": "Why Subtitle Studio",
+    "intro": "Plain facts about how the tools work.",
+    "items": {
+      "browser": { "title": "Runs in your browser", "body": "Converting, syncing and repairing happen on your device. There is nothing to install." },
+      "local": { "title": "Your files stay local", "body": "Subtitle text is processed in this tab and is not uploaded. Closing the tab clears it." },
+      "account": { "title": "No account needed", "body": "Every core tool works without signing up, and nothing is watermarked." },
+      "formats": { "title": "The common formats", "body": "SRT, WebVTT, ASS/SSA, SBV, TTML/DFXP and plain text, with a warning before a conversion drops styling." },
+      "accessible": { "title": "Accessible controls", "body": "Keyboard operable, visible focus, labelled for screen readers, light and dark themes, reduced motion respected." },
+      "free": { "title": "Free core tools", "body": "Converting, syncing, repairing and checking subtitles costs nothing." },
+      "open": { "title": "Open source", "body": "The code is public, so you can check exactly how your files are handled.", "link": "View the source on GitHub" }
+    }
+  },
+  "guides": {
+    "heading": "Guides",
+    "intro": "Step-by-step help for the problems that come up most.",
+    "all": "All guides"
+  },
+  "faq": {
+    "heading": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Are my subtitle files uploaded?",
+        "a": "No. Files are read and processed by JavaScript inside your browser tab, and their content is not sent to a server. As with any website, the host receives standard connection logs when you open a page, but never your subtitles. Read [how files are handled](page:privacy)."
+      },
+      {
+        "q": "Which subtitle formats are supported?",
+        "a": "SubRip (SRT), WebVTT (VTT), Advanced SubStation Alpha (ASS/SSA), YouTube SBV, TTML/DFXP and plain text. The [Subtitle Converter](tool:subtitle-converter) can also export CSV and JSON. Formats differ in what they can store: converting ASS to SRT, for example, drops styling and positioning, and the tools tell you before that happens."
+      },
+      {
+        "q": "Do I need to upload my video?",
+        "a": "No. The [Subtitle Editor](tool:subtitle-editor) plays a video file from your device inside the browser so you can check timing against the picture. The video is never uploaded. Whether a video plays depends on the codecs your browser supports; MP4 (H.264) and WebM work almost everywhere."
+      },
+      {
+        "q": "My subtitles are early or late. Which tool should I use?",
+        "a": "If every line is off by the same amount, shift them all with [Subtitle Sync](tool:subtitle-sync). If they start in sync and drift further apart as the video plays, use the [Drift Fixer](tool:subtitle-drift-fixer) with two reference points. Drift caused by a frame-rate mismatch, such as 23.976 vs 25 fps, is corrected exactly by the [Frame Rate Converter](tool:subtitle-frame-rate-converter)."
+      },
+      {
+        "q": "Is there a file size limit?",
+        "a": "Each subtitle file can be up to {maxFile}, and a batch conversion can total up to {maxBatch}. Subtitles for a feature film are usually well under 1 MB, so most files are far below the limit."
+      },
+      {
+        "q": "Does it work on phones and tablets?",
+        "a": "Yes. The tools work in current mobile browsers such as Safari on iOS and Chrome on Android, with touch-sized controls. Long editing sessions are more comfortable on a larger screen with a keyboard, where the editor's shortcuts are available."
+      },
+      {
+        "q": "What about character encoding?",
+        "a": "Files are read as UTF-8 when possible; otherwise the most likely legacy encoding, such as Windows-1252, Windows-1258 or Shift_JIS, is detected automatically. Garbled letters like “Ã©” or “Tiáº¿ng” mean a file was decoded with the wrong encoding. The [Encoding Fixer](tool:subtitle-encoding-fixer) previews the likely candidates and saves clean UTF-8."
+      },
+      {
+        "q": "How do I get my result?",
+        "a": "Select **Download** to save the file to your device, or **Copy** to put the text on your clipboard. Batch results download as a single ZIP file. Nothing is stored on a server, so download your result before you close the tab."
+      },
+      {
+        "q": "Which browsers are supported?",
+        "a": "A current version of Chrome, Edge, Firefox or Safari with JavaScript turned on. Very old browsers are not supported. Video preview depends on your browser's codecs, so a file such as MKV or HEVC video may not play even though its subtitles can still be edited."
+      }
+    ]
+  },
+  "toolsHub": {
+    "meta": {
+      "title": "All Subtitle Tools: Convert, Sync & Repair | Subtitle Studio",
+      "description": "Every free Subtitle Studio tool in one place: converters, sync and drift fixers, repair, encoding, merge, split, bilingual and quality checks, in your browser."
+    },
+    "h1": "All subtitle tools",
+    "intro": "Every tool runs in your browser and works without an account. Browse by task, or search by name or format.",
+    "count": "{count} tools in {categories} categories",
+    "searchLabel": "Search tools",
+    "searchPlaceholder": "For example: sync, SRT, encoding",
+    "jumpLabel": "Jump to a category",
+    "helper": {
+      "heading": "Which tool do I need?",
+      "intro": "Start from the problem you see.",
+      "items": {
+        "offset": "Every line is early or late by the same amount",
+        "drift": "In sync at the start, then later and later",
+        "fps": "Wrong frame rate, for example PAL 25 fps vs 23.976",
+        "garbled": "Accented letters look garbled, like “Ã©” or “Tiáº¿ng”",
+        "rejected": "A player or platform rejects the file",
+        "format": "You need a different format",
+        "transcript": "You only want the words, without timestamps",
+        "fast": "Lines flash by too fast to read",
+        "bilingual": "You want two languages on screen at once",
+        "batch": "You have a whole folder of files to convert"
+      }
+    }
+  },
+  "ui": {
+    "summaryTitle": "Your file at a glance",
+    "statFormat": "Format",
+    "statCues": "Cues",
+    "statDuration": "Duration",
+    "statIssues": "Structural issues",
+    "statWarnings": "Readability warnings",
+    "statNone": "None",
+    "loaded": "Loaded {name}.",
+    "parseError": "This file could not be read as subtitles ({message}). Repair or the converter may still be able to recover it.",
+    "actionsTitle": "Recommended next steps",
+    "actionsHint": "The tool opens with your subtitle already loaded. It is kept only in this browser tab.",
+    "moreActions": "More things you can do",
+    "recommended": "Recommended",
+    "reasonIssues": "Structural issues found in this file: {count}.",
+    "reasonEncoding": "Some characters look garbled, which usually means the wrong encoding.",
+    "reasonWarnings": "Cues that may be too fast or too long to read: {count}.",
+    "reasonFormat": "Most players and editors expect SRT.",
+    "reasonText": "Plain text has no timing, so extracting or translating the words is the usual next step.",
+    "reasonClean": "No problems found. Pick what you want to do next.",
+    "handoffFailed": "Your file could not be passed to the tool automatically (it may be too large, or browser storage is off). Select the link again to open the tool, then choose the file there.",
+    "actionConvertTo": "Convert to {format}",
+    "actionConvertToDesc": "Change the format without retyping a line.",
+    "actionConvert": "Convert to another format",
+    "actionConvertDesc": "SRT, WebVTT, ASS, SBV, TTML, TXT, CSV or JSON.",
+    "actionEdit": "Edit cues and text",
+    "actionEditDesc": "Change wording, split or join cues and adjust single timings.",
+    "actionTiming": "Fix timing",
+    "actionTimingDesc": "Shift every cue earlier or later by an exact amount.",
+    "actionQuality": "Check quality",
+    "actionQualityDesc": "Find cues that are too fast, too long or overlapping.",
+    "actionRepair": "Repair the file",
+    "actionRepairDesc": "Fix numbering, broken timestamps, empty cues and overlaps.",
+    "actionEncoding": "Fix garbled characters",
+    "actionEncodingDesc": "Preview the likely encodings and save clean UTF-8.",
+    "actionExtract": "Extract the text",
+    "actionExtractDesc": "Get a clean transcript without timestamps or numbers.",
+    "actionTranslate": "Prepare a translation",
+    "actionTranslateDesc": "Export the lines, translate them, then import them back with the original timing.",
+    "actionMerge": "Merge with another file",
+    "actionMergeDesc": "Join this file with a second part or another language.",
+    "actionPreview": "Preview with video",
+    "actionPreviewDesc": "Watch the subtitles over a video from your device. The video is not uploaded.",
+    "demoOffset": "{value} s",
+    "demoLate": "The subtitles appear {value} s after the dialogue.",
+    "demoEarly": "The subtitles appear {value} s before the dialogue.",
+    "demoInSync": "In sync: every subtitle starts with its line of dialogue.",
+    "demoClamped": "Cues held at 0:00 because they would otherwise start before the video: {count}.",
+    "demoQualityOk": "No readability warnings.",
+    "demoFixed": "Fixed: cue {cue} now stays on screen for {seconds} s.",
+    "demoIssueCps": "Cue {cue}: {value} characters per second (limit {limit}).",
+    "demoIssueWpm": "Cue {cue}: {value} words per minute (limit {limit}).",
+    "demoIssueCpl": "Cue {cue}: a line has {value} characters (limit {limit}).",
+    "demoIssueShort": "Cue {cue}: on screen for only {value} s.",
+    "demoIssueOther": "Cue {cue}: {message}",
+    "demoUnavailable": "The live preview could not run in this browser. The sample above shows the original file.",
+    "hubResults": "{count} of {total} tools shown.",
+    "hubNone": "No tools match “{query}”. Try a format such as SRT or a task such as sync.",
+    "hubClear": "Clear search"
+  }
+}
