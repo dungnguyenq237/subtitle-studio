@@ -1,0 +1,13 @@
+1
+01:00:02,000 --> 01:00:04,600
+Set the tripod at eye level.
+
+2
+01:00:05,000 --> 01:00:07,800
+Lock focus on the subject,
+not the background.
+
+3
+01:00:08,200 --> 01:00:10,500
+Then record ten seconds
+of room tone.

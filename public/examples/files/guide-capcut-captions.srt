@@ -1,0 +1,15 @@
+1
+00:00:00,300 --> 00:00:01,800
+3 ways to store herbs
+
+2
+00:00:02,000 --> 00:00:03,900
+1. Stems in a jar of water
+
+3
+00:00:04,100 --> 00:00:06,000
+2. Wrapped in a damp towel
+
+4
+00:00:06,200 --> 00:00:08,200
+3. Chopped and frozen in oil

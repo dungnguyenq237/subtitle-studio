@@ -1,0 +1,15 @@
+1
+00:00:01,000 --> 00:00:03,500
+Centre the clay <i>before</i> you add water.
+
+2
+00:00:01,000 --> 00:00:03,500
+KILN: 1200°C
+
+3
+00:00:04,000 --> 00:00:06,000
+<b>Slow</b> the wheel down now.
+
+4
+00:00:06,500 --> 00:00:09,000
+♪ Spin and shape ♪

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:tts="http://www.w3.org/ns/ttml#styling" xml:lang="en">
+  <head>
+    <layout>
+      <region xml:id="bottom" tts:origin="10% 80%" tts:extent="80% 15%" tts:textAlign="center"/>
+      <region xml:id="top" tts:origin="10% 5%" tts:extent="80% 15%" tts:textAlign="center"/>
+    </layout>
+  </head>
+  <body>
+    <div>
+      <p begin="00:00:01.000" end="00:00:03.500" region="bottom">Pack light for the night train.</p>
+      <p begin="00:00:04.000" end="00:00:06.250" region="top"><span tts:fontStyle="italic">Next stop: Huế.</span></p>
+    </div>
+  </body>
+</tt>

@@ -1,0 +1,36 @@
+Subtitle Studio sample: the first lines of six subtitle formats.
+Each block is separated by a line of dashes. Copy one block into its own file to experiment.
+
+---------- A ----------
+WEBVTT
+
+00:00:01.000 --> 00:00:03.000
+The ferry leaves at noon.
+
+---------- B ----------
+1
+00:00:01,000 --> 00:00:03,000
+The ferry leaves at noon.
+
+---------- C ----------
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:03.00,Default,,0,0,0,,The ferry leaves at noon.
+
+---------- D ----------
+0:00:01.000,0:00:03.000
+The ferry leaves at noon.
+
+---------- E ----------
+<?xml version="1.0" encoding="UTF-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xml:lang="en">
+  <body><div>
+    <p begin="00:00:01.000" end="00:00:03.000">The ferry leaves at noon.</p>
+  </div></body>
+</tt>
+
+---------- F ----------
+{24}{72}The ferry leaves at noon.
+
+Answers: A = WebVTT, B = SubRip (SRT), C = ASS/SSA events,
+D = YouTube SBV, E = TTML/DFXP, F = MicroDVD (frame-based; not read by Subtitle Studio).
