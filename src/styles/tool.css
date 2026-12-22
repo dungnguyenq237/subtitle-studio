@@ -17,3 +17,7 @@
 .stat__label { display: block; font-size: var(--text-xs); color: var(--text-2); font-weight: 600; }
 .stat__value { display: block; font-size: var(--text-lg); font-weight: 680; font-variant-numeric: tabular-nums; margin-top: 0.15rem; overflow-wrap: anywhere; }
 @media (max-width: 39.99rem) { .tool-hero { flex-direction: column; } }
+
+/* Grid items default to min-width:auto; wide code samples must scroll inside, not widen the page. */
+.tool-content > *, .workspace > *, .workspace__grid > *, .before-after > *, .steps > li, .card-grid > * { min-width: 0; }
+.steps li { overflow-wrap: anywhere; }

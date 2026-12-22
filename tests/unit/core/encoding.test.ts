@@ -93,3 +93,13 @@ describe('fixMojibake', () => {
     }
   });
 });
+
+describe('candidate ranking for double-encoded UTF-8', () => {
+  it('ranks valid UTF-8 first instead of a legacy code page that yields different garbage', async () => {
+    const { candidateDecodings, fixMojibake } = await import('../../../src/core');
+    const garbled = new TextDecoder('windows-1252').decode(new TextEncoder().encode('Chào buổi sáng, mẹ ơi!\nTiếng Việt'));
+    const top = candidateDecodings(new TextEncoder().encode(garbled))[0];
+    expect(top.encoding).toBe('utf-8');
+    expect(fixMojibake(top.text).text).toContain('Tiếng Việt');
+  });
+});

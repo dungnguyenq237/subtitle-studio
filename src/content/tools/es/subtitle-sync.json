@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "title": "Sincronizar subtítulos: adelanta o retrasa SRT y VTT",
+    "description": "Adelanta o retrasa los subtítulos una cantidad exacta, al milisegundo. Calcula el desfase con dos tiempos, elige un rango de entradas y revisa antes de bajar."
+  },
+  "h1": "Adelanta o retrasa el tiempo de los subtítulos",
+  "intro": "Corrige subtítulos que van siempre adelantados o atrasados moviendo todas las entradas la misma cantidad. Escribe un desfase, ajústalo por pasos o deja que la calculadora lo obtenga a partir de una frase que oigas. Ves el resultado antes de descargarlo.",
+  "ui": {
+    "outputFormat": "Formato de salida",
+    "outputFormatHint": "Conserva el formato original o conviértelo mientras reajustas los tiempos.",
+    "keepFormat": "Igual que el original",
+    "secondsValue": "{value} s",
+    "defaultName": "subtitles",
+    "previewTitle": "Antes y después",
+    "colOriginal": "Inicio original",
+    "unchanged": "sin cambios",
+    "before": "Antes",
+    "after": "Después",
+    "timelineCaption": "Línea de tiempo de {count} entradas, de {from} a {to}. Las barras muestran los tiempos reales de inicio y fin; la tabla de abajo lista los mismos valores.",
+    "offsetLegend": "Desplazamiento",
+    "offsetLabel": "Desfase",
+    "offsetHint": "Segundos como 2.5 o -1.25, o una marca de tiempo como -00:00:02.500. Un valor negativo adelanta.",
+    "earlierBy": "Adelantar {step} s",
+    "laterBy": "Retrasar {step} s",
+    "stepLegend": "Tamaño del paso",
+    "step100": "0.1 s",
+    "step500": "0.5 s",
+    "step1000": "1 s",
+    "noShift": "Aún no hay desplazamiento. Introduce un desfase o usa los botones Adelantar y Retrasar.",
+    "noShiftShort": "Sin desplazamiento",
+    "shiftLater": "Los subtítulos aparecerán {value} más tarde.",
+    "shiftEarlier": "Los subtítulos aparecerán {value} antes.",
+    "offsetInvalid": "Introduce el desfase en segundos (2.5 o -1.25) o como marca de tiempo (-00:00:02.500), hasta 24 horas.",
+    "offsetTooLarge": "La diferencia es de más de 24 horas. Revisa los dos tiempos.",
+    "calcTitle": "Calcula el desfase con dos tiempos",
+    "calcIntro": "Pausa el vídeo en una frase que se oiga con claridad. Anota cuándo aparece ahora su subtítulo y cuándo se dice realmente la frase.",
+    "calcCurrent": "El subtítulo aparece en",
+    "calcCurrentHint": "Por ejemplo 00:12:41,300 o 12:41.3",
+    "calcCorrect": "La frase se dice en",
+    "calcCorrectHint": "Por ejemplo 00:12:43,800",
+    "calcEmpty": "Introduce los dos tiempos para calcular el desfase.",
+    "calcInvalid": "Uno de los tiempos no es válido. Usa h:mm:ss,mmm, m:ss o segundos.",
+    "calcNone": "Los dos tiempos son iguales, así que no hace falta desplazar nada.",
+    "calcLater": "Desfase {signed}: los subtítulos deben aparecer {value} más tarde.",
+    "calcEarlier": "Desfase {signed}: los subtítulos deben aparecer {value} antes.",
+    "calcUseFirst": "Usar el inicio de la primera entrada",
+    "calcApply": "Usar este desfase",
+    "calcApplied": "Desfase establecido en {signed}.",
+    "rangeLegend": "Qué entradas",
+    "rangeScope": "Aplicar el desplazamiento a",
+    "rangeAll": "Todas las entradas",
+    "rangePart": "Un rango de entradas",
+    "rangeFrom": "Desde la entrada n.º",
+    "rangeTo": "Hasta la entrada n.º",
+    "rangeHint": "Se incluyen los dos números de entrada. Las entradas fuera del rango conservan sus tiempos.",
+    "rangeInvalid": "Elige números de entrada entre 1 y {count}, con el primero no mayor que el segundo.",
+    "negativeLegend": "Entradas que empezarían antes de 00:00:00",
+    "negativeHint": "Solo importa cuando adelantas.",
+    "negativeClampLabel": "Moverlas a 00:00:00",
+    "negativeClampHint": "Las entradas afectadas empiezan en cero y permanecen menos tiempo en pantalla. Las que terminarían antes de cero se eliminan.",
+    "negativeDropLabel": "Eliminarlas",
+    "negativeDropHint": "Elimina las entradas que empezarían antes de cero.",
+    "negativeTitle": "Entradas que empezarían antes de 00:00:00: {count}",
+    "negativeClampResult": "Movidas a 00:00:00: {count}. Se conserva su texto, pero permanecen menos tiempo en pantalla.",
+    "negativeClampZero": "Eliminadas porque terminarían en 00:00:00 o antes: {count}.",
+    "negativeDropResult": "Eliminadas del resultado: {count}.",
+    "allDropped": "Se eliminarían todas las entradas. Usa un desplazamiento menor.",
+    "overlapTitle": "El rango desplazado ahora se solapa con las entradas vecinas",
+    "overlapText": "Nuevos solapamientos en los extremos del rango: {count}. Revísalos en la vista previa o corrígelos con Reparar subtítulos."
+  },
+  "steps": [
+    {
+      "title": "Carga el archivo de subtítulos",
+      "body": "Suelta un archivo SRT, VTT, ASS, SBV o TTML, pega el texto o prueba el ejemplo. No se sube nada."
+    },
+    {
+      "title": "Define el desfase",
+      "body": "Escribe un valor como `-2.5`, ajústalo con **Adelantar** y **Retrasar**, o usa la calculadora con una frase que oigas en el vídeo."
+    },
+    {
+      "title": "Revisa la vista previa",
+      "body": "La línea de tiempo y la tabla muestran cada entrada antes y después del desplazamiento. Las filas modificadas se resaltan e indican el cambio exacto."
+    },
+    {
+      "title": "Descarga",
+      "body": "Conserva el formato original o elige otro. El archivo mantiene su nombre, así que la mayoría de reproductores lo cargan con el vídeo automáticamente."
+    }
+  ],
+  "example": {
+    "intro": "Subtítulos que aparecen 2 segundos tarde, desplazados con un desfase de `-2` (2 segundos antes). Las duraciones y el texto no cambian.",
+    "inputLabel": "Entrada (2 s tarde)",
+    "input": "1\n00:00:03,200 --> 00:00:05,600\nGood morning, and welcome to the market tour.\n\n2\n00:00:06,100 --> 00:00:08,900\nThe stalls open well before sunrise.\n\n3\n00:00:09,400 --> 00:00:12,000\n<i>Chào buổi sáng! Hôm nay mình đi chợ nhé.</i>",
+    "outputLabel": "Salida (desfase −2.000 s)",
+    "output": "1\n00:00:01,200 --> 00:00:03,600\nGood morning, and welcome to the market tour.\n\n2\n00:00:04,100 --> 00:00:06,900\nThe stalls open well before sunrise.\n\n3\n00:00:07,400 --> 00:00:10,000\n<i>Chào buổi sáng! Hôm nay mình đi chợ nhé.</i>"
+  },
+  "sections": [
+    {
+      "heading": "Encuentra el desfase correcto en menos de un minuto",
+      "body": "El desfase es **tiempo correcto − tiempo actual del subtítulo**. Un resultado positivo significa que los subtítulos deben aparecer más tarde; uno negativo, antes.\n\n1. Pausa en una frase que oigas con claridad, idealmente una que empiece justo después de un silencio.\n2. Anota cuándo aparece ahora su subtítulo, por ejemplo `00:12:41,300`.\n3. Anota cuándo se dice realmente la frase, por ejemplo `00:12:43,800`.\n4. El desfase es 43.8 − 41.3 = **+2.5 segundos**, así que los subtítulos deben aparecer 2.5 s más tarde.\n\nLa calculadora de arriba hace esta resta por ti y rellena el desfase. Antes de descargar, comprueba una segunda frase cerca del final del vídeo. Si también va unos 2.5 s tarde, un solo desfase corrige todo el archivo. Si el error es claramente distinto, por ejemplo 2.5 s al principio pero 6 s al final, los tiempos se están desviando. Un desplazamiento fijo no puede arreglarlo; usa en su lugar el [Corrector de desfase](/subtitle-drift-fixer/)."
+    },
+    {
+      "heading": "Qué ocurre con las entradas que quedan antes de 00:00:00",
+      "body": "Al adelantar, las primeras entradas pueden quedar antes del inicio del vídeo. Supón que la primera entrada va de `00:00:01,000` a `00:00:02,500` y desplazas −2 s:\n\n- **Moverlas a 00:00:00**: la entrada pasa a ser `00:00:00,000 --> 00:00:00,500`. Se conserva el texto, pero está en pantalla 0.5 s en lugar de 1.5 s.\n- **Eliminarlas**: la entrada se borra del resultado.\n\nUna entrada que terminaría en cero o antes no tiene tiempo de pantalla, así que se elimina con cualquiera de las dos opciones. La herramienta cuenta las entradas afectadas antes de descargar, de modo que nada se recorta ni se borra sin que lo sepas. Los títulos de apertura y los logotipos suelen ser las únicas entradas afectadas; si alguna lleva diálogo real, es mejor usar un desplazamiento menor o una [edición manual](/subtitle-editor/)."
+    },
+    {
+      "heading": "Desplazar solo una parte del archivo",
+      "body": "A veces solo una parte del archivo está mal. Un caso típico es una grabación a la que se le quitó una introducción o se le añadió una pausa publicitaria. Las entradas 1–40 coinciden y, desde la 41, todo va 12 segundos tarde.\n\nElige **Un rango de entradas**, introduce de la 41 a la última entrada y desplaza `-12`. Las entradas fuera del rango conservan sus tiempos. Al mover un rango, su primera o última entrada puede solaparse con una vecina. La herramienta informa de los nuevos solapamientos para que los revises en la vista previa o los limpies con [Reparar subtítulos](/subtitle-repair/)."
+    },
+    {
+      "heading": "Hacer permanente el ajuste de retraso de un reproductor",
+      "body": "Muchos reproductores pueden retrasar los subtítulos mientras ves el vídeo. VLC, por ejemplo, usa las teclas G y H para cambiar el retraso de subtítulos en pasos de 50 ms. Ese ajuste solo vale para la reproducción actual. Cuando des con un valor que funcione, introduce aquí la misma cantidad (un retraso de 750 ms en VLC equivale a un desfase de `0.75`) para guardarlo en el archivo y que valga para cualquier reproductor y dispositivo."
+    }
+  ],
+  "limitations": [
+    "Un único desfase solo corrige un retraso constante. Los tiempos que empeoran a lo largo del vídeo necesitan el [Corrector de desfase](/subtitle-drift-fixer/) o el [Conversor de fotogramas por segundo](/subtitle-frame-rate-converter/).",
+    "La herramienta no escucha el audio. Tú mides el desfase; ella lo aplica con exactitud.",
+    "Aquí no hay vista previa del vídeo. Para comprobarlo con la imagen, continúa en el [Editor de subtítulos](/subtitle-editor/).",
+    "ASS y SSA guardan los tiempos en centésimas de segundo, así que un desfase como 0.125 s se redondea a 10 ms en la salida ASS.",
+    "Al convertir a otro formato mientras desplazas, puede perderse el estilo o la posición que el formato de destino no pueda almacenar. El panel de resultados indica lo que se ve afectado."
+  ],
+  "faq": [
+    {
+      "q": "¿Debo introducir un número positivo o negativo?",
+      "a": "Negativo si los subtítulos aparecen **demasiado tarde** (deben salir antes), positivo si aparecen **demasiado pronto**. Si dudas, usa la calculadora: introduce cuándo aparece el subtítulo y cuándo se dice la frase, y te da el signo."
+    },
+    {
+      "q": "¿Puedo desplazar en milisegundos?",
+      "a": "Sí. Los tiempos se manejan en milisegundos enteros. Introduce `-0.25` o `-00:00:00.250` para adelantar un cuarto de segundo. El paso de **0.1 s** es útil para afinar a ojo."
+    },
+    {
+      "q": "Los subtítulos coinciden al principio pero van tarde al final. ¿Qué hago?",
+      "a": "Eso es un desfase progresivo, no un retraso, así que ningún desfase único lo corrige. Usa el [Corrector de desfase](/subtitle-drift-fixer/) con una frase de referencia al principio y otra al final. Si el error es de un 4 % (unos 2.5 segundos por minuto), la causa suele ser una diferencia de 25 frente a 23.976 fps: consulta el [Conversor de fotogramas por segundo](/subtitle-frame-rate-converter/)."
+    },
+    {
+      "q": "¿Por qué mi reproductor no detecta el archivo nuevo?",
+      "a": "La mayoría de reproductores cargan los subtítulos automáticamente solo si el archivo tiene el mismo nombre que el vídeo (por ejemplo `vacaciones.mp4` y `vacaciones.srt`) y está en la misma carpeta. La descarga conserva el nombre original de los subtítulos; si tu navegador añade ` (1)`, renómbralo."
+    },
+    {
+      "q": "¿Se sube mi archivo de subtítulos a algún sitio?",
+      "a": "No. El archivo se lee y se desplaza en tu navegador, y el resultado se crea en tu dispositivo. Incluso puedes desconectarte de internet una vez cargada la página."
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": "Unir subtítulos: combina archivos SRT, VTT y ASS",
+    "description": "Une archivos de subtítulos uno tras otro o en una línea de tiempo. Reordena, añade desfases por archivo, detecta solapamientos y descarga un archivo renumerado."
+  },
+  "h1": "Une archivos de subtítulos en uno solo",
+  "intro": "Combina los subtítulos de las partes de un vídeo dividido, o pistas adicionales como carteles y letras de canciones del mismo vídeo. Ordena los archivos, da a cada uno su propio desfase y obtén un único archivo renumerado y ordenado cronológicamente. Las entradas solapadas se listan antes de descargar.",
+  "ui": {
+    "outputFormat": "Formato de salida",
+    "outputFormatHint": "Por defecto, el formato del primer archivo de la lista.",
+    "keepFirst": "Igual que el primer archivo",
+    "secondsValue": "{value} s",
+    "defaultName": "subtitles",
+    "previewTitle": "Entradas unidas",
+    "filesTitle": "Archivos en orden de unión",
+    "filesHint": "Arrastra el asa, o usa Subir y Bajar, para cambiar el orden. El desfase de un archivo se suma a todas sus entradas.",
+    "filesEmpty": "Aún no hay archivos. Añade arriba dos o más archivos de subtítulos.",
+    "dragHint": "Arrastra para reordenar",
+    "itemMeta": "Posición {position} · {format} · {count} entradas · {range}",
+    "moveUp": "Subir {name}",
+    "moveUpShort": "Subir",
+    "moveDown": "Bajar {name}",
+    "moveDownShort": "Bajar",
+    "remove": "Quitar {name}",
+    "removeShort": "Quitar",
+    "offsetLabel": "Desfase de {name}",
+    "offsetHint": "2.5, -1.25, 1500ms o 00:52:10.000",
+    "offsetInvalid": "El desfase de {name} no es válido. Usa segundos (2.5), milisegundos (1500ms) o una marca de tiempo (00:52:10.000).",
+    "added": "Archivos añadidos: {count}. Archivos en la unión: {total}.",
+    "moved": "{name} se movió a la posición {position} de {total}.",
+    "removed": "{name} se quitó de la unión.",
+    "needTwo": "Añade al menos un archivo más para unir.",
+    "modeLegend": "Cómo combinar",
+    "modeSequential": "Uno tras otro",
+    "modeSequentialHint": "Cada archivo empieza después de la última entrada del anterior, más el intervalo indicado abajo. Para subtítulos de un vídeo dividido en partes.",
+    "modeTimeline": "En la misma línea de tiempo",
+    "modeTimelineHint": "Las entradas conservan sus propios tiempos (más el desfase, si lo hay) y se intercalan. Para pistas adicionales del mismo vídeo.",
+    "gapLabel": "Intervalo entre archivos (ms)",
+    "gapHint": "Se añade después de la última entrada de cada archivo. 1000 ms = 1 segundo.",
+    "gapInvalid": "Introduce un intervalo entre 0 y 3,600,000 ms (una hora).",
+    "conflictsTitle": "Entradas solapadas: {count}",
+    "conflictsSummary": "Entre archivos distintos: {between}. Dentro de un mismo archivo: {within}.",
+    "conflictsTimeline": "En una misma línea de tiempo, los solapamientos son normales cuando dos pistas muestran texto al mismo tiempo; la mayoría de reproductores muestran ambas entradas.",
+    "conflictsNone": "No hay entradas solapadas.",
+    "conflictItem": "{a} se solapa con {b} en {overlap}",
+    "cueRef": "{name} n.º {number}",
+    "cueRefMerged": "entrada unida n.º {number}",
+    "filesCount": "{count} archivos",
+    "colSource": "Origen",
+    "assStylesNote": "Los estilos y la configuración del script proceden del primer archivo. Las entradas de otros archivos ASS conservan los nombres de sus estilos; añade los estilos que falten en un editor de ASS."
+  },
+  "steps": [
+    {
+      "title": "Añade los archivos",
+      "body": "Suelta o elige dos o más archivos de subtítulos, en cualquier formato admitido. Puedes añadir más en cualquier momento o probar el ejemplo de dos partes."
+    },
+    {
+      "title": "Define el orden y los desfases",
+      "body": "Arrastra el asa, o usa **Subir** y **Bajar**, para ordenar los archivos. Da un desfase a un archivo si necesita empezar más tarde o más pronto."
+    },
+    {
+      "title": "Elige cómo combinar",
+      "body": "**Uno tras otro** para partes consecutivas, **En la misma línea de tiempo** para pistas que se reproducen a la vez. Los solapamientos se listan con los archivos y números de entrada implicados."
+    },
+    {
+      "title": "Descarga",
+      "body": "Revisa las entradas unidas en la vista previa, elige un formato de salida y descarga un único archivo numerado desde 1."
+    }
+  ],
+  "example": {
+    "intro": "Dos partes de un taller unidas **una tras otra** con un intervalo de 1000 ms. La parte 1 termina en 0:10.400, así que la parte 2 se desplaza 11.400 s y la numeración continúa desde 4.",
+    "inputLabel": "Entrada (workshop-part1.srt + workshop-part2.srt)",
+    "input": "1\n00:00:01,000 --> 00:00:03,500\nWelcome to part one of the bike repair workshop.\n\n2\n00:00:04,000 --> 00:00:07,000\nToday we start with the brakes.\n\n3\n00:00:07,600 --> 00:00:10,400\nCheck that the pads touch the rim evenly.\n\n— workshop-part2.srt —\n\n1\n00:00:00,800 --> 00:00:03,200\nPart two: adjusting the gears.\n\n2\n00:00:03,800 --> 00:00:06,600\n<i>Chỉnh từng nấc một, đừng vội.</i>\n\n3\n00:00:07,200 --> 00:00:09,900\nShift through every gear before you ride.",
+    "outputLabel": "Salida (workshop-part1.merged.srt)",
+    "output": "1\n00:00:01,000 --> 00:00:03,500\nWelcome to part one of the bike repair workshop.\n\n2\n00:00:04,000 --> 00:00:07,000\nToday we start with the brakes.\n\n3\n00:00:07,600 --> 00:00:10,400\nCheck that the pads touch the rim evenly.\n\n4\n00:00:12,200 --> 00:00:14,600\nPart two: adjusting the gears.\n\n5\n00:00:15,200 --> 00:00:18,000\n<i>Chỉnh từng nấc một, đừng vội.</i>\n\n6\n00:00:18,600 --> 00:00:21,300\nShift through every gear before you ride."
+  },
+  "sections": [
+    {
+      "heading": "¿Uno tras otro o en la misma línea de tiempo?",
+      "body": "**Uno tras otro** sirve para subtítulos de partes consecutivas de un vídeo, como versiones en CD1/CD2 o una clase grabada en dos archivos. Las entradas de cada archivo se desplazan para empezar después de la última entrada del anterior más el intervalo, y la numeración continúa.\n\n**En la misma línea de tiempo** sirve para archivos que pertenecen al mismo vídeo a la vez. Por ejemplo, una pista de diálogo más una de carteles, archivos distintos por hablante o una pista de letras para las canciones. Las entradas conservan sus propios tiempos y se ordenan por hora de inicio.\n\nEn ambos modos se aplica primero el desfase de cada archivo. El resultado siempre se numera desde 1 y se ordena por hora de inicio."
+    },
+    {
+      "heading": "Alinear la parte 2 con exactitud",
+      "body": "Con **Uno tras otro**, el intervalo se mide desde la última *entrada* de la parte 1, no desde el final del vídeo. El vídeo de la parte 1 suele continuar después de su último subtítulo, así que un intervalo fijo es solo una estimación.\n\nPara un resultado exacto, usa **En la misma línea de tiempo** y da a la parte 2 un desfase igual a la duración del vídeo de la parte 1. Ejemplo: la parte 1 dura 52:10 y una frase de la parte 2 se dice en 0:04.500 de ese archivo. Establece el desfase de la parte 2 en `00:52:10.000` y la frase queda en 52:14.500, justo donde se dice en el vídeo unido. Usa la duración exacta que muestre tu reproductor o editor; unos pocos fotogramas marcan la diferencia."
+    },
+    {
+      "heading": "Cómo leer la lista de solapamientos",
+      "body": "Un solapamiento significa que una entrada empieza antes de que termine la anterior. La lista muestra qué archivos y números de entrada originales chocan y por cuánto, por ejemplo `part1.srt n.º 212 se solapa con part2.srt n.º 1 en 0.600 s`.\n\n- **Entre archivos, uno tras otro**: normalmente un desfase negativo o un intervalo demasiado pequeño. Aumenta el intervalo o el desfase.\n- **Entre archivos, misma línea de tiempo**: a menudo es intencionado, como un cartel en pantalla durante un diálogo. La mayoría de reproductores muestran ambos.\n- **Dentro de un mismo archivo**: el archivo original ya tenía solapamientos. [Reparar subtítulos](/subtitle-repair/) puede recortarlos, o puedes ajustarlos a mano en el [Editor de subtítulos](/subtitle-editor/)."
+    }
+  ],
+  "limitations": [
+    "El texto de las entradas no se fusiona ni se deduplica: si dos archivos contienen la misma frase, aparece dos veces.",
+    "La información de cabecera, como las notas de WebVTT, los estilos de ASS y la configuración del script, procede del primer archivo de la lista.",
+    "Para mostrar dos idiomas a la vez en un diseño pensado para ello, [Subtítulos bilingües](/bilingual-subtitles/) empareja las líneas por tiempo en lugar de simplemente intercalarlas.",
+    "**Uno tras otro** mide el intervalo desde la última entrada, no desde la duración del vídeo. Usa desfases en la misma línea de tiempo cuando importe la alineación exacta."
+  ],
+  "faq": [
+    {
+      "q": "¿Puedo unir archivos de formatos distintos?",
+      "a": "Sí. Cada archivo se lee en su propio formato (SRT, WebVTT, ASS, SBV, TTML…) y el resultado se escribe en un formato a tu elección. Por defecto, el del primer archivo."
+    },
+    {
+      "q": "¿Qué formatos de desfase puedo usar?",
+      "a": "Segundos (`2.5`, `-1.25`), milisegundos con `ms` (`1500ms`) o una marca de tiempo (`00:52:10.000`, también con signo menos). El desfase se aplica a todas las entradas de ese archivo."
+    },
+    {
+      "q": "¿Por qué cambian los números de las entradas?",
+      "a": "El archivo unido se ordena por hora de inicio y se numera desde 1, porque los reproductores esperan números únicos y ascendentes. La lista de solapamientos y la columna Origen de la vista previa siguen mostrando el archivo y el número originales de cada entrada."
+    },
+    {
+      "q": "¿Cómo reordeno los archivos sin ratón?",
+      "a": "Ve con Tab hasta el botón **Subir** o **Bajar** de un archivo y pulsa Intro o la barra espaciadora. El foco se queda en el archivo movido y se anuncia la nueva posición."
+    },
+    {
+      "q": "¿Importa el orden de los archivos en la misma línea de tiempo?",
+      "a": "No para los tiempos, porque las entradas se ordenan por tiempo de todos modos. Sí decide qué archivo aporta la información de cabecera, como los estilos de ASS, y qué nombre de archivo se usa para la descarga."
+    },
+    {
+      "q": "¿Se suben mis archivos?",
+      "a": "No. Todos los archivos se leen y se unen en tu navegador, y el archivo resultante se crea en tu dispositivo."
+    }
+  ]
+}

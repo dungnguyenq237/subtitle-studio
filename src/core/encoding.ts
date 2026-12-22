@@ -182,7 +182,12 @@ export function candidateDecodings(bytes: Uint8Array, encodings: EncodingName[] 
     } else if (nul) score -= 50;
     if (bom && bom === enc) score += 100;
     else if (bom && bom !== enc) score -= 30;
-    if (enc === 'utf-8' && hasHigh && rawDecode(bom === 'utf-8' ? bytes.subarray(3) : bytes, 'utf-8', true) !== null) score += 25;
+    if (enc === 'utf-8' && hasHigh && rawDecode(bom === 'utf-8' ? bytes.subarray(3) : bytes, 'utf-8', true) !== null) {
+      // Multi-byte sequences that are strictly valid UTF-8 are very unlikely to be accidental. If the result
+      // still looks garbled it is double-encoded text: judge it after mojibake repair instead of preferring a
+      // legacy code page that merely produces different garbage (e.g. Cyrillic from windows-1251).
+      score = Math.max(score, plausibility(fixMojibake(r.text).text) - order * 0.01) + 40;
+    }
     out.push({ ...r, score: Math.round(score * 100) / 100 });
   });
   out.sort((a, b) => b.score - a.score);

@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "title": "Corrector de desfase: sincroniza SRT y VTT con dos puntos",
+    "description": "Corrige subtítulos que se desincronizan poco a poco. Indica el tiempo correcto de una frase temprana y otra tardía y cada entrada se ajusta, en tu navegador."
+  },
+  "h1": "Corrige subtítulos que se desincronizan poco a poco",
+  "intro": "Cuando los subtítulos coinciden al principio pero se separan más adelante en el vídeo, un único desfase no basta. Indica el tiempo correcto de una frase temprana y otra tardía. Cada entrada se estira o se comprime en proporción, de modo que ambas frases queden exactamente donde deben.",
+  "ui": {
+    "outputFormat": "Formato de salida",
+    "outputFormatHint": "Conserva el formato original o conviértelo mientras reajustas los tiempos.",
+    "keepFormat": "Igual que el original",
+    "secondsValue": "{value} s",
+    "defaultName": "subtitles",
+    "previewTitle": "Antes y después",
+    "colOriginal": "Inicio original",
+    "unchanged": "sin cambios",
+    "before": "Antes",
+    "after": "Después",
+    "timelineCaption": "Línea de tiempo de {count} entradas cerca del final, de {from} a {to}. Las barras muestran los tiempos reales de inicio y fin; la tabla de abajo lista los mismos valores.",
+    "firstLegend": "Punto de referencia temprano",
+    "lastLegend": "Punto de referencia tardío",
+    "pickCue": "Elige una entrada",
+    "pickCueHint": "Copia el tiempo de inicio actual de la entrada en el campo de abajo.",
+    "pickCueEmpty": "Elige una entrada…",
+    "firstOriginal": "Tiempo actual de la frase temprana",
+    "lastOriginal": "Tiempo actual de la frase tardía",
+    "useFirst": "Usar el inicio de la primera entrada",
+    "useLast": "Usar el inicio de la última entrada",
+    "firstTarget": "Tiempo correcto de la frase temprana",
+    "lastTarget": "Tiempo correcto de la frase tardía",
+    "targetHint": "Cuándo se dice realmente la frase en tu vídeo, por ejemplo 00:00:04,000 o 0:04.",
+    "resultsTitle": "Corrección",
+    "statOffset": "Desfase en 00:00:00",
+    "statScale": "Escala",
+    "statStart": "Cambio en la primera entrada",
+    "statEnd": "Cambio en la última entrada",
+    "verifyTitle": "Puntos de referencia",
+    "verifyOk": "{point}: {from} → {to}, coincidencia exacta",
+    "verifyOff": "{point}: {from} pasa a {to}, a {diff} del tiempo correcto",
+    "errorTime": "Introduce los cuatro tiempos como h:mm:ss,mmm, m:ss o segundos.",
+    "errorEqual": "La frase temprana y la tardía tienen el mismo tiempo actual, así que no se puede calcular una corrección. Elige una frase cerca del principio y otra cerca del final.",
+    "errorReversed": "El tiempo actual de la frase tardía es anterior al de la temprana. Intercambia los dos puntos.",
+    "errorTargets": "El tiempo correcto de la frase tardía debe ser posterior al de la temprana.",
+    "identityTitle": "Aún no hay corrección",
+    "identity": "Los tiempos correctos son iguales a los actuales, así que el archivo no cambia. Introduce cuándo se dice realmente cada frase.",
+    "warnScaleTitle": "Cambio de velocidad inusualmente grande",
+    "warnScale": "La escala {scale} ({percent}) está fuera de 0.9–1.1. Un desfase real rara vez supera unos pocos puntos porcentuales, así que busca algún error de escritura, como minutos introducidos como horas.",
+    "warnOffsetTitle": "Desfase muy grande",
+    "warnOffset": "El desfase en 00:00:00 es {offset}, más de una hora. Comprueba que ambos puntos correspondan al mismo vídeo.",
+    "tipDistanceTitle": "Los puntos de referencia están muy cerca",
+    "tipDistance": "Las dos frases distan menos de 10 minutos. Si eliges frases cerca del principio y del final del vídeo, el resultado es más preciso.",
+    "tipConstantTitle": "Parece un retraso constante",
+    "tipConstant": "La escala es prácticamente 1, así que todas las entradas se mueven la misma cantidad. Sincronizar subtítulos hace lo mismo con un solo desfase.",
+    "negativeTitle": "Entradas antes de 00:00:00",
+    "negativeText": "Movidas a 00:00:00: {clamped}. Eliminadas porque terminarían antes de cero: {dropped}.",
+    "allBeforeZero": "Todas las entradas terminarían antes de 00:00:00. Revisa los tiempos de referencia.",
+    "loadedNext": "Ahora introduce los tiempos correctos de una frase temprana y otra tardía."
+  },
+  "steps": [
+    {
+      "title": "Carga el archivo de subtítulos",
+      "body": "Suelta el archivo, pega el texto o prueba el ejemplo. La primera y la última entrada se rellenan como puntos de referencia."
+    },
+    {
+      "title": "Mide dos frases en el vídeo",
+      "body": "Reproduce el vídeo y anota cuándo se dicen realmente una frase temprana y otra tardía. Las frases que empiezan justo después de una pausa son las más fáciles de medir."
+    },
+    {
+      "title": "Introduce los tiempos correctos",
+      "body": "Escríbelos en los campos de **Tiempo correcto**. El desfase, la escala y el cambio en ambos extremos se actualizan al instante, y se comprueban los dos puntos de referencia."
+    },
+    {
+      "title": "Revisa y descarga",
+      "body": "Compara los tiempos originales y corregidos en la vista previa y descarga el archivo en el mismo formato o en otro."
+    }
+  ],
+  "example": {
+    "intro": "En este archivo de 47 minutos, la primera frase va 1.0 s tarde y la última, 4.0 s tarde. Los puntos de referencia son la entrada 1 (`0:05.000` → `0:04.000`) y la entrada 10 (`46:58.000` → `46:54.000`). El resultado es una escala de 0.998934 (−0.107 %); la entrada central se mueve 2.150 s.",
+    "inputLabel": "Entrada (entradas 1, 5 y 10)",
+    "input": "1\n00:00:05,000 --> 00:00:08,000\nWelcome to the evening pottery class.\n\n5\n00:18:03,300 --> 00:18:06,800\n<i>Từ từ thôi, đất còn ướt lắm.</i>\n\n10\n00:46:58,000 --> 00:47:02,000\nThanks for joining us tonight.",
+    "outputLabel": "Salida (ambos puntos de referencia exactos)",
+    "output": "1\n00:00:04,000 --> 00:00:06,997\nWelcome to the evening pottery class.\n\n5\n00:18:01,150 --> 00:18:04,646\n<i>Từ từ thôi, đất còn ướt lắm.</i>\n\n10\n00:46:54,000 --> 00:46:57,996\nThanks for joining us tonight."
+  },
+  "sections": [
+    {
+      "heading": "¿Retraso fijo o desfase progresivo?",
+      "body": "Mide el error en dos puntos antes de elegir una herramienta.\n\n- **Retraso fijo**: los subtítulos van 2 s tarde al principio y siguen yendo 2 s tarde al final. Todas las entradas necesitan el mismo desplazamiento, así que usa [Sincronizar subtítulos](/subtitle-sync/).\n- **Desfase progresivo**: el error crece con el tiempo. En el ejemplo de arriba es de 1.0 s en 0:05 y de 4.0 s en 46:58.\n\nCon desfase progresivo no sirve ningún desplazamiento único. Un desplazamiento de −1 s corrige el inicio pero deja el final 3 s tarde. Uno de −4 s corrige el final pero hace que la primera frase aparezca 3 s antes. El corrector de desfase calcula la recta que pasa por ambas mediciones:\n\n- escala = (46:54.000 − 0:04.000) ÷ (46:58.000 − 0:05.000) = 2810 ÷ 2813 = **0.998934**, es decir, −0.107 %\n- desfase = 4.000 − 5.000 × 0.998934 = **−0.995 s**\n\nCada tiempo nuevo es el tiempo antiguo × escala + desfase. La entrada 1 queda en 0:04.000 y la entrada 10 en 46:54.000. Una entrada intermedia, en 18:03.300, se mueve −2.150 s: un valor entre las dos correcciones, como debe ser."
+    },
+    {
+      "heading": "Cómo elegir buenos puntos de referencia",
+      "body": "- **Lejos entre sí**: usa una frase de los primeros minutos y otra de los últimos. Un error de 0.1 s en tu medición pesa mucho menos en 45 minutos que en 5.\n- **Fáciles de oír**: elige frases que empiecen justo después de un silencio, no en medio de voces superpuestas.\n- **Mismo montaje del vídeo**: si entre los dos puntos se quitó o se añadió una escena, el error salta en ese punto en lugar de crecer de forma gradual. Una sola recta no puede corregirlo. Divide el archivo en el salto con [Dividir subtítulos](/split-subtitles/), corrige cada parte y vuelve a unirlas con [Unir subtítulos](/merge-subtitles/).\n\nDespués de corregir, comprueba una frase del medio. Si sigue claramente desajustada, el error no es lineal y hay que corregirlo por tramos."
+    },
+    {
+      "heading": "De dónde viene el desfase",
+      "body": "La causa más común es una diferencia de fotogramas por segundo: subtítulos sincronizados para una versión del vídeo y reproducidos con otra que va a distinta velocidad. Proporciones habituales:\n\n| Subtítulos hechos para | El vídeo se reproduce a | Escala | Error tras 90 minutos |\n|---|---|---|---|\n| 25 fps | 23.976 fps | 1.042708 | unos 3 min 51 s |\n| 25 fps | 24 fps | 1.041667 | 3 min 45 s |\n| 23.976 fps | 24 fps | 0.999001 | unos 5.4 s |\n\nSi la escala que obtienes se acerca a alguna de estas, el [Conversor de fotogramas por segundo](/subtitle-frame-rate-converter/) hace el mismo trabajo sin que tengas que medir nada. Una escala que no coincide con ninguna proporción estándar suele indicar otro montaje o una grabación que empezó tarde. La [guía sobre el desfase](/guides/fix-subtitle-drift/) explica estos casos paso a paso."
+    }
+  ],
+  "limitations": [
+    "La corrección es una línea recta. No puede arreglar tiempos que saltan en un corte o que cambian de dirección a mitad del vídeo; en esos casos corrige el archivo por tramos.",
+    "El resultado es tan preciso como tus dos mediciones. Un error de 0.2 s en un tiempo de referencia desplaza las entradas cercanas aproximadamente lo mismo.",
+    "Las duraciones de las entradas también cambian con la escala. Con 0.998934, una entrada de 4 segundos se acorta 4 ms, algo imperceptible; con escalas mucho mayores, el tiempo de lectura cambia de forma notable.",
+    "Las entradas que quedarían antes de 00:00:00 empiezan en cero y las que terminarían antes de cero se eliminan. Ambas cantidades se indican en un aviso.",
+    "Esta herramienta no reproduce vídeo. Para comprobar el resultado con la imagen, continúa en el [Editor de subtítulos](/subtitle-editor/)."
+  ],
+  "faq": [
+    {
+      "q": "¿Cómo encuentro los tiempos correctos?",
+      "a": "Reproduce el vídeo en cualquier reproductor que muestre el tiempo actual, pausa donde se dice una frase temprana y anota el tiempo; luego haz lo mismo con una frase cerca del final. En VLC puedes avanzar un fotograma cada vez con la tecla E para mayor precisión."
+    },
+    {
+      "q": "¿Qué significa una escala de 0.9989?",
+      "a": "Cada tiempo se multiplica por 0.9989 antes de sumar el desfase, así que cuanto más avanzada está una entrada en el vídeo, más se adelanta: unos 1.1 s por cada 1000 s de vídeo. Una escala superior a 1 retrasa progresivamente las entradas posteriores."
+    },
+    {
+      "q": "¿Por qué hay marcas de verificación junto a los puntos de referencia?",
+      "a": "La herramienta aplica la corrección calculada a tus dos tiempos de referencia y compara el resultado con los tiempos correctos que introdujiste. Una marca significa que coinciden al milisegundo. Si alguno difiere en 1 ms, se debe al redondeo a milisegundos enteros y no se notará."
+    },
+    {
+      "q": "¿Cuándo debo usar mejor el Conversor de fotogramas por segundo?",
+      "a": "Cuando conoces las dos velocidades, por ejemplo subtítulos de una versión a 25 fps y un vídeo a 23.976 fps. El conversor aplica la proporción exacta y no requiere medir nada. Usa el corrector de desfase cuando se desconoce la causa o la proporción no es estándar."
+    },
+    {
+      "q": "¿Por qué recibo un aviso con escalas fuera de 0.9–1.1?",
+      "a": "La mayor diferencia habitual de fotogramas por segundo cambia los tiempos en torno a un 4.3 %. Una escala que se aleja un 10 % o más casi siempre se debe a un error de escritura, como `1:02:00` en lugar de `0:01:02`, o a una entrada de referencia de otra parte del vídeo."
+    },
+    {
+      "q": "¿Puedo corregir un archivo que se desfasa y además tiene un corte en medio?",
+      "a": "Sí, por partes. Divide el archivo en el corte con [Dividir subtítulos](/split-subtitles/), pasa cada parte por el corrector de desfase con sus propios puntos de referencia y combínalas con [Unir subtítulos](/merge-subtitles/) en la misma línea de tiempo."
+    }
+  ]
+}

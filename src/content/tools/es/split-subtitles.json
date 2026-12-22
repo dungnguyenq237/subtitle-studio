@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "title": "Dividir subtítulos: corta archivos SRT y VTT en partes",
+    "description": "Divide un archivo de subtítulos por tiempo, número de entrada, duración fija o número de partes. Reinicia cada parte en cero, previsualiza y descarga un ZIP."
+  },
+  "h1": "Divide un archivo de subtítulos en partes",
+  "intro": "Corta un archivo de subtítulos en varios, por ejemplo para que coincidan con un vídeo dividido en partes o para respetar un límite de subida. Elige dónde cortar, previsualiza cada parte con su número de entradas y su intervalo de tiempo, y descarga las partes una a una o juntas en un ZIP.",
+  "ui": {
+    "outputFormat": "Formato de salida",
+    "outputFormatHint": "Todas las partes usan el mismo formato.",
+    "keepFormat": "Igual que el original",
+    "secondsValue": "{value} s",
+    "defaultName": "subtitles",
+    "methodLegend": "Dividir por",
+    "methodTime": "Marcas de tiempo",
+    "methodCue": "Números de entrada",
+    "methodDuration": "Duración fija",
+    "methodCount": "Número de partes",
+    "methodCustom": "Elegir entradas de la lista",
+    "timesLabel": "Dividir en",
+    "timesHint": "Uno o más tiempos separados por comas: 45:00, 1:30:00 o 00:45:00,000.",
+    "timesEmpty": "Introduce al menos un tiempo de división.",
+    "timesInvalid": "Un tiempo de división no es válido. Usa h:mm:ss, m:ss o h:mm:ss,mmm, separados por comas.",
+    "cuesLabel": "Empezar una parte nueva en la entrada n.º",
+    "cuesHint": "Uno o más números de entrada separados por comas. Si introduces 5, la entrada 5 será la primera de la parte 2.",
+    "cuesEmpty": "Introduce al menos un número de entrada.",
+    "cuesInvalid": "Usa números de entrada de 2 a {count}.",
+    "minutesLabel": "Minutos por parte",
+    "minutesHint": "Empieza una parte nueva cada N minutos de vídeo.",
+    "minutesInvalid": "Introduce un número de minutos mayor que cero.",
+    "tooManyParts": "Eso crearía más de 500 partes. Elige una duración mayor.",
+    "partsLabel": "Número de partes",
+    "partsHint": "Cada parte recibe aproximadamente el mismo número de entradas (no la misma duración).",
+    "partsInvalid": "Elige entre 2 y {max} partes.",
+    "customHint": "Selecciona una entrada (haz clic o pulsa Intro o la barra espaciadora) para empezar ahí una parte nueva. Selecciónala de nuevo para quitar la división.",
+    "customCaption": "Entradas. Selecciona una entrada para añadir o quitar un punto de división.",
+    "colSplit": "División",
+    "firstPart": "La parte 1 empieza aquí",
+    "splitHere": "Aquí empieza una parte nueva",
+    "customFirst": "La parte 1 siempre empieza con la primera entrada.",
+    "customAdded": "Una parte nueva empieza en la entrada n.º {number}. Partes: {parts}.",
+    "customRemoved": "Se quitó la división en la entrada n.º {number}. Partes: {parts}.",
+    "customEmpty": "Selecciona al menos una entrada para empezar una parte nueva.",
+    "resetLabel": "Empezar cada parte en 00:00:00",
+    "resetHint": "Úsalo cuando el vídeo esté cortado en archivos separados por los mismos puntos. Cada parte se retrocede según su punto de división.",
+    "outputTitle": "Resultado de la división",
+    "partsTitle": "Partes",
+    "partsCaption": "Partes de {name}",
+    "colPart": "Archivo",
+    "colCues": "Entradas",
+    "colRange": "Intervalo de tiempo original",
+    "colDuration": "Duración",
+    "colDownload": "Descargar",
+    "partsCount": "{count} partes",
+    "onePart": "Estos ajustes producen una sola parte. Elige un punto de división dentro del archivo.",
+    "emptyParts": "Partes sin entradas omitidas: {count}.",
+    "countAdjusted": "Para mantener igual el número de entradas por parte, {requested} partes pasaron a {count}.",
+    "crossing": "Entradas aún en pantalla en un punto de división: {count}. Cada una se conserva entera en una parte, así que revisa el final de cada parte."
+  },
+  "steps": [
+    {
+      "title": "Carga el archivo de subtítulos",
+      "body": "Suelta un archivo SRT, VTT, ASS, SBV o TTML, pega el texto o prueba el ejemplo."
+    },
+    {
+      "title": "Elige dónde dividir",
+      "body": "Introduce marcas de tiempo o números de entrada, divide cada N minutos, elige un número de partes o haz clic en las entradas de la lista para marcar puntos de división."
+    },
+    {
+      "title": "Revisa las partes",
+      "body": "Cada parte muestra su nombre de archivo, el número de entradas, el intervalo de tiempo original y la duración. Activa **Empezar cada parte en 00:00:00** si las partes de tu vídeo son archivos separados."
+    },
+    {
+      "title": "Descarga",
+      "body": "Descarga una sola parte o todas a la vez en un ZIP. Los archivos se nombran en orden: `movie.part1.srt`, `movie.part2.srt`, etc."
+    }
+  ],
+  "example": {
+    "intro": "Un recorrido a pie de 29 minutos dividido en `15:00` con **Empezar cada parte en 00:00:00** activado. Las entradas 1–5 van a la parte 1. La parte 2 empieza con la entrada 6, renumerada desde 1 y retrocedida 15 minutos.",
+    "inputLabel": "Entrada (city-walk.srt, entradas 5–7)",
+    "input": "5\n00:12:30,000 --> 00:12:33,400\n<i>Bánh mì ở đây ngon nhất phố.</i>\n\n6\n00:15:05,200 --> 00:15:08,800\nCross the footbridge to the east bank.\n\n7\n00:18:44,000 --> 00:18:47,500\nThe murals here change every summer.",
+    "outputLabel": "Salida (city-walk.part2.srt, primeras entradas)",
+    "output": "1\n00:00:05,200 --> 00:00:08,800\nCross the footbridge to the east bank.\n\n2\n00:03:44,000 --> 00:03:47,500\nThe murals here change every summer."
+  },
+  "sections": [
+    {
+      "heading": "Qué método de división usar",
+      "body": "- **Marcas de tiempo** cuando sabes dónde se corta el vídeo, por ejemplo `46:00` para una película dividida en dos archivos. Puedes introducir varios tiempos: `30:00, 1:00:00`.\n- **Números de entrada** cuando has encontrado el lugar adecuado en un editor, por ejemplo la primera frase después de un intermedio.\n- **Duración fija** para fragmentos regulares, como un archivo cada 10 minutos para una plataforma con límite de duración. Un archivo de 47 minutos en partes de 10 minutos da cinco partes: cuatro de 10 minutos y una de 7.\n- **Número de partes** para repartir las entradas por igual, por ejemplo entre traductores. Las partes reciben aproximadamente el mismo número de *entradas*, así que sus duraciones pueden diferir mucho.\n- **Elegir entradas de la lista** cuando los puntos de división son irregulares: selecciona la primera entrada de cada parte nueva."
+    },
+    {
+      "heading": "Dividir subtítulos para que coincidan con las partes del vídeo",
+      "body": "Si el vídeo se cortó en archivos separados, los subtítulos de cada parte deben volver a contar desde cero. Ejemplo: una película de 1:32:00 se corta en 46:00 en dos archivos. Divide en `46:00` y activa **Empezar cada parte en 00:00:00**. Una frase en 47:12.500 del archivo original aparece en **1:12.500** en la parte 2, que es donde se dice en el segundo archivo de vídeo.\n\nCon divisiones por número de entrada o por lista, la parte 1 conserva sus tiempos y cada parte posterior se retrocede para que su primera entrada empiece en 00:00:00. Si el vídeo se cortó un poco antes de esa primera frase, corrige la diferencia restante con [Sincronizar subtítulos](/subtitle-sync/)."
+    },
+    {
+      "heading": "Entradas en un punto de división",
+      "body": "Una entrada nunca se corta en dos. Si una frase sigue en pantalla cuando se llega al tiempo de división, por ejemplo una entrada de 45:58.000 a 46:01.500 con una división en 46:00, la herramienta te avisa y conserva la entrada entera en una parte. Revisa la última entrada de cada parte en la lista de partes. Si hace falta, elige un tiempo de división en una pausa entre frases; no tiene que coincidir con el corte del vídeo al milisegundo siempre que ninguna entrada caiga entre ambos."
+    }
+  ],
+  "limitations": [
+    "No se ofrece dividir por tamaño de archivo; usa una duración o un número de partes.",
+    "**Número de partes** equilibra el número de entradas, no la duración.",
+    "Cada parte conserva la información de cabecera del archivo original, como los estilos de ASS o las notas de WebVTT.",
+    "Para volver a unir las partes, usa [Unir subtítulos](/merge-subtitles/); realinearlas depende de la duración de los vídeos, no de los puntos de división."
+  ],
+  "faq": [
+    {
+      "q": "¿La parte 2 empezará en 00:00:00?",
+      "a": "Solo si activas **Empezar cada parte en 00:00:00**. Sin ello, cada entrada conserva su tiempo original, que es lo que quieres cuando el propio vídeo no está cortado."
+    },
+    {
+      "q": "¿Cómo se nombran los archivos?",
+      "a": "Con el nombre del archivo original y un número de parte: `movie.part1.srt`, `movie.part2.srt`, etc. Con 10 o más partes, los números se rellenan con ceros (`part01`) para que se ordenen bien. El ZIP se llama `movie.parts.zip`."
+    },
+    {
+      "q": "¿Puedo descargar solo una parte?",
+      "a": "Sí. Cada fila de la lista de partes tiene su propio botón de descarga. **Descargar todo como ZIP** reúne todas las partes en un archivo comprimido, creado en tu navegador."
+    },
+    {
+      "q": "¿Puedo introducir tiempos como 00:45:00,000?",
+      "a": "Sí. Los tiempos al estilo SRT, con coma antes de los milisegundos, se reconocen incluso en una lista separada por comas, así que `00:45:00,000, 01:30:00,000` da dos puntos de división."
+    },
+    {
+      "q": "¿Qué hace \"Número de partes\" con un archivo de 1,000 entradas?",
+      "a": "Cuatro partes dan unas 250 entradas cada una. Si el diálogo es denso al principio y escaso al final, la primera parte cubre menos tiempo que la última. Usa **Duración fija** si importa que la duración sea igual."
+    },
+    {
+      "q": "¿Se sube mi archivo?",
+      "a": "No. La división y la creación del ZIP se hacen en tu navegador; no se envía nada a ningún servidor."
+    }
+  ]
+}

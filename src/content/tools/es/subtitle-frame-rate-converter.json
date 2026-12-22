@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "title": "Conversor de fps de subtítulos: 23.976, 25, 29.97",
+    "description": "Reajusta subtítulos hechos para una velocidad de fotogramas para que sirvan con otra, como de 25 a 23.976 fps. Proporciones exactas, sin subir nada."
+  },
+  "h1": "Convierte el tiempo de los subtítulos entre velocidades de fotogramas",
+  "intro": "Los subtítulos hechos para una versión a 25 fps se desfasan de forma constante al reproducirlos con un vídeo a 23.976 fps, y viceversa. Elige la velocidad para la que se hicieron los subtítulos y la velocidad a la que se reproduce tu vídeo. Cada marca de tiempo se escala entonces por la proporción exacta entre ambas.",
+  "ui": {
+    "outputFormat": "Formato de salida",
+    "outputFormatHint": "Conserva el formato original o conviértelo mientras reajustas los tiempos.",
+    "keepFormat": "Igual que el original",
+    "secondsValue": "{value} s",
+    "defaultName": "subtitles",
+    "previewTitle": "Antes y después",
+    "colOriginal": "Inicio original",
+    "unchanged": "sin cambios",
+    "before": "Antes",
+    "after": "Después",
+    "timelineCaption": "Línea de tiempo de {count} entradas cerca del final, de {from} a {to}. Las barras muestran los tiempos reales de inicio y fin; la tabla de abajo lista los mismos valores.",
+    "ratesLegend": "Fotogramas por segundo",
+    "fromLabel": "Los subtítulos se hicieron para",
+    "toLabel": "Tu vídeo se reproduce a",
+    "fpsOption": "{fps} fps",
+    "customOption": "Personalizado…",
+    "customFrom": "Velocidad de origen personalizada",
+    "customTo": "Velocidad de destino personalizada",
+    "customHint": "Un decimal como 47.952 o una fracción como 24000/1001.",
+    "swap": "Intercambiar",
+    "swapLabel": "Intercambiar las dos velocidades de fotogramas",
+    "swapped": "Intercambiado: ahora {from} → {to}.",
+    "ratesHint": "Tiempo nuevo = tiempo antiguo × velocidad de origen ÷ velocidad de destino. Las duraciones de las entradas se escalan con la misma proporción.",
+    "invalidRate": "Introduce una velocidad de fotogramas entre 1 y 300, como decimal (23.976) o como fracción (24000/1001).",
+    "sameTitle": "Misma velocidad de fotogramas",
+    "same": "Las dos velocidades son iguales, así que los tiempos no cambiarán.",
+    "laterTitle": "Los tiempos se estiran un {amount}",
+    "laterText": "{from} → {to}: cada tiempo se multiplica por {ratio}, así que los subtítulos se retrasan progresivamente. Una entrada en {ref} pasa a {after}.",
+    "earlierTitle": "Los tiempos se comprimen un {amount}",
+    "earlierText": "{from} → {to}: cada tiempo se multiplica por {ratio}, así que los subtítulos se adelantan progresivamente. Una entrada en {ref} pasa a {after}.",
+    "fileLast": "En este archivo, la última entrada termina ahora en {before} y, tras la conversión, en {after} ({diff}).",
+    "palTitle": "Aceleración PAL",
+    "palText": "Las versiones a 25 fps de las películas suelen ser el original a 24 fps reproducido un 4 % más rápido. Los subtítulos de una versión PAL se desfasan unos 2.5 segundos por minuto respecto a un vídeo a 23.976 o 24 fps; esta conversión elimina ese desfase.",
+    "smallTitle": "Diferencia pequeña",
+    "smallText": "En 1:30:00, esto cambia los tiempos solo {diff} (1:30:00 pasa a {after}). Si tus subtítulos van desajustados la misma cantidad en todo el vídeo, usa Sincronizar subtítulos."
+  },
+  "steps": [
+    {
+      "title": "Carga el archivo de subtítulos",
+      "body": "Suelta un archivo SRT, VTT, ASS, SBV o TTML, pégalo o prueba el ejemplo (sincronizado para una versión a 25 fps)."
+    },
+    {
+      "title": "Elige las dos velocidades",
+      "body": "**Los subtítulos se hicieron para** es la versión de la que proceden los subtítulos; **Tu vídeo se reproduce a** es el archivo que estás viendo. Usa **Intercambiar** si los tienes al revés."
+    },
+    {
+      "title": "Lee el resumen",
+      "body": "La herramienta muestra la dirección y el tamaño del cambio, y adónde se mueve tu última entrada. Compara los tiempos originales y nuevos en la vista previa."
+    },
+    {
+      "title": "Descarga",
+      "body": "Conserva el formato original o elige otro, y descarga el archivo reajustado."
+    }
+  ],
+  "example": {
+    "intro": "Un documental subtitulado a partir de una versión a 25 fps (PAL), convertido para un vídeo a 23.976 fps. Cada tiempo se multiplica por 25 ÷ (24000/1001) = 1.042708, así que la última frase se retrasa 3 min 45.5 s.",
+    "inputLabel": "Entrada (sincronizada para 25 fps)",
+    "input": "WEBVTT\n\n00:00:12.100 --> 00:00:15.500\nThe river rises in the highlands, two thousand metres up.\n\n00:47:22.500 --> 00:47:26.000\n<i>Con sông này nuôi sống cả làng chúng tôi.</i>\n\n01:27:55.000 --> 01:27:59.500\nAt last, it reaches the sea.",
+    "outputLabel": "Salida (para 23.976 fps)",
+    "output": "WEBVTT\n\n00:00:12.617 --> 00:00:16.162\nThe river rises in the highlands, two thousand metres up.\n\n00:49:23.898 --> 00:49:27.548\n<i>Con sông này nuôi sống cả làng chúng tôi.</i>\n\n01:31:40.286 --> 01:31:44.979\nAt last, it reaches the sea."
+  },
+  "sections": [
+    {
+      "heading": "La aceleración PAL, explicada con números",
+      "body": "Las películas de cine se ruedan a 24 fotogramas por segundo; el vídeo derivado de NTSC usa 24000/1001 ≈ 23.976. La televisión PAL y muchos DVD europeos reproducen los mismos fotogramas a 25 por segundo. No se corta nada: toda la película simplemente va un 4 % más rápida.\n\n- Una película de 1:30:00 a 24 fps dura 1:30:00 × 24 ÷ 25 = **1:26:24** a 25 fps.\n- Los subtítulos sincronizados con esa versión PAL van unos 2.6 s adelantados tras un minuto de un vídeo a 23.976 fps, y 2 min 34 s adelantados tras una hora.\n- Convertir **25 → 23.976** multiplica cada tiempo por 1.042708. Una frase en 1:00:00 de los subtítulos PAL pasa a **1:02:33.750**.\n\nTambién ocurre al revés. Los subtítulos hechos para un vídeo a 23.976 fps y reproducidos con una versión PAL van atrasados; convierte **23.976 → 25**."
+    },
+    {
+      "heading": "Cuándo no usar esta herramienta",
+      "body": "Mide primero el error al principio y al final del vídeo:\n\n- **El mismo error en todas partes** (por ejemplo, 2 s tarde al principio y 2 s tarde al final): la velocidad de fotogramas es correcta, solo falla el inicio. Usa [Sincronizar subtítulos](/subtitle-sync/).\n- **El error crece unos 2.5 s por minuto**: una diferencia de 25 frente a 23.976/24 fps. Esta herramienta la corrige con exactitud.\n- **El error crece, pero a un ritmo que no coincide con ningún par de velocidades**: la causa es otra, como un montaje distinto o una grabación que empezó tarde. Usa el [Corrector de desfase](/subtitle-drift-fixer/) con dos puntos medidos.\n\n**23.976 y 29.97 suelen ir juntos sin conversión.** Las emisiones NTSC y los DVD suelen mostrar película de 23.976 fps a 29.97 fps repitiendo campos (pulldown 3:2). La duración no cambia, así que los subtítulos sincronizados en horas, minutos y segundos siguen siendo correctos. Convertir entre estas dos velocidades añadiría un error del 25 %."
+    },
+    {
+      "heading": "Cómo averiguar los fotogramas por segundo de tu vídeo",
+      "body": "En VLC, abre **Herramientas › Información del códec** mientras se reproduce el vídeo; la secuencia de vídeo indica su velocidad de fotogramas. MediaInfo y la mayoría de editores de vídeo también la muestran. La velocidad de origen de los subtítulos suele figurar en el nombre del archivo de la versión de la que proceden (\"PAL\", \"25fps\") o en una nota de quien los hizo. Si no estás seguro, prueba la conversión y comprueba una frase cerca del final del vídeo. Con el par equivocado, el error del final crece en lugar de desaparecer."
+    }
+  ],
+  "limitations": [
+    "La conversión corrige solo la velocidad. Si además los subtítulos empiezan en un momento equivocado, completa con [Sincronizar subtítulos](/subtitle-sync/).",
+    "Las marcas de tiempo se redondean al milisegundo más cercano tras el escalado. Velocidades como 23.976 se tratan como la fracción exacta 24000/1001, así que el redondeo nunca se acumula en un archivo largo.",
+    "SRT, WebVTT y los demás formatos admitidos guardan tiempo de reloj, no números de fotograma, así que la herramienta no puede saber para qué velocidad se hizo un archivo. La eliges tú.",
+    "Las duraciones de las entradas se escalan con los tiempos. Convertir 23.976 → 25 hace que cada entrada dure en pantalla un 4 % menos aproximadamente."
+  ],
+  "faq": [
+    {
+      "q": "¿Qué velocidad va en cada casilla?",
+      "a": "**Los subtítulos se hicieron para** es la velocidad de fotogramas del vídeo con el que se sincronizaron originalmente. **Tu vídeo se reproduce a** es la velocidad del archivo que quieres ver. Si el resultado se desfasa en sentido contrario, pulsa **Intercambiar**."
+    },
+    {
+      "q": "Mis subtítulos se van retrasando cada vez más, un 4 % aproximadamente. ¿Es esta la herramienta adecuada?",
+      "a": "Muy probablemente. Un desfase del 4 % (unos 2.5 s por minuto) es la diferencia típica de 25 frente a 23.976/24 fps. Si los subtítulos se retrasan cada vez más, probablemente se hicieron para 23.976 o 24 fps y tu vídeo va a 25 fps, así que convierte de 23.976 → 25 (o de 24 → 25)."
+    },
+    {
+      "q": "¿Debo convertir de 23.976 a 29.97?",
+      "a": "Normalmente no. Un vídeo a 29.97 fps hecho a partir de película suele usar pulldown y tiene la misma duración que la versión a 23.976 fps, así que los tiempos de los subtítulos ya coinciden. Comprueba el error al final antes de convertir."
+    },
+    {
+      "q": "¿Qué precisión tiene la conversión?",
+      "a": "La proporción se calcula con fracciones exactas, de modo que 23.976 es en realidad 24000/1001, y cada marca de tiempo se redondea una sola vez, al milisegundo más cercano. En un archivo de 2 horas, cada entrada está a menos de 0.5 ms del tiempo matemáticamente exacto."
+    },
+    {
+      "q": "¿Puedo usar una velocidad de fotogramas que no esté en la lista?",
+      "a": "Sí. Elige **Personalizado…** e introduce un decimal como `47.952` o una fracción como `48000/1001`. Los decimales NTSC habituales se asignan a sus fracciones exactas /1001."
+    },
+    {
+      "q": "¿Esto modifica mi vídeo?",
+      "a": "No. Solo cambian las marcas de tiempo de los subtítulos. El archivo de vídeo nunca se abre ni se sube, y el archivo de subtítulos se procesa en tu navegador."
+    }
+  ]
+}

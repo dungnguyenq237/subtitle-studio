@@ -126,8 +126,15 @@ async function main() {
   // Every path that will exist, so localized links to untranslated pages can fall back to English.
   const existingPaths = new Set(pages.flatMap(p => p.locales.map(l => localizePath(p.path, l))));
   const localeLink = new RegExp(`(href=")/(${PAGE_LOCALES.filter(l => l !== 'en').join('|')})(/[^"#?]*)`, 'g');
-  const fixLocaleLinks = (doc: string) => doc.replace(localeLink, (match, prefix: string, locale: string, rest: string) =>
-    existingPaths.has(`/${locale}${rest}`) || !existingPaths.has(rest) ? match : `${prefix}${rest}`);
+  const plainLink = /(href=")(\/[^"#?]*)/g;
+  const prefixed = new RegExp(`^/(${PAGE_LOCALES.join('|')})/`);
+  const fixLocaleLinks = (doc: string, pageLocale: PageLocale) => doc
+    // Localized link to a page that is not translated yet → English page.
+    .replace(localeLink, (match, prefix: string, locale: string, rest: string) =>
+      existingPaths.has(`/${locale}${rest}`) || !existingPaths.has(rest) ? match : `${prefix}${rest}`)
+    // On localized pages, plain links to pages that exist in this locale → localized page.
+    .replace(plainLink, (match, prefix: string, path: string) =>
+      pageLocale === 'en' || prefixed.test(path) || !existingPaths.has(`/${pageLocale}${path}`) ? match : `${prefix}/${pageLocale}${path}`);
 
   const sitemap: { loc: string; lastmod: string; alternates: Partial<Record<PageLocale, string>> }[] = [];
   let count = 0;
@@ -152,7 +159,7 @@ async function main() {
       };
       const page = def.render(ctx);
       const messages = { ...loadMessages('en', ['common', 'core']), ...loadMessages(locale, ['common', 'core']), ...(page.messages ?? {}) };
-      const doc = fixLocaleLinks(renderDocument({ def, page, ctx, assets, alternates, messages }));
+      const doc = fixLocaleLinks(renderDocument({ def, page, ctx, assets, alternates, messages }), locale);
       writeFile(join(OUT, path, 'index.html'), doc);
       count++;
       if (def.sitemap !== false && !/noindex/.test(page.robots ?? '')) sitemap.push({ loc: SITE.url + path, lastmod: lastmodOf(def), alternates: Object.keys(alternates).length > 1 ? alternates : {} });
