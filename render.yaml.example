@@ -9,11 +9,9 @@ services:
   - type: web
     name: subtitle-studio
     runtime: static
-    # Stub removal lets the 301 routes below apply: Render skips redirect rules when a file exists at the path.
-    buildCommand: >-
-      npm ci && npm run build &&
-      rm -f dist/guide.html dist/about.html dist/privacy.html dist/contact.html
-      dist/subtitle-delay.html dist/srt-vtt-conversion.html dist/subtitle-errors.html
+    # build:render skips the legacy meta-refresh stubs so the 301 routes below apply
+    # (Render skips redirect rules when a file exists at the path).
+    buildCommand: npm ci && npm run build:render
     staticPublishPath: ./dist
     pullRequestPreviewsEnabled: false
     envVars:

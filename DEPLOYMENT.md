@@ -38,7 +38,7 @@ Recommended settings (Render dashboard → the static site → Settings):
 
 | Setting | Value |
 |---|---|
-| Build Command | `npm ci && npm run build` (plus the stub-removal step under [Redirects](#redirects-render--redirectsrewrites-tab) so 301s apply) |
+| Build Command | `npm ci && npm run build:render` (same as `npm run build` but without the legacy meta-refresh stubs, so Render's 301 rules apply — see [Redirects](#redirects-render--redirectsrewrites-tab)) |
 | Publish Directory | `dist` |
 | Node version | Set `NODE_VERSION=22` (or rely on `engines`) |
 | Environment | `SITE_URL` only if the canonical origin changes |
@@ -67,14 +67,14 @@ Configure each as a **301 Redirect** (Render redirects are 301). Source: `LEGACY
 **Important:** Render "does not apply redirect or rewrite rules to a path if a resource exists at that path"
 ([Render docs](https://render.com/docs/redirects-rewrites)). The build writes `noindex` meta-refresh stubs at
 these exact paths (fallback for hosts without redirect rules), so on Render the 301 rules only take effect if
-the stubs are removed from the published output. Until the build gains an option to skip the stubs
-(TODO(build owner): e.g. a `SKIP_LEGACY_STUBS` env flag in `src/build/build.ts`), use this Build Command:
+the stubs are not published. `npm run build:render` (= `build --no-legacy-stubs`, or set `LEGACY_STUBS=0`)
+skips them, so use this Build Command:
 
 ```sh
-npm ci && npm run build && rm -f dist/guide.html dist/about.html dist/privacy.html dist/contact.html dist/subtitle-delay.html dist/srt-vtt-conversion.html dist/subtitle-errors.html
+npm ci && npm run build:render
 ```
 
-Without that step the stubs still work (canonical to the new URL, `noindex`, immediate refresh), but return
+With the plain `npm run build` (or the legacy `npm test` pipeline) the stubs still work (canonical to the new URL, `noindex`, immediate refresh), but return
 200 instead of 301.
 
 | Source | Destination |

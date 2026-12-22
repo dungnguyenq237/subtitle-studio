@@ -22,6 +22,8 @@ const OUT = resolve(ROOT, process.env.OUT_DIR || 'dist');
 const APP_DIR = join(OUT, '_app');
 const started = Date.now();
 const STRICT = process.argv.includes('--strict');
+/** Hosts with server-side 301 rules (Render) must not have files at legacy paths, or the rules never fire. */
+const LEGACY_STUBS = !process.argv.includes('--no-legacy-stubs') && process.env.LEGACY_STUBS !== '0';
 const missingLinks = new Set<string>();
 
 function walk(dir: string, filter: (f: string) => boolean): string[] {
@@ -160,7 +162,7 @@ async function main() {
   }
 
   // Legacy URL stubs (immediate refresh + canonical). Configure 301s on the host too (DEPLOYMENT.md).
-  for (const [from, to] of Object.entries(LEGACY_REDIRECTS)) {
+  for (const [from, to] of LEGACY_STUBS ? Object.entries(LEGACY_REDIRECTS) : []) {
     const target = SITE.url + to;
     writeFile(join(OUT, from), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${escapeHtml(target)}"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=${escapeHtml(to)}"></head><body><p>This page moved to <a href="${escapeHtml(to)}">${escapeHtml(target)}</a>.</p></body></html>\n`);
   }

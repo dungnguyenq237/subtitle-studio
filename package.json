@@ -23,7 +23,8 @@
     "check:performance": "node scripts/check-performance.mjs",
     "check": "npm run typecheck && npm run lint && npm test && npm run check:i18n && npm run check:seo && npm run check:adsense && npm run check:links",
     "build:dev": "tsx src/build/build.ts",
-    "generate:images": "node scripts/generate-images.mjs"
+    "generate:images": "node scripts/generate-images.mjs",
+    "build:render": "tsx src/build/build.ts --strict --no-legacy-stubs"
   },
   "engines": {
     "node": ">=20.12"
