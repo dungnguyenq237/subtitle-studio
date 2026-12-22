@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Chuyển đổi phụ đề hàng loạt – Nhiều tệp SRT, VTT sang ZIP",
+    "description": "Chuyển cùng lúc tối đa 500 tệp phụ đề giữa SRT, WebVTT, ASS, SBV, TTML, TXT, CSV và JSON. Dịch thời gian, chọn kiểu xuống dòng rồi tải về một tệp ZIP."
+  },
+  "h1": "Chuyển đổi nhiều tệp phụ đề cùng lúc",
+  "intro": "Thêm cả một thư mục phụ đề, chọn một định dạng đầu ra (hoặc mỗi tệp một định dạng khác nhau), dịch thời gian nếu cần, rồi tải kết quả về từng tệp hoặc gộp chung thành một tệp ZIP. Các tệp được chuyển đổi lần lượt ngay trong trình duyệt của bạn.",
+  "ui": {
+    "dropHint": "Tối đa {count} tệp · {size} mỗi tệp · tổng {total}",
+    "settingsTitle": "Thiết lập chuyển đổi",
+    "fmt.srt": "SRT (SubRip)",
+    "fmt.vtt": "WebVTT (.vtt)",
+    "fmt.ass": "ASS (Advanced SubStation)",
+    "fmt.sbv": "SBV (YouTube)",
+    "fmt.ttml": "TTML / DFXP",
+    "fmt.txt": "Bản chép lời văn bản thuần",
+    "fmt.csv": "Bảng tính CSV",
+    "fmt.json": "JSON",
+    "offsetLabel": "Dịch toàn bộ thời gian (ms)",
+    "offsetHint": "Giá trị dương làm phụ đề hiện muộn hơn; giá trị âm làm phụ đề hiện sớm hơn. 1000 ms = 1 giây.",
+    "eolLabel": "Ký tự xuống dòng",
+    "eol.lf": "LF (Unix, macOS, web)",
+    "eol.crlf": "CRLF (Windows, trình phát đời cũ)",
+    "bomLabel": "Thêm dấu thứ tự byte UTF-8 (BOM)",
+    "bomHint": "Chỉ cần cho một số chương trình Windows và đầu phát TV đời cũ.",
+    "convertAll": "Chuyển đổi tất cả",
+    "retry": "Thử lại tệp lỗi",
+    "fallbackNote": "Trình duyệt này không hỗ trợ xử lý nền, nên các tệp được chuyển đổi ngay trên trang. Trang có thể phản hồi chậm khi xử lý lô lớn.",
+    "filesTitle": "Tệp",
+    "col.file": "Tệp",
+    "col.detected": "Đã nhận diện",
+    "col.target": "Chuyển sang",
+    "col.actions": "Thao tác",
+    "targetShared": "Dùng chung: {format}",
+    "targetFor": "Định dạng đầu ra cho {name}",
+    "downloadOne": "Tải xuống {name} đã chuyển đổi",
+    "downloadShort": "Lưu",
+    "downloadZip": "Tải mọi tệp thành công dạng ZIP",
+    "clearList": "Xóa danh sách",
+    "memoryNote": "Các tệp được xử lý lần lượt và chỉ nằm trong bộ nhớ của thẻ này. Đóng thẻ hoặc xóa danh sách để giải phóng bộ nhớ.",
+    "status.queued": "Đang chờ",
+    "status.converting": "Đang chuyển đổi…",
+    "status.done": "Xong · {count} dòng phụ đề · {format}",
+    "status.failed": "Lỗi",
+    "status.cancelled": "Chưa chuyển đổi",
+    "clampedNote": "{count} dòng phụ đề lẽ ra bắt đầu trước 0:00 nên đã được dời về 0:00.",
+    "lossNote": "Không giữ được trong định dạng này: {items}",
+    "totals": "{count} tệp · {size} trên {limit} · {done} đã chuyển đổi · {failed} lỗi",
+    "busy": "Hãy chờ lượt chuyển đổi hiện tại hoàn tất, hoặc hủy nó trước.",
+    "added": "Đã thêm {count} tệp. Chọn thiết lập, rồi bấm Chuyển đổi tất cả.",
+    "rejected": "{count} tệp không được thêm vì mỗi lô chỉ giới hạn {files} tệp và tổng {size}.",
+    "tooManyFiles": "Bạn đã chọn {count} tệp, nhưng lô này chỉ thêm được {max} tệp nữa. Hãy chọn ít tệp hơn.",
+    "tooLargeBatch": "Các tệp này sẽ làm lô đạt {size}, vượt giới hạn {limit}. Hãy chọn ít tệp hơn, hoặc chuyển đổi thành nhiều lô.",
+    "badOffset": "Hãy nhập khoảng dịch thời gian là số nguyên mili giây, ví dụ 1500 hoặc -250.",
+    "progress": "Đang chuyển đổi {name} (xong {done} trên {total})",
+    "progressDone": "Đã xử lý {done} trên {total} tệp.",
+    "statusDone": "Đã chuyển đổi cả {done} tệp. Tải xuống từng tệp hoặc dạng ZIP.",
+    "statusPartial": "Đã chuyển đổi {done} tệp, {failed} tệp lỗi. Mỗi tệp lỗi đều hiển thị lý do. Hãy sửa các tệp đó và chọn Thử lại tệp lỗi.",
+    "statusCancelled": "Đã hủy. {done} tệp đã chuyển đổi; {skipped} tệp chưa được xử lý.",
+    "cancelling": "Đang hủy…",
+    "cleared": "Đã xóa danh sách tệp.",
+    "zipping": "Đang tạo tệp ZIP gồm {count} tệp…",
+    "zipped": "Đã tạo {filename} gồm {count} tệp."
+  },
+  "steps": [
+    { "title": "Thêm tệp", "body": "Thả các tệp phụ đề vào hoặc chọn nhiều tệp cùng lúc: tối đa 500 tệp và tổng cộng 50 MB. Định dạng và bảng mã của từng tệp được nhận diện tự động." },
+    { "title": "Chọn thiết lập", "body": "Chọn định dạng đầu ra, khoảng dịch thời gian (không bắt buộc) và kiểu xuống dòng. Dùng danh sách từng tệp để đặt định dạng khác cho từng tệp riêng." },
+    { "title": "Chuyển đổi", "body": "Bấm **Chuyển đổi tất cả**. Các tệp được xử lý lần lượt, mỗi tệp đều có trạng thái riêng. Bạn có thể hủy bất cứ lúc nào." },
+    { "title": "Tải xuống", "body": "Lưu từng tệp hoặc tải mọi tệp chuyển đổi thành công về dưới dạng một tệp ZIP. Sửa các tệp bị lỗi rồi bấm **Thử lại tệp lỗi**." }
+  ],
+  "example": {
+    "intro": "Ba tệp nguồn được chuyển sang WebVTT. Tên tệp giữ nguyên, chỉ đổi phần mở rộng. Hai tệp sẽ bị trùng tên được thêm hậu tố đánh số trong tệp ZIP.",
+    "inputLabel": "Các tệp đã thêm",
+    "input": "episode-01.srt\nepisode-02.vtt\nepisode-03.sbv\nepisode-03.srt",
+    "outputLabel": "subtitles-vtt.zip",
+    "output": "episode-01.vtt\nepisode-02.vtt\nepisode-03.vtt\nepisode-03 (2).vtt"
+  },
+  "sections": [
+    {
+      "heading": "Cách đặt tên tệp đầu ra",
+      "body": "Mỗi tệp đầu ra giữ tên gốc với phần mở rộng mới, nên `movie.en.srt` trở thành `movie.en.vtt`. Mã ngôn ngữ trong tên (`.en`, `.vi`) được giữ lại, và trình phát dùng chúng để ghép phụ đề với video.\n\nNếu hai tệp đầu ra bị trùng tên, ví dụ `episode-03.srt` và `episode-03.sbv` cùng được chuyển sang VTT, tệp thứ hai sẽ thành `episode-03 (2).vtt`. Ký tự không được phép trong tên tệp trên Windows hoặc macOS sẽ được thay thế, và tên quá dài sẽ được rút gọn."
+    },
+    {
+      "heading": "Bộ nhớ, tốc độ và lô lớn",
+      "body": "Mọi thứ chạy trong thẻ trình duyệt của bạn, nên các giới hạn nhằm giữ cho thẻ phản hồi nhanh: 500 tệp, 10 MB mỗi tệp và tổng 50 MB. Các tệp được chuyển đổi **lần lượt từng tệp** trong một worker chạy nền, nhờ đó trang vẫn dùng được khi đang xử lý lô. Mỗi kết quả chuyển đổi được lưu dưới dạng dữ liệu UTF-8 gọn nhẹ cho đến khi bạn tải xuống.\n\nVới bộ sưu tập rất lớn, hãy chuyển đổi thành nhiều lô và xóa danh sách giữa các lô để giải phóng bộ nhớ. Hủy sẽ dừng worker chạy nền ngay lập tức. Các tệp đã chuyển đổi xong vẫn tải xuống được."
+    },
+    {
+      "heading": "Dịch thời gian chung và chi tiết định dạng",
+      "body": "Khoảng dịch thời gian di chuyển mọi dòng phụ đề trong mọi tệp một lượng như nhau. Tính năng này hữu ích khi cả một mùa phim được căn thời gian theo phiên bản có đoạn mở đầu khác. Nếu khoảng dịch đẩy một dòng phụ đề về trước 0:00, dòng đó sẽ bắt đầu ở 0:00 và trạng thái của tệp sẽ ghi rõ. Với phụ đề lệch dần trong một tệp, hãy dùng [Sửa phụ đề lệch dần](/vi/subtitle-drift-fixer/) cho tệp đó.\n\nMột số định dạng không chứa được mọi thứ. Chuyển ASS sang SRT sẽ mất kiểu dáng và vị trí, còn văn bản thuần sẽ mất thời gian. Khi có thông tin bị mất, trạng thái của tệp sẽ nêu rõ là gì. Để kiểm tra kỹ một tệp trước, hãy dùng [Trình chuyển đổi phụ đề](/vi/subtitle-converter/). Nếu ký tự bị lỗi phông, hãy xử lý tệp qua công cụ [Sửa lỗi bảng mã](/vi/subtitle-encoding-fixer/)."
+    }
+  ],
+  "limitations": [
+    "Giới hạn: 500 tệp, 10 MB mỗi tệp và 50 MB mỗi lô. Bộ sưu tập lớn hơn cần chia thành nhiều lô.",
+    "Một khoảng dịch thời gian áp dụng cho mọi tệp. Đồng bộ và sửa lệch dần cho từng tệp là các công cụ riêng.",
+    "Bảng mã được nhận diện cho từng tệp. Tệp dùng bảng mã cũ hiếm gặp có thể cần qua [Sửa lỗi bảng mã](/vi/subtitle-encoding-fixer/) trước.",
+    "Không đọc thư mục bên trong tệp ZIP. Hãy giải nén trước khi thêm các tệp bên trong."
+  ],
+  "faq": [
+    { "q": "Tôi có thể chuyển đổi bao nhiêu tệp cùng lúc?", "a": "Tối đa 500 tệp và tổng 50 MB mỗi lô, mỗi tệp tối đa 10 MB. Bộ sưu tập lớn hơn có thể chuyển đổi thành nhiều lô." },
+    { "q": "Các tệp khác nhau có dùng định dạng đầu ra khác nhau được không?", "a": "Được. Mỗi tệp có menu **Chuyển sang** riêng. Để ở **Dùng chung** để dùng định dạng đã chọn trong phần thiết lập." },
+    { "q": "Nếu một tệp bị lỗi thì sao?", "a": "Các tệp khác vẫn được chuyển đổi. Tệp lỗi sẽ hiển thị lý do, chẳng hạn không có dòng phụ đề nào đọc được. Hãy sửa tệp, thêm lại nếu cần và bấm **Thử lại tệp lỗi**." },
+    { "q": "Hai tệp cùng tên có ghi đè lên nhau trong tệp ZIP không?", "a": "Không. Tên bị trùng sẽ được thêm hậu tố đánh số như `episode (2).vtt`, nên mọi tệp đều được giữ lại." },
+    { "q": "Tôi nên chọn kiểu xuống dòng LF hay CRLF?", "a": "LF dùng được với trình phát web, YouTube và hầu hết phần mềm hiện đại. Chỉ chọn CRLF cho chương trình Windows cũ hoặc đầu phát phần cứng hiển thị mọi thứ trên một dòng." },
+    { "q": "Tệp của tôi có bị tải lên để chuyển đổi không?", "a": "Không. Việc chuyển đổi chạy trong một worker chạy nền ngay trong trình duyệt của bạn. Không có gì được gửi lên máy chủ." }
+  ]
+}

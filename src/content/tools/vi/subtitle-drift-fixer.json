@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Sửa phụ đề lệch dần – Đồng bộ SRT, VTT theo hai điểm mốc",
+    "description": "Sửa phụ đề bị lệch dần so với video. Nhập thời gian đúng cho một câu ở đầu và một câu ở cuối, mọi câu sẽ được kéo giãn hoặc co lại cho khớp, ngay trên trình duyệt."
+  },
+  "h1": "Sửa phụ đề bị lệch dần theo thời gian",
+  "intro": "Khi phụ đề khớp ở đầu nhưng càng về sau càng lệch, một độ lệch cố định không thể sửa được. Hãy nhập thời gian đúng cho một câu ở đầu và một câu ở cuối. Mọi câu phụ đề sẽ được kéo giãn hoặc co lại theo tỉ lệ, để cả hai câu đều rơi đúng vào chỗ cần có.",
+  "ui": {
+    "outputFormat": "Định dạng đầu ra",
+    "outputFormatHint": "Giữ định dạng nguồn, hoặc chuyển đổi luôn trong lúc chỉnh thời gian.",
+    "keepFormat": "Giống tệp nguồn",
+    "secondsValue": "{value} giây",
+    "defaultName": "phu-de",
+    "previewTitle": "Trước và sau",
+    "colOriginal": "Bắt đầu (gốc)",
+    "unchanged": "không đổi",
+    "before": "Trước",
+    "after": "Sau",
+    "timelineCaption": "Dòng thời gian của {count} câu phụ đề gần cuối, từ {from} đến {to}. Các thanh thể hiện thời điểm bắt đầu và kết thúc thực tế; bảng bên dưới liệt kê cùng các giá trị đó.",
+    "firstLegend": "Điểm mốc đầu",
+    "lastLegend": "Điểm mốc cuối",
+    "pickCue": "Chọn câu phụ đề",
+    "pickCueHint": "Sao chép thời điểm bắt đầu hiện tại của câu vào ô bên dưới.",
+    "pickCueEmpty": "Chọn một câu…",
+    "firstOriginal": "Thời gian hiện tại của câu đầu",
+    "lastOriginal": "Thời gian hiện tại của câu cuối",
+    "useFirst": "Dùng thời điểm bắt đầu của câu đầu tiên",
+    "useLast": "Dùng thời điểm bắt đầu của câu cuối cùng",
+    "firstTarget": "Thời gian đúng của câu đầu",
+    "lastTarget": "Thời gian đúng của câu cuối",
+    "targetHint": "Thời điểm câu thoại thực sự được nói trong video, ví dụ 00:00:04,000 hoặc 0:04.",
+    "resultsTitle": "Hiệu chỉnh",
+    "statOffset": "Độ lệch tại 00:00:00",
+    "statScale": "Tỉ lệ",
+    "statStart": "Thay đổi ở câu đầu tiên",
+    "statEnd": "Thay đổi ở câu cuối cùng",
+    "verifyTitle": "Điểm mốc",
+    "verifyOk": "{point}: {from} → {to}, khớp chính xác",
+    "verifyOff": "{point}: {from} thành {to}, lệch {diff} so với thời gian đúng",
+    "errorTime": "Hãy nhập cả bốn mốc thời gian dạng h:mm:ss,mmm, m:ss hoặc số giây.",
+    "errorEqual": "Câu đầu và câu cuối có cùng thời gian hiện tại, nên không tính được hiệu chỉnh. Hãy chọn một câu gần đầu và một câu gần cuối.",
+    "errorReversed": "Thời gian hiện tại của câu cuối đứng trước câu đầu. Hãy đổi chỗ hai điểm mốc.",
+    "errorTargets": "Thời gian đúng của câu cuối phải sau thời gian đúng của câu đầu.",
+    "identityTitle": "Chưa có hiệu chỉnh",
+    "identity": "Thời gian đúng trùng với thời gian hiện tại, nên tệp không thay đổi. Hãy nhập thời điểm mỗi câu thực sự được nói.",
+    "warnScaleTitle": "Thay đổi tốc độ lớn bất thường",
+    "warnScale": "Tỉ lệ {scale} ({percent}) nằm ngoài khoảng 0.9–1.1. Lệch dần thực tế hiếm khi vượt quá vài phần trăm, nên hãy kiểm tra lỗi gõ nhầm, chẳng hạn nhập phút thành giờ.",
+    "warnOffsetTitle": "Độ lệch rất lớn",
+    "warnOffset": "Độ lệch tại 00:00:00 là {offset}, hơn một giờ. Hãy kiểm tra xem cả hai điểm mốc có cùng thuộc một video không.",
+    "tipDistanceTitle": "Hai điểm mốc quá gần nhau",
+    "tipDistance": "Hai câu cách nhau chưa đến 10 phút. Câu gần đầu và gần cuối video sẽ cho kết quả chính xác hơn.",
+    "tipConstantTitle": "Đây có vẻ là độ trễ cố định",
+    "tipConstant": "Tỉ lệ gần như bằng 1, nên mọi câu đều dịch một khoảng như nhau. Công cụ Đồng bộ phụ đề làm được việc này chỉ với một độ lệch.",
+    "negativeTitle": "Câu phụ đề trước 00:00:00",
+    "negativeText": "Đã dời về 00:00:00: {clamped}. Đã xóa vì sẽ kết thúc trước 0: {dropped}.",
+    "allBeforeZero": "Mọi câu đều sẽ kết thúc trước 00:00:00. Hãy kiểm tra lại các mốc thời gian.",
+    "loadedNext": "Giờ hãy nhập thời gian đúng cho một câu ở đầu và một câu ở cuối."
+  },
+  "steps": [
+    { "title": "Tải tệp phụ đề", "body": "Thả tệp vào, dán văn bản, hoặc dùng thử tệp mẫu. Câu đầu tiên và câu cuối cùng được điền sẵn làm điểm mốc." },
+    { "title": "Đo hai câu trong video", "body": "Phát video và ghi lại thời điểm một câu ở đầu và một câu ở cuối thực sự được nói. Câu bắt đầu ngay sau một quãng lặng là dễ canh nhất." },
+    { "title": "Nhập thời gian đúng", "body": "Gõ vào các ô **Thời gian đúng**. Độ lệch, tỉ lệ và mức thay đổi ở hai đầu được cập nhật ngay, và cả hai điểm mốc đều được kiểm tra." },
+    { "title": "Kiểm tra và tải xuống", "body": "So sánh thời gian gốc và thời gian đã sửa trong bản xem trước, rồi tải xuống theo cùng định dạng hoặc định dạng khác." }
+  ],
+  "example": {
+    "intro": "Trong tệp dài 47 phút này, câu đầu tiên muộn 1,0 giây và câu cuối cùng muộn 4,0 giây. Điểm mốc là câu 1 (`0:05.000` → `0:04.000`) và câu 10 (`46:58.000` → `46:54.000`). Kết quả là tỉ lệ 0.998934 (−0,107 %); câu ở giữa dịch 2,150 giây.",
+    "inputLabel": "Đầu vào (câu 1, 5 và 10)",
+    "input": "1\n00:00:05,000 --> 00:00:08,000\nWelcome to the evening pottery class.\n\n5\n00:18:03,300 --> 00:18:06,800\n<i>Từ từ thôi, đất còn ướt lắm.</i>\n\n10\n00:46:58,000 --> 00:47:02,000\nThanks for joining us tonight.",
+    "outputLabel": "Đầu ra (cả hai điểm mốc đều khớp chính xác)",
+    "output": "1\n00:00:04,000 --> 00:00:06,997\nWelcome to the evening pottery class.\n\n5\n00:18:01,150 --> 00:18:04,646\n<i>Từ từ thôi, đất còn ướt lắm.</i>\n\n10\n00:46:54,000 --> 00:46:57,996\nThanks for joining us tonight."
+  },
+  "sections": [
+    {
+      "heading": "Trễ cố định hay lệch dần?",
+      "body": "Hãy đo sai số ở hai chỗ trước khi chọn công cụ.\n\n- **Trễ cố định**: phụ đề muộn 2 giây ở đầu và vẫn muộn 2 giây ở cuối. Mọi câu cần dịch một khoảng như nhau, nên hãy dùng [Đồng bộ phụ đề](/vi/subtitle-sync/).\n- **Lệch dần**: sai số tăng dần theo thời gian. Trong ví dụ trên, sai số là 1,0 giây ở 0:05 và 4,0 giây ở 46:58.\n\nKhi phụ đề lệch dần, không có độ lệch đơn lẻ nào dùng được. Dịch −1 giây sửa được phần đầu nhưng phần cuối vẫn muộn 3 giây. Dịch −4 giây sửa được phần cuối nhưng làm câu đầu hiện sớm 3 giây. Công cụ sửa lệch dần tìm đường thẳng đi qua cả hai phép đo:\n\n- tỉ lệ = (46:54.000 − 0:04.000) ÷ (46:58.000 − 0:05.000) = 2810 ÷ 2813 = **0.998934**, tức −0,107 %\n- độ lệch = 4.000 − 5.000 × 0.998934 = **−0.995 s**\n\nMỗi thời gian mới bằng thời gian cũ × tỉ lệ + độ lệch. Câu 1 rơi vào 0:04.000 và câu 10 vào 46:54.000. Một câu ở giữa, tại 18:03.300, dịch −2,150 giây: nằm giữa hai mức hiệu chỉnh, đúng như mong đợi."
+    },
+    {
+      "heading": "Chọn điểm mốc tốt",
+      "body": "- **Cách xa nhau**: dùng một câu trong vài phút đầu và một câu trong vài phút cuối. Sai số 0,1 giây khi đo ít ảnh hưởng hơn nhiều trên quãng 45 phút so với quãng 5 phút.\n- **Dễ nghe**: chọn câu bắt đầu ngay sau quãng lặng, không phải giữa lúc nhiều người nói chồng lên nhau.\n- **Cùng một bản dựng video**: nếu một cảnh bị cắt hoặc thêm vào giữa hai điểm mốc, sai số sẽ nhảy vọt tại chỗ đó thay vì tăng đều. Một đường thẳng không sửa được trường hợp này. Hãy cắt tệp tại chỗ nhảy bằng [Tách phụ đề](/vi/split-subtitles/), sửa từng phần, rồi nối lại bằng [Ghép phụ đề](/vi/merge-subtitles/).\n\nSau khi sửa, hãy kiểm tra ngẫu nhiên một câu ở giữa. Nếu vẫn lệch rõ, sai số không tuyến tính và cần sửa theo từng đoạn."
+    },
+    {
+      "heading": "Lệch dần đến từ đâu",
+      "body": "Nguyên nhân phổ biến nhất là chênh lệch tốc độ khung hình: phụ đề được canh cho một phiên bản video, nhưng lại phát với phiên bản khác chạy ở tốc độ khác. Các tỉ lệ thường gặp:\n\n| Phụ đề làm cho | Video phát ở | Tỉ lệ | Sai số sau 90 phút |\n|---|---|---|---|\n| 25 fps | 23.976 fps | 1.042708 | khoảng 3 phút 51 giây |\n| 25 fps | 24 fps | 1.041667 | 3 phút 45 giây |\n| 23.976 fps | 24 fps | 0.999001 | khoảng 5,4 giây |\n\nNếu tỉ lệ tính được gần với một trong các giá trị này, [Đổi tốc độ khung hình](/vi/subtitle-frame-rate-converter/) làm được việc tương tự mà không cần đo gì cả. Tỉ lệ không khớp với tỉ lệ chuẩn nào thường là do bản dựng khác hoặc bản ghi bắt đầu muộn. [Hướng dẫn sửa lệch dần](/guides/fix-subtitle-drift/) trình bày từng trường hợp theo từng bước."
+    }
+  ],
+  "limitations": [
+    "Hiệu chỉnh là một đường thẳng. Nó không sửa được thời gian nhảy vọt tại chỗ cắt hoặc đổi chiều giữa chừng; hãy sửa những tệp đó theo từng đoạn.",
+    "Kết quả chỉ chính xác bằng hai phép đo của bạn. Sai số 0,2 giây ở một mốc thời gian sẽ làm các câu gần đó dịch đi khoảng chừng đó.",
+    "Thời lượng câu phụ đề cũng thay đổi theo tỉ lệ. Ở tỉ lệ 0.998934, một câu dài 4 giây ngắn đi 4 ms, không thể nhận ra; tỉ lệ lớn hơn nhiều sẽ làm thời gian đọc thay đổi rõ rệt.",
+    "Câu sẽ rơi vào trước 00:00:00 được bắt đầu từ 0, và câu sẽ kết thúc trước 0 bị xóa. Cả hai đều được đếm trong cảnh báo.",
+    "Công cụ này không phát video. Để đối chiếu kết quả với hình ảnh, hãy tiếp tục trong [Trình chỉnh sửa phụ đề](/vi/subtitle-editor/)."
+  ],
+  "faq": [
+    { "q": "Làm sao tìm được thời gian đúng?", "a": "Phát video bằng bất kỳ trình phát nào hiển thị thời gian hiện tại, dừng ở chỗ một câu đầu được nói và ghi lại thời gian, rồi làm tương tự với một câu gần cuối. Trong VLC, bạn có thể tiến từng khung hình bằng phím E để chính xác hơn." },
+    { "q": "Tỉ lệ 0.9989 nghĩa là gì?", "a": "Mọi thời gian được nhân với 0.9989 trước khi cộng độ lệch, nên câu càng nằm sâu trong video thì càng dịch sớm hơn nhiều: khoảng 1,1 giây cho mỗi 1000 giây video. Tỉ lệ lớn hơn 1 làm các câu phía sau dịch muộn dần." },
+    { "q": "Vì sao có dấu tích bên cạnh các điểm mốc?", "a": "Công cụ đưa cả hai mốc thời gian của bạn qua phép hiệu chỉnh đã tính và so kết quả với thời gian đúng bạn đã nhập. Dấu tích nghĩa là khớp đến từng mili giây. Nếu lệch 1 ms, đó là do làm tròn đến mili giây nguyên và sẽ không nhìn thấy được." },
+    { "q": "Khi nào nên dùng Đổi tốc độ khung hình thay thế?", "a": "Khi bạn biết hai tốc độ khung hình, ví dụ phụ đề từ bản phát hành 25 fps và video 23.976 fps. Công cụ đổi tốc độ khung hình áp dụng đúng tỉ lệ chính xác và không cần đo. Hãy dùng công cụ sửa lệch dần khi không rõ nguyên nhân hoặc tỉ lệ không theo chuẩn." },
+    { "q": "Vì sao tôi nhận cảnh báo khi tỉ lệ nằm ngoài 0.9–1.1?", "a": "Chênh lệch tốc độ khung hình phổ biến lớn nhất chỉ làm thời gian thay đổi khoảng 4,3 %. Tỉ lệ lệch từ 10 % trở lên hầu như luôn do gõ nhầm, như nhập `1:02:00` thay vì `0:01:02`, hoặc lấy câu mốc từ sai đoạn video." },
+    { "q": "Tôi có sửa được tệp vừa lệch dần vừa có chỗ cắt ở giữa không?", "a": "Được, theo từng phần. Cắt tệp tại chỗ cắt bằng [Tách phụ đề](/vi/split-subtitles/), đưa từng phần qua công cụ sửa lệch dần với điểm mốc riêng, rồi ghép chúng lại bằng [Ghép phụ đề](/vi/merge-subtitles/) trên cùng một dòng thời gian." }
+  ]
+}

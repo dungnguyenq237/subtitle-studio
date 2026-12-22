@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Tách phụ đề online – Cắt tệp SRT, VTT thành nhiều phần",
+    "description": "Tách tệp phụ đề theo mốc thời gian, số thứ tự câu, thời lượng cố định hoặc số phần. Có thể cho mỗi phần bắt đầu từ 0, xem trước các phần và tải về dạng ZIP."
+  },
+  "h1": "Tách một tệp phụ đề thành nhiều phần",
+  "intro": "Cắt một tệp phụ đề thành nhiều tệp, chẳng hạn để khớp với video bị chia thành nhiều phần hoặc để không vượt giới hạn tải lên. Chọn chỗ cắt, xem trước từng phần với số câu và khoảng thời gian, rồi tải xuống từng phần hoặc gộp chung thành một tệp ZIP.",
+  "ui": {
+    "outputFormat": "Định dạng đầu ra",
+    "outputFormatHint": "Mọi phần dùng cùng một định dạng.",
+    "keepFormat": "Giống tệp nguồn",
+    "secondsValue": "{value} giây",
+    "defaultName": "phu-de",
+    "methodLegend": "Tách theo",
+    "methodTime": "Mốc thời gian",
+    "methodCue": "Số thứ tự câu",
+    "methodDuration": "Thời lượng cố định",
+    "methodCount": "Số phần",
+    "methodCustom": "Chọn câu trong danh sách",
+    "timesLabel": "Tách tại",
+    "timesHint": "Một hoặc nhiều mốc thời gian, cách nhau bằng dấu phẩy: 45:00, 1:30:00 hoặc 00:45:00,000.",
+    "timesEmpty": "Hãy nhập ít nhất một mốc thời gian để tách.",
+    "timesInvalid": "Một mốc thời gian không hợp lệ. Hãy dùng h:mm:ss, m:ss hoặc h:mm:ss,mmm, cách nhau bằng dấu phẩy.",
+    "cuesLabel": "Bắt đầu phần mới tại câu số",
+    "cuesHint": "Một hoặc nhiều số thứ tự câu, cách nhau bằng dấu phẩy. Nhập 5 thì câu 5 sẽ là câu đầu tiên của phần 2.",
+    "cuesEmpty": "Hãy nhập ít nhất một số thứ tự câu.",
+    "cuesInvalid": "Hãy dùng số thứ tự câu từ 2 đến {count}.",
+    "minutesLabel": "Số phút mỗi phần",
+    "minutesHint": "Bắt đầu phần mới sau mỗi N phút thời gian video.",
+    "minutesInvalid": "Hãy nhập số phút lớn hơn 0.",
+    "tooManyParts": "Thiết lập này sẽ tạo ra hơn 500 phần. Hãy chọn thời lượng dài hơn.",
+    "partsLabel": "Số phần",
+    "partsHint": "Mỗi phần có số câu xấp xỉ bằng nhau (không phải cùng thời lượng).",
+    "partsInvalid": "Hãy chọn từ 2 đến {max} phần.",
+    "customHint": "Chọn một câu (nhấp vào, hoặc nhấn Enter hay Space) để bắt đầu phần mới tại đó. Chọn lại lần nữa để bỏ điểm tách.",
+    "customCaption": "Các câu phụ đề. Chọn một câu để thêm hoặc bỏ điểm tách.",
+    "colSplit": "Tách",
+    "firstPart": "Phần 1 bắt đầu tại đây",
+    "splitHere": "Phần mới bắt đầu tại đây",
+    "customFirst": "Phần 1 luôn bắt đầu từ câu đầu tiên.",
+    "customAdded": "Phần mới bắt đầu tại câu #{number}. Số phần: {parts}.",
+    "customRemoved": "Đã bỏ điểm tách tại câu #{number}. Số phần: {parts}.",
+    "customEmpty": "Hãy chọn ít nhất một câu để bắt đầu phần mới.",
+    "resetLabel": "Cho mỗi phần bắt đầu từ 00:00:00",
+    "resetHint": "Dùng khi video được cắt thành các tệp riêng tại cùng những điểm đó. Mỗi phần được dời lùi lại đúng bằng điểm tách của nó.",
+    "outputTitle": "Kết quả tách",
+    "partsTitle": "Các phần",
+    "partsCaption": "Các phần của {name}",
+    "colPart": "Tệp",
+    "colCues": "Số câu",
+    "colRange": "Khoảng thời gian gốc",
+    "colDuration": "Độ dài",
+    "colDownload": "Tải xuống",
+    "partsCount": "{count} phần",
+    "onePart": "Thiết lập này chỉ tạo ra một phần. Hãy chọn điểm tách nằm trong tệp.",
+    "emptyParts": "Đã bỏ qua các phần không có câu nào: {count}.",
+    "countAdjusted": "Để số câu mỗi phần bằng nhau, {requested} phần đã thành {count} phần.",
+    "crossing": "Số câu vẫn đang hiển thị tại điểm tách: {count}. Mỗi câu được giữ nguyên trong một phần, nên hãy kiểm tra cuối mỗi phần."
+  },
+  "steps": [
+    { "title": "Tải tệp phụ đề", "body": "Thả tệp SRT, VTT, ASS, SBV hoặc TTML vào, dán văn bản, hoặc dùng thử tệp mẫu." },
+    { "title": "Chọn chỗ tách", "body": "Nhập mốc thời gian hoặc số thứ tự câu, tách sau mỗi N phút, chọn số phần, hoặc nhấp vào các câu trong danh sách để đánh dấu điểm tách." },
+    { "title": "Xem lại các phần", "body": "Mỗi phần hiển thị tên tệp, số câu, khoảng thời gian gốc và độ dài. Bật **Cho mỗi phần bắt đầu từ 00:00:00** nếu các phần video của bạn là những tệp riêng." },
+    { "title": "Tải xuống", "body": "Tải xuống một phần, hoặc tất cả các phần cùng lúc dạng ZIP. Tệp được đặt tên theo thứ tự: `movie.part1.srt`, `movie.part2.srt` và tiếp tục như vậy." }
+  ],
+  "example": {
+    "intro": "Một video dạo phố dài 29 phút được tách tại `15:00` với **Cho mỗi phần bắt đầu từ 00:00:00** được bật. Câu 1–5 thuộc phần 1. Phần 2 bắt đầu từ câu 6, được đánh số lại từ 1 và dời lùi 15 phút.",
+    "inputLabel": "Đầu vào (city-walk.srt, câu 5–7)",
+    "input": "5\n00:12:30,000 --> 00:12:33,400\n<i>Bánh mì ở đây ngon nhất phố.</i>\n\n6\n00:15:05,200 --> 00:15:08,800\nCross the footbridge to the east bank.\n\n7\n00:18:44,000 --> 00:18:47,500\nThe murals here change every summer.",
+    "outputLabel": "Đầu ra (city-walk.part2.srt, các câu đầu)",
+    "output": "1\n00:00:05,200 --> 00:00:08,800\nCross the footbridge to the east bank.\n\n2\n00:03:44,000 --> 00:03:47,500\nThe murals here change every summer."
+  },
+  "sections": [
+    {
+      "heading": "Nên dùng cách tách nào",
+      "body": "- **Mốc thời gian** khi bạn biết video được cắt ở đâu, ví dụ `46:00` cho một bộ phim chia thành hai tệp. Bạn có thể nhập nhiều mốc: `30:00, 1:00:00`.\n- **Số thứ tự câu** khi bạn đã tìm được đúng chỗ trong trình chỉnh sửa, ví dụ câu đầu tiên sau giờ giải lao.\n- **Thời lượng cố định** cho các đoạn đều nhau, như mỗi tệp 10 phút cho nền tảng có giới hạn độ dài. Tệp dài 47 phút chia thành các phần 10 phút sẽ cho năm phần: bốn phần 10 phút và một phần 7 phút.\n- **Số phần** để chia đều các câu, ví dụ cho nhiều người dịch. Các phần có số *câu* xấp xỉ bằng nhau, nên thời lượng có thể chênh lệch rất nhiều.\n- **Chọn câu trong danh sách** khi các điểm tách không đều: chọn câu đầu tiên của mỗi phần mới."
+    },
+    {
+      "heading": "Tách phụ đề cho khớp với các phần video",
+      "body": "Nếu video đã được cắt thành các tệp riêng, phụ đề của mỗi phần phải tính lại từ 0. Ví dụ: một bộ phim dài 1:32:00 được cắt tại 46:00 thành hai tệp. Hãy tách tại `46:00` và bật **Cho mỗi phần bắt đầu từ 00:00:00**. Một câu ở 47:12.500 trong tệp gốc sẽ xuất hiện ở **1:12.500** trong phần 2, đúng chỗ nó được nói trong tệp video thứ hai.\n\nKhi tách theo số thứ tự câu hoặc theo danh sách, phần 1 giữ nguyên thời gian và mọi phần sau được dời lùi để câu đầu tiên bắt đầu ở 00:00:00. Nếu video được cắt sớm hơn câu đầu tiên đó một chút, hãy sửa phần chênh lệch còn lại bằng [Đồng bộ phụ đề](/vi/subtitle-sync/)."
+    },
+    {
+      "heading": "Câu phụ đề tại điểm tách",
+      "body": "Một câu không bao giờ bị cắt làm đôi. Nếu một câu vẫn đang hiển thị khi đến thời điểm tách, ví dụ câu từ 45:58.000 đến 46:01.500 với điểm tách ở 46:00, công cụ sẽ cảnh báo và giữ nguyên câu đó trong một phần. Hãy kiểm tra câu cuối của mỗi phần trong danh sách các phần. Nếu cần, hãy chọn thời điểm tách rơi vào quãng nghỉ giữa các câu; thời điểm đó không cần khớp với chỗ cắt video đến từng mili giây, miễn là không có câu nào nằm giữa hai điểm."
+    }
+  ],
+  "limitations": [
+    "Không có tùy chọn tách theo dung lượng tệp; hãy dùng thời lượng hoặc số phần thay thế.",
+    "**Số phần** cân bằng số câu, không phải thời lượng.",
+    "Mỗi phần giữ thông tin phần đầu tệp của tệp gốc, như style ASS hoặc ghi chú WebVTT.",
+    "Để nối các phần lại, hãy dùng [Ghép phụ đề](/vi/merge-subtitles/); việc căn các phần lại khớp nhau dựa vào độ dài video, không dựa vào điểm tách."
+  ],
+  "faq": [
+    { "q": "Phần 2 có bắt đầu từ 00:00:00 không?", "a": "Chỉ khi bạn bật **Cho mỗi phần bắt đầu từ 00:00:00**. Nếu không bật, mọi câu giữ nguyên thời gian gốc, đúng như bạn cần khi bản thân video không bị cắt." },
+    { "q": "Các tệp được đặt tên thế nào?", "a": "Theo tên tệp gốc kèm số phần: `movie.part1.srt`, `movie.part2.srt` và tiếp tục như vậy. Khi có từ 10 phần trở lên, số được thêm số 0 ở đầu (`part01`) để sắp xếp đúng. Tệp ZIP có tên `movie.parts.zip`." },
+    { "q": "Tôi có thể chỉ tải một phần không?", "a": "Được. Mỗi hàng trong danh sách các phần có nút tải xuống riêng. **Tải tất cả dạng ZIP** gộp mọi phần vào một tệp nén, được tạo ngay trong trình duyệt của bạn." },
+    { "q": "Tôi có nhập được thời gian dạng 00:45:00,000 không?", "a": "Được. Thời gian kiểu SRT với dấu phẩy trước phần mili giây vẫn được nhận diện kể cả trong danh sách phân cách bằng dấu phẩy, nên `00:45:00,000, 01:30:00,000` cho hai điểm tách." },
+    { "q": "\"Số phần\" xử lý tệp 1.000 câu thế nào?", "a": "Bốn phần sẽ có khoảng 250 câu mỗi phần. Nếu lời thoại dày ở đầu và thưa ở cuối, phần đầu sẽ bao quát ít thời gian hơn phần cuối. Hãy dùng **Thời lượng cố định** nếu cần thời lượng bằng nhau." },
+    { "q": "Tệp của tôi có bị tải lên không?", "a": "Không. Việc tách và tạo tệp ZIP diễn ra trong trình duyệt của bạn; không có gì được gửi lên máy chủ." }
+  ]
+}

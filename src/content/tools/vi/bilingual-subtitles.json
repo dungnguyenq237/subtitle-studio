@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "title": "Tạo phụ đề song ngữ – Ghép hai ngôn ngữ vào một tệp",
+    "description": "Ghép hai bản phụ đề thành một tệp SRT hoặc ASS song ngữ. Khớp câu theo thời gian hoặc số thứ tự, tự chỉnh cặp và chọn màu, ngay trên trình duyệt."
+  },
+  "h1": "Tạo phụ đề song ngữ",
+  "intro": "Ghép hai bản phụ đề, ví dụ tiếng Anh và tiếng Việt, thành một tệp hiển thị cả hai ngôn ngữ cùng lúc. Các câu phụ đề được khớp theo mốc thời gian hoặc số thứ tự, và bạn có thể tự chỉnh từng cặp trước khi tải xuống tệp SRT, ASS hoặc WebVTT.",
+  "ui": {
+    "primaryLabel": "Bản phụ đề chính",
+    "primaryTitle": "Thả tệp phụ đề chính vào đây",
+    "secondaryLabel": "Ngôn ngữ thứ hai",
+    "secondaryTitle": "Thả tệp ngôn ngữ thứ hai vào đây",
+    "secondaryHint": "Định dạng nào được hỗ trợ cũng được. Thời gian có thể lệch đôi chút so với bản chính.",
+    "optionsTitle": "Khớp câu và bố cục",
+    "matchLegend": "Khớp câu phụ đề",
+    "matchTime": "Theo mốc thời gian",
+    "matchIndex": "Theo số thứ tự",
+    "matchHint": "Khớp theo mốc thời gian xử lý được khi số câu khác nhau. Khớp theo số thứ tự chỉ đúng khi cả hai tệp được chia câu giống nhau.",
+    "toleranceLabel": "Dung sai thời gian",
+    "toleranceHint": "Hai thời điểm bắt đầu được phép cách nhau bao xa mà vẫn tính là cùng một câu.",
+    "orderLabel": "Thứ tự ngôn ngữ",
+    "orderPrimary": "Ngôn ngữ chính trước (dòng trên)",
+    "orderSecondary": "Ngôn ngữ thứ hai trước (dòng trên)",
+    "formatHint": "ASS hỗ trợ màu sắc và kiểu dáng ổn định. SRT chạy được trên nhiều trình phát hơn.",
+    "colorsLabel": "Tô màu từng ngôn ngữ",
+    "colorsHint": "Đầu ra ASS dùng hai style. Đầu ra SRT dùng thẻ <font color>, không phải trình phát nào cũng hỗ trợ.",
+    "colorPrimary": "Màu ngôn ngữ chính",
+    "colorSecondary": "Màu ngôn ngữ thứ hai",
+    "keepUnmatchedLabel": "Giữ câu không khớp thành câu riêng",
+    "keepUnmatchedHint": "Khi tắt, những dòng không có cặp ở bản còn lại sẽ bị bỏ khỏi kết quả.",
+    "alignTitle": "Xem trước cách ghép cặp",
+    "alignHint": "Kiểm tra từng cặp. Dùng menu hoặc nút mũi tên để ghép một dòng với câu khác, bỏ ghép, hoặc quyết định có giữ dòng không khớp trong tệp hay không.",
+    "realign": "Tính lại cách ghép cặp",
+    "shiftFollowingLabel": "Nút mũi tên cũng dịch mọi cặp phía sau",
+    "shiftFollowingHint": "Hữu ích khi một dòng thừa hoặc thiếu làm mọi cặp phía sau bị lệch.",
+    "resultTitle": "Tệp phụ đề song ngữ",
+    "loadedTrack": "{track}: đã tải {name} ({format}, {count} câu).",
+    "needSecondary": "Giờ hãy thêm bản phụ đề ngôn ngữ thứ hai.",
+    "needPrimary": "Giờ hãy thêm bản phụ đề chính.",
+    "alignedSummary": "Cặp đã khớp: {pairs}. Dòng chính không có cặp: {primary}. Dòng ngôn ngữ thứ hai không có cặp: {secondary}.",
+    "manualReset": "Đã tính lại cách ghép cặp, nên các chỉnh sửa thủ công đã bị xóa.",
+    "status_matched": "Đã khớp",
+    "status_offset": "Kiểm tra thời gian",
+    "status_manual": "Đã chỉnh",
+    "status_shared": "Dùng chung",
+    "status_primary_only": "Chỉ có bản chính",
+    "status_secondary_only": "Chỉ có ngôn ngữ thứ hai",
+    "statPairs": "Cặp",
+    "statPrimaryOnly": "Chỉ có bản chính",
+    "statSecondaryOnly": "Chỉ có ngôn ngữ thứ hai",
+    "statManual": "Bạn đã chỉnh",
+    "pagerLabel": "Trang của bảng",
+    "pageOf": "Trang {page} / {pages}",
+    "pagePrev": "Trang trước",
+    "pageNext": "Trang sau",
+    "keepOwn": "Giữ thành câu riêng",
+    "shiftUp": "Ghép dòng chính {n} với câu ngôn ngữ thứ hai ở trước",
+    "shiftDown": "Ghép dòng chính {n} với câu ngôn ngữ thứ hai ở sau",
+    "unpair": "Bỏ ghép",
+    "unpairLabel": "Bỏ ghép dòng chính {n}",
+    "pairWith": "Câu ngôn ngữ thứ hai ghép với dòng chính {n}",
+    "noPairing": "Không ghép",
+    "colPrimary": "Nội dung chính",
+    "colSecondary": "Nội dung ngôn ngữ thứ hai",
+    "colDelta": "Δ ms",
+    "colActions": "Chỉnh",
+    "srtColorNote": "Màu được ghi bằng thẻ <font color>. VLC và nhiều trình phát trên máy tính hiển thị được; một số TV, website và phần mềm chỉnh sửa bỏ qua hoặc hiện thẻ dưới dạng chữ. Hãy chọn ASS nếu muốn màu hiển thị ổn định.",
+    "vttColorNote": "Đầu ra WebVTT không áp dụng màu. Hãy chọn ASS hoặc SRT để tô màu từng ngôn ngữ.",
+    "assNote": "Mỗi ngôn ngữ là một style ASS riêng (Primary và Secondary), nên sau này bạn có thể chỉnh lại kiểu dáng trong trình chỉnh sửa ASS.",
+    "unmatchedTitle": "Một số dòng không có cặp ở bản còn lại",
+    "unmatchedPrimary": "Câu chính không có cặp: {list}",
+    "unmatchedSecondary": "Câu ngôn ngữ thứ hai không có cặp: {list}",
+    "droppedNote": "Số dòng không khớp bị bỏ khỏi kết quả: {count}.",
+    "keptNote": "Các dòng không khớp được giữ thành câu riêng. Hãy xem lại chúng trong phần xem trước cách ghép cặp."
+  },
+  "steps": [
+    { "title": "Thêm bản phụ đề chính", "body": "Thả, chọn hoặc dán phụ đề có thời gian đáng tin cậy nhất, thường là bản ngôn ngữ gốc. Thời gian của bản này được dùng cho mỗi dòng ghép." },
+    { "title": "Thêm ngôn ngữ thứ hai", "body": "Tải bản còn lại vào ô thứ hai. Bản này có thể ở định dạng khác và được chia câu khác." },
+    { "title": "Xem lại cách ghép cặp", "body": "Khớp theo mốc thời gian (có dung sai) hoặc theo số thứ tự. Những dòng cần chú ý được gắn nhãn; ghép lại, bỏ ghép hoặc giữ chúng bằng các nút điều khiển ở mỗi hàng." },
+    { "title": "Chọn thứ tự, màu sắc và định dạng", "body": "Đặt ngôn ngữ nào ở trên tùy bạn, tô màu từng ngôn ngữ nếu muốn, rồi chọn SRT, ASS hoặc WebVTT." },
+    { "title": "Tải xuống và chạy thử", "body": "Tải tệp xuống và phát cùng video. Tiếp tục trong [trình chỉnh sửa phụ đề](/vi/subtitle-editor/) nếu cần sửa câu chữ ở vài dòng." }
+  ],
+  "example": {
+    "intro": "Hai bản phụ đề có thời gian hơi lệch nhau trở thành một câu hiển thị cả hai ngôn ngữ. Thời gian của bản chính được giữ lại.",
+    "inputLabel": "Bản tiếng Anh và tiếng Việt",
+    "input": "English (primary)\n1\n00:00:01,000 --> 00:00:03,200\nGood morning! Did you sleep well?\n\nVietnamese (second language)\n1\n00:00:01,150 --> 00:00:03,300\nChào buổi sáng! Em ngủ ngon không?",
+    "outputLabel": "SRT song ngữ",
+    "output": "1\n00:00:01,000 --> 00:00:03,200\nGood morning! Did you sleep well?\nChào buổi sáng! Em ngủ ngon không?"
+  },
+  "sections": [
+    {
+      "heading": "Phụ đề song ngữ để học ngoại ngữ",
+      "body": "Nhìn một câu bằng ngôn ngữ bạn đã biết bên cạnh ngôn ngữ đang học giúp bạn hiểu nghĩa ngay mà không phải dừng video. Vài thói quen sau giúp việc học hiệu quả hơn:\n\n- **Bắt đầu với ngôn ngữ bạn giỏi hơn ở trên**, rồi đổi thứ tự khi đã theo kịp phần lớn lời thoại.\n- **Dùng màu dịu hơn cho ngôn ngữ hỗ trợ** để mắt bạn nhìn vào ngôn ngữ đang luyện trước.\n- **Xem lại các cảnh ngắn** chỉ với ngôn ngữ đang học, dùng cùng nguồn phụ đề, để kiểm tra mình nhớ được bao nhiêu.\n\nNếu bạn chỉ có phụ đề một ngôn ngữ, [quy trình dịch phụ đề](/vi/subtitle-translator/) giúp bạn tạo bản thứ hai trước. Bài hướng dẫn [phụ đề để học ngoại ngữ](/guides/subtitles-for-language-learning/) có thêm nhiều ý tưởng."
+    },
+    {
+      "heading": "Độ dễ đọc: hai ngôn ngữ trên màn hình",
+      "body": "Hai ngôn ngữ làm lượng chữ cần đọc tăng gấp đôi, nên kết quả dễ theo dõi hơn khi mỗi ngôn ngữ chiếm **tối đa hai dòng**. Bốn dòng chữ che mất một phần lớn khung hình và khó đọc kịp trong thời gian một câu hiển thị.\n\n- Nếu một bản có câu dài, hãy rút gọn trong [trình chỉnh sửa phụ đề](/vi/subtitle-editor/) trước khi ghép.\n- Khớp theo mốc thời gian an toàn hơn theo số thứ tự khi người dịch đã gộp hoặc tách câu.\n- Hai bản lệch nhau một khoảng nhỏ cố định là bình thường. Nếu một bản luôn sớm hoặc muộn hơn một giây trở lên, hãy chỉnh bằng [đồng bộ phụ đề](/vi/subtitle-sync/) trước rồi mới ghép.\n- Khi một câu ngôn ngữ thứ hai trùm lên hai câu chính, bạn có thể ghép nó với cả hai (câu đó hiện hai lần) hoặc giữ nó thành câu riêng."
+    },
+    {
+      "heading": "Màu sắc và khả năng hỗ trợ của trình phát",
+      "body": "Tệp **ASS** lưu màu dưới dạng style. Các trình phát hiển thị được ASS, như VLC, mpv và MPC-HC, hiện màu ổn định, và hai style (Primary và Secondary) có thể chỉnh lại sau trong trình chỉnh sửa ASS như Aegisub.\n\n**SRT** không hỗ trợ màu chính thức. Màu được ghi bằng thẻ `<font color=\"#rrggbb\">`, một quy ước không chính thức mà nhiều trình phát trên máy tính hiểu được. Một số TV, thiết bị streaming, phần mềm dựng video và website bỏ qua thẻ này, và vài nơi còn hiện nguyên thẻ dưới dạng chữ. Nếu không chắc, hãy thử trên thiết bị bạn sẽ xem, hoặc chọn ASS.\n\nMàu trong **WebVTT** cần các lớp CSS do trình phát web định nghĩa, nên công cụ này ghi WebVTT hai ngôn ngữ dạng thuần."
+    }
+  ],
+  "limitations": [
+    "Mỗi dòng ghép dùng thời điểm bắt đầu và kết thúc của bản chính. Dòng ngôn ngữ thứ hai kéo dài hơn sẽ bị cắt theo khoảng thời gian đó.",
+    "Menu ghép cặp chỉ liệt kê các câu ở gần; dùng nút mũi tên để di chuyển xa hơn.",
+    "Trong đầu ra ASS, hai ngôn ngữ là hai sự kiện riêng được trình phát xếp chồng. Trình phát không xử lý va chạm có thể vẽ chúng đè lên nhau.",
+    "Định dạng ngoài chữ nghiêng, đậm và gạch chân (vị trí, karaoke, hiệu ứng) không được đưa vào tệp ghép.",
+    "Công cụ này không dịch. Cả hai bản phải có sẵn; xem [quy trình dịch phụ đề](/vi/subtitle-translator/) để tạo bản dịch."
+  ],
+  "faq": [
+    { "q": "Công cụ có gửi phụ đề của tôi cho Google hay AI không?", "a": "Không. Cả hai tệp được đọc và ghép bằng code chạy trong trình duyệt của bạn. Không có gì bị tải lên và không dịch vụ dịch nào được liên hệ." },
+    { "q": "Nếu hai tệp có số câu khác nhau thì sao?", "a": "Hãy khớp theo mốc thời gian. Những dòng có thời điểm bắt đầu nằm trong dung sai sẽ được ghép cặp, và mọi dòng không có cặp đều được liệt kê theo số thứ tự để bạn tự ghép, giữ thành câu riêng hoặc bỏ đi." },
+    { "q": "Tôi nên dùng dung sai thời gian bao nhiêu?", "a": "500 ms phù hợp với hầu hết các bản phụ đề làm cho cùng một video. Hãy tăng lên khi một bản chạy chậm hơn một chút suốt cả video. Nếu độ lệch lớn hơn một hai giây, hãy dịch bản đó bằng [đồng bộ phụ đề](/vi/subtitle-sync/) trước." },
+    { "q": "Dấu tiếng Việt và chữ không phải Latin có được giữ nguyên không?", "a": "Có. Tệp được ghi dạng UTF-8, nên dấu tiếng Việt, chữ Trung, Nhật, Ả Rập và các hệ chữ khác được giữ đúng như trong bản phụ đề của bạn. Nếu một bản đã bị lỗi phông, hãy sửa bằng công cụ [sửa lỗi bảng mã](/vi/subtitle-encoding-fixer/) trước khi ghép." },
+    { "q": "Vì sao màu không hiển thị?", "a": "Có lẽ trình phát của bạn bỏ qua thẻ `<font>` trong SRT. Hãy xuất ASS, định dạng lưu màu dưới dạng style, hoặc kiểm tra xem trình phát có tùy chọn bật kiểu dáng phụ đề không." },
+    { "q": "Tôi có thể đặt ngôn ngữ thứ hai ở trên không?", "a": "Có. Chọn ngôn ngữ đứng trước ở mục Thứ tự ngôn ngữ. Trong SRT và WebVTT, ngôn ngữ đứng trước là dòng trên; trong ASS, ngôn ngữ đứng trước được xếp phía trên ngôn ngữ còn lại." }
+  ]
+}

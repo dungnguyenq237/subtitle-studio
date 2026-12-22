@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "title": "Sửa lỗi phông phụ đề – Sửa lỗi bảng mã, lưu UTF-8",
+    "description": "Sửa phụ đề bị lỗi phông kiểu “Tiáº¿ng Viá»‡t”. So sánh các bảng mã khả dĩ cạnh nhau, sửa mojibake và lưu tệp SRT hoặc VTT dưới dạng UTF-8."
+  },
+  "h1": "Sửa lỗi phông chữ trong phụ đề",
+  "intro": "Nếu chữ có dấu hiện thành ký hiệu lạ, có lẽ tệp phụ đề đã bị đọc sai mã hóa ký tự. Hãy so sánh các bảng mã khả dĩ cạnh nhau, sửa mojibake và lưu tệp dưới dạng UTF-8, chuẩn mà các trình phát hiện đại cần.",
+  "ui": {
+    "panelTitle": "Bảng mã",
+    "pasteNote": "Văn bản dán vào đã được trình duyệt giải mã, nên không thể đổi bảng mã gốc ở đây. Chỉ áp dụng được tính năng sửa mojibake. Để so sánh các bảng mã, hãy tải tệp gốc lên.",
+    "candidatesTitle": "Các bảng mã khả dĩ",
+    "candidatesHint": "Xếp hạng theo mức độ hợp lý của văn bản sau khi giải mã. Hãy chọn bảng mã có bản xem trước đọc đúng.",
+    "bestGuess": "Khả năng cao nhất",
+    "score": "Điểm {score}",
+    "replacements": "{count} ký tự không đọc được",
+    "confidence.high": "Độ tin cậy cao",
+    "confidence.medium": "Độ tin cậy trung bình",
+    "confidence.low": "Độ tin cậy thấp",
+    "manualLabel": "Đọc tệp theo bảng mã",
+    "manualHint": "Tệp tiếng Việt từ các chương trình Windows cũ thường là Windows-1258. Tệp Tây Âu thường là Windows-1252.",
+    "mojibakeLabel": "Sửa mojibake",
+    "mojibakeHint": "Dành cho văn bản đã bị giải mã sai bảng mã rồi lưu lại, chẳng hạn “Ã©” thay cho “é” hoặc “Tiáº¿ng” thay cho “Tiếng”.",
+    "bomLabel": "Thêm dấu thứ tự byte UTF-8 (BOM)",
+    "bomHint": "Để tắt, trừ khi trình phát cũ hoặc chương trình Windows hiển thị lỗi phông khi không có BOM.",
+    "vietnameseTitle": "Phụ đề tiếng Việt",
+    "vietnameseNote": "Công cụ giải mã được tệp Unicode (UTF-8) và Windows-1258. Tệp soạn cho phông chữ cũ VNI hoặc TCVN3 (ABC) không phải là một bảng mã ký tự: chữ hiển thị phụ thuộc vào phông đặc biệt, và công cụ này không chuyển đổi được. Hãy dùng công cụ chuyển mã tiếng Việt cho các tệp đó, rồi quay lại để lưu dưới dạng UTF-8.",
+    "resultTitle": "Kết quả UTF-8",
+    "bomFound": "Tệp này bắt đầu bằng dấu thứ tự byte (BOM) của {encoding}. Dấu này được bỏ khỏi văn bản. Hãy chọn bên dưới có thêm BOM UTF-8 vào tệp xuất ra hay không.",
+    "decodedAs": "Đọc theo {encoding}",
+    "pastedMeta": "Văn bản đã dán",
+    "exportAs": "UTF-8 {bom}",
+    "withBom": "có BOM",
+    "withoutBom": "không BOM",
+    "fixesMeta": "{count} chỗ sửa mojibake",
+    "mojibakeFixed": "Đã chuyển {count} chuỗi ký tự lỗi về đúng ký tự mong muốn. Hãy kiểm tra kỹ tên riêng và từ hiếm gặp.",
+    "mojibakeNone": "Không tìm thấy kiểu mojibake điển hình nào, nên văn bản không bị thay đổi.",
+    "lostTitle": "{count} ký tự không đọc được",
+    "lostTextFile": "Chúng hiển thị thành �. Hãy thử một bảng mã khác ở trên. Nếu bảng mã nào cũng hiện ký tự này, các ký tự đó đã bị mất khi lưu tệp và không thể khôi phục.",
+    "lostTextPaste": "Chúng hiển thị thành �. Ký tự gốc đã bị mất trước khi văn bản đến trang này và không thể khôi phục. Hãy tải tệp gốc lên nếu bạn còn giữ.",
+    "uncertainty": "Nhận diện bảng mã là một phỏng đoán có cơ sở, không chắc chắn tuyệt đối. Tệp ngắn và tệp có ít chữ có dấu là khó nhận diện nhất. Hãy đọc bản xem trước trước khi tải xuống.",
+    "statusLoaded": "Đã tải {name}. Tìm thấy {count} bảng mã khả dĩ.",
+    "statusMojibake": "{name} có vẻ chứa mojibake, nên tùy chọn Sửa mojibake đã được bật. Hãy so sánh bản xem trước với nội dung bạn mong đợi.",
+    "statusPasted": "Đã tải văn bản. Với văn bản dán vào, chỉ áp dụng được tính năng sửa mojibake.",
+    "statusChosen": "Đang hiển thị văn bản đọc theo {encoding}.",
+    "enc.utf-8": "UTF-8 (Unicode)",
+    "enc.utf-16le": "UTF-16 LE (Unicode)",
+    "enc.utf-16be": "UTF-16 BE (Unicode)",
+    "enc.windows-1252": "Windows-1252 (Tây Âu)",
+    "enc.windows-1258": "Windows-1258 (Tiếng Việt)",
+    "enc.iso-8859-1": "ISO-8859-1 (Latin-1)",
+    "enc.windows-1250": "Windows-1250 (Trung Âu)",
+    "enc.windows-1251": "Windows-1251 (Kirin)",
+    "enc.shift_jis": "Shift_JIS (Tiếng Nhật)",
+    "enc.gb18030": "GB18030 (Tiếng Trung giản thể)",
+    "enc.big5": "Big5 (Tiếng Trung phồn thể)",
+    "enc.euc-kr": "EUC-KR (Tiếng Hàn)"
+  },
+  "steps": [
+    {
+      "title": "Tải tệp gốc lên",
+      "body": "Chọn tệp phụ đề đang bị lỗi phông. Tải tệp lên, thay vì dán văn bản, giúp công cụ đọc được các byte gốc."
+    },
+    {
+      "title": "So sánh các bảng mã",
+      "body": "Mỗi thẻ hiển thị tệp được giải mã theo một bảng mã khác nhau. Hãy chọn thẻ có chữ có dấu hiển thị đúng, hoặc chọn một bảng mã trong danh sách."
+    },
+    {
+      "title": "Sửa mojibake nếu cần",
+      "body": "Nếu văn bản đã bị lưu ở dạng lỗi, chẳng hạn “Tiáº¿ng”, hãy bật **Sửa mojibake**."
+    },
+    {
+      "title": "Tải xuống dạng UTF-8",
+      "body": "Kiểm tra bản xem trước rồi tải xuống. Chỉ thêm BOM nếu trình phát cũ cần đến."
+    }
+  ],
+  "example": {
+    "intro": "Phụ đề tiếng Việt được lưu dạng UTF-8, bị mở bằng Windows-1252 rồi lưu lại, trước và sau khi sửa mojibake:",
+    "inputLabel": "Bị lỗi",
+    "input": "1\n00:00:01,000 --> 00:00:03,500\nChÃ o buá»•i sÃ¡ng, máº¹ Æ¡i!",
+    "outputLabel": "Đã sửa",
+    "output": "1\n00:00:01,000 --> 00:00:03,500\nChào buổi sáng, mẹ ơi!"
+  },
+  "sections": [
+    {
+      "heading": "Mojibake là gì",
+      "body": "Tệp văn bản được lưu dưới dạng các byte, và bảng mã là quy tắc biến byte thành chữ. Nếu một chương trình đọc các byte theo quy tắc khác với quy tắc đã dùng khi ghi, bạn sẽ gặp mojibake: chữ sai thế chỗ chữ đúng.\n\nTrường hợp phổ biến nhất là tệp UTF-8 bị đọc thành Windows-1252. Trong UTF-8, “é” được lưu bằng hai byte. Windows-1252 đọc mỗi byte thành một ký tự riêng, nên “é” biến thành “Ã©”. Nếu văn bản lỗi đó lại được lưu, tệp sẽ thực sự chứa “Ã©”. Chọn bảng mã khác lúc này không còn tác dụng, vì phần lỗi đã trở thành một phần của văn bản. **Sửa mojibake** đảo ngược bước đó đối với các kiểu lỗi phổ biến."
+    },
+    {
+      "heading": "Vì sao phụ đề tiếng Việt hay bị lỗi phông",
+      "body": "Tiếng Việt có nhiều chữ cái mang dấu chồng (ắ, ề, ữ). Trong UTF-8, phần lớn những chữ này chiếm ba byte, nên giải mã sai sẽ làm hỏng gần như mọi từ: “Tiếng Việt” trở thành “Tiáº¿ng Viá»‡t”.\n\nCác tệp tiếng Việt cũ còn có những nguồn gốc khác:\n\n- **Windows-1258** là một bảng mã thực sự được phần mềm Windows cũ sử dụng. Công cụ này đọc được.\n- **VNI và TCVN3 (ABC)** là các hệ thống dựa trên phông chữ. Tệp chứa các byte phương Tây thông thường, chỉ trông giống tiếng Việt khi đã cài phông đặc biệt. Chúng không phải bảng mã, nên công cụ này không giải mã được. Hãy chuyển đổi chúng bằng công cụ chuyển mã tiếng Việt chuyên dụng trước.\n\nBài hướng dẫn [sửa lỗi bảng mã phụ đề tiếng Việt](/guides/fix-vietnamese-subtitle-encoding/) đi qua từng trường hợp."
+    },
+    {
+      "heading": "Giải thích về dấu thứ tự byte (BOM)",
+      "body": "BOM là một dấu hiệu vô hình ở ngay đầu tệp, báo rằng “đây là Unicode”. Với UTF-8, đó là ba byte: `EF BB BF`. Hầu hết trình phát và website hiện đại không cần đến nó, và một số công cụ cũ hiển thị nó thành ký tự lạ (`ï»¿`) ở đầu câu phụ đề đầu tiên. Tuy nhiên, một số chương trình Windows và đầu phát TV đời cũ chỉ nhận ra UTF-8 khi có BOM.\n\nNếu tệp gốc có BOM, công cụ sẽ thông báo và bỏ nó khỏi văn bản. Mặc định, tệp xuất ra không có BOM. Chỉ bật tùy chọn này nếu trình phát của bạn hiển thị lỗi phông khi không có BOM."
+    }
+  ],
+  "limitations": [
+    "Ký tự đã bị thay bằng `?` hoặc `�` trước khi tệp đến tay bạn thì đã mất. Không công cụ nào khôi phục được, vì thông tin gốc không còn trong tệp.",
+    "Nhận diện là phỏng đoán có xếp hạng. Tệp ngắn, hoặc tệp có ít chữ không thuộc tiếng Anh, có thể giải mã hợp lý theo nhiều bảng mã, nên hãy đọc bản xem trước.",
+    "Không hỗ trợ văn bản tiếng Việt dùng phông VNI và TCVN3 (ABC).",
+    "Tính năng sửa mojibake đảo ngược trường hợp UTF-8 bị đọc thành Windows-1252 hoặc Latin-1. Văn bản bị lỗi hai lần, hoặc qua các bảng mã khác, có thể chỉ được sửa một phần."
+  ],
+  "faq": [
+    {
+      "q": "Vì sao phụ đề của tôi hiện “Ã©” hoặc “Ä‘” thay cho chữ có dấu?",
+      "a": "Tệp là UTF-8 nhưng bị đọc thành Windows-1252 hoặc Latin-1. Nếu do trình phát gây ra, lưu tệp dưới dạng UTF-8 (có thể kèm BOM) thường sẽ khắc phục được. Nếu chính tệp đã chứa văn bản lỗi, hãy bật **Sửa mojibake**."
+    },
+    {
+      "q": "Tôi nên chọn bảng mã nào cho tiếng Việt?",
+      "a": "Hãy thử UTF-8 trước, rồi đến Windows-1258. Nếu cả hai bản xem trước đều không đọc đúng và tệp đến từ một chương trình tiếng Việt cũ, có thể tệp dùng phông VNI hoặc TCVN3, loại mà công cụ này không chuyển đổi được."
+    },
+    {
+      "q": "Có khôi phục được ký tự hiển thị thành dấu chấm hỏi không?",
+      "a": "Không. Khi một chương trình đã thay ký tự bằng `?` hoặc `�` rồi lưu tệp, ký tự gốc đã mất. Hãy tìm một bản sao cũ hơn của tệp."
+    },
+    {
+      "q": "Tôi có nên thêm BOM không?",
+      "a": "Thường là không. Chỉ thêm khi trình phát cũ hoặc chương trình Windows vẫn hiển thị lỗi phông sau khi bạn đã lưu dạng UTF-8."
+    },
+    {
+      "q": "Vì sao tôi không chọn được bảng mã cho văn bản dán vào?",
+      "a": "Khi văn bản được dán, hệ thống đã chuyển các byte thành ký tự. Các byte gốc không còn nữa, nên chỉ tính năng sửa mojibake có thể giúp. Hãy tải tệp gốc lên để so sánh các bảng mã."
+    },
+    {
+      "q": "Tệp của tôi có bị tải lên để nhận diện bảng mã không?",
+      "a": "Không. Việc nhận diện và chuyển đổi chạy trong trình duyệt của bạn. Tệp không bao giờ rời khỏi thiết bị."
+    }
+  ]
+}

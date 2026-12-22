@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Chuyển TTML sang SRT – Đổi phụ đề DFXP, XML sang SRT",
+    "description": "Chuyển phụ đề TTML hoặc DFXP (XML) sang SRT. Đọc thời gian begin/end và dạng offset, ngắt dòng <br/>, chữ nghiêng; báo rõ kiểu dáng và vùng bị lược bỏ."
+  },
+  "h1": "Chuyển TTML / DFXP sang SRT",
+  "intro": "Chuyển các tệp phụ đề Timed Text dạng XML (`.ttml`, `.dfxp`, `.xml`), vốn phổ biến trong quy trình truyền hình và nền tảng streaming, thành phụ đề `.srt` đơn giản mà mọi trình phát và phần mềm chỉnh sửa đều đọc được.",
+  "ui": {
+    "options": "Tùy chọn",
+    "stripFormatting": "Bỏ chữ nghiêng, đậm và gạch chân",
+    "stripFormattingHint": "Mặc định, đoạn chữ nghiêng và đậm sẽ thành <i> và <b>. Đánh dấu ô này nếu muốn văn bản thuần hoàn toàn.",
+    "voicePrefix": "Thêm tên người nói làm nhãn",
+    "voicePrefixHint": "Khi tệp có ghi người nói, tên sẽ được thêm dạng \"Tên: \" trước lời thoại.",
+    "lineEnding": "Ký tự xuống dòng",
+    "lineEndingHint": "Chỉ chọn Windows (CRLF) cho đầu phát phần cứng đời cũ hoặc phần mềm bắt buộc dùng kiểu này.",
+    "lineEndingLf": "Chuẩn (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Trước và sau",
+    "previewNote": "Phần <body> của tệp TTML đặt cạnh những dòng đầu tiên của kết quả SRT.",
+    "wrongFormatTitle": "Đây không phải tệp TTML hay DFXP",
+    "wrongFormat": "Văn bản này có vẻ là {detected}, không phải {expected}. Công cụ vẫn chuyển sang SRT, hãy kiểm tra lại kết quả.",
+    "suggestTool": "Công cụ phù hợp hơn cho tệp này:",
+    "defaultFilename": "phu-de",
+    "sampleName": "ferry-timetable.ttml",
+    "sample": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<tt xmlns=\"http://www.w3.org/ns/ttml\" xmlns:tts=\"http://www.w3.org/ns/ttml#styling\" xml:lang=\"en\">\n  <head>\n    <styling>\n      <style xml:id=\"s1\" tts:color=\"white\" tts:fontFamily=\"proportionalSansSerif\"/>\n    </styling>\n    <layout>\n      <region xml:id=\"bottom\" tts:origin=\"10% 80%\" tts:extent=\"80% 15%\"/>\n    </layout>\n  </head>\n  <body>\n    <div>\n      <p xml:id=\"c1\" begin=\"00:00:01.000\" end=\"00:00:03.500\" region=\"bottom\" style=\"s1\">The ferry leaves every forty minutes.</p>\n      <p xml:id=\"c2\" begin=\"00:00:04.000\" end=\"00:00:07.250\" region=\"bottom\">Tickets are sold at the kiosk<br/>next to the pier.</p>\n      <p xml:id=\"c3\" begin=\"00:00:07.750\" end=\"00:00:10.000\" region=\"bottom\"><span tts:fontStyle=\"italic\">Last boat at 22:10.</span></p>\n      <p xml:id=\"c4\" begin=\"10.5s\" end=\"13s\" region=\"bottom\">Chuyến cuối lúc 22:10.</p>\n    </div>\n  </body>\n</tt>\n"
+  },
+  "steps": [
+    { "title": "Thêm tệp TTML hoặc DFXP", "body": "Thả tệp phụ đề `.ttml`, `.dfxp` hoặc `.xml` vào, chọn tệp hoặc dán nội dung XML. Công cụ nhận diện tệp dựa trên nội dung, không chỉ dựa vào phần mở rộng." },
+    { "title": "Chọn tùy chọn định dạng", "body": "Mặc định, các đoạn chữ nghiêng, đậm và gạch chân được giữ lại dưới dạng thẻ SRT. Đánh dấu tùy chọn để bỏ chúng nếu muốn văn bản thuần." },
+    { "title": "Kiểm tra phần bị lược bỏ", "body": "SRT không lưu được vùng hiển thị, màu sắc, phông chữ và các kiểu dáng TTML khác. Phần cảnh báo liệt kê từng loại kèm số lượng, cùng những đoạn không đọc được." },
+    { "title": "Tải xuống tệp .srt", "body": "Mỗi đoạn có thời gian sẽ trở thành một dòng phụ đề SRT được đánh số." }
+  ],
+  "example": {
+    "intro": "Mỗi `<p>` có `begin` và `end` trở thành một dòng phụ đề. `<br/>` chuyển thành ngắt dòng và `<span>` chữ nghiêng thành `<i>`. Thời gian dạng offset như `10.5s` cũng được chuyển đổi.",
+    "inputLabel": "Đầu vào TTML",
+    "input": "<body>\n  <div>\n    <p begin=\"00:00:04.000\" end=\"00:00:07.250\" region=\"bottom\">Tickets are sold at the kiosk<br/>next to the pier.</p>\n    <p begin=\"00:00:07.750\" end=\"00:00:10.000\"><span tts:fontStyle=\"italic\">Last boat at 22:10.</span></p>\n    <p begin=\"10.5s\" end=\"13s\">Chuyến cuối lúc 22:10.</p>\n  </div>\n</body>",
+    "outputLabel": "Đầu ra SRT",
+    "output": "1\n00:00:04,000 --> 00:00:07,250\nTickets are sold at the kiosk\nnext to the pier.\n\n2\n00:00:07,750 --> 00:00:10,000\n<i>Last boat at 22:10.</i>\n\n3\n00:00:10,500 --> 00:00:13,000\nChuyến cuối lúc 22:10."
+  },
+  "sections": [
+    {
+      "heading": "TTML, DFXP và các định dạng họ hàng",
+      "body": "**TTML** (Timed Text Markup Language) là tiêu chuẩn W3C cho phụ đề viết bằng XML. **DFXP** (Distribution Format Exchange Profile) là tên của một profile TTML thời kỳ đầu, và nhiều công cụ vẫn xuất tệp `.dfxp`; về cấu trúc, chúng là cùng một loại tài liệu, và công cụ này đọc được cả hai.\n\nBạn thường gặp TTML khi phụ đề đến từ hệ thống truyền hình, tệp xuất từ nền tảng streaming, đơn vị làm phụ đề chuyên nghiệp hoặc các trình phát video thời Flash. Các profile ngành như SMPTE-TT, EBU-TT và IMSC cũng được xây dựng trên TTML; thời gian và nội dung của chúng được chuyển đổi theo cùng cách, còn siêu dữ liệu riêng của từng profile sẽ bị lược bỏ."
+    },
+    {
+      "heading": "Cách đọc thời gian",
+      "body": "TTML cho phép biểu diễn thời gian theo nhiều cách, và tệp thực tế thường trộn lẫn chúng:\n\n- **Thời gian đồng hồ**: `begin=\"00:00:04.000\"` hoặc `00:00:04.25`.\n- **Thời gian offset**: `begin=\"10.5s\"`, `\"1500ms\"` hoặc `\"2m\"`.\n- **Thời lượng** thay cho thời điểm kết thúc: `begin=\"4s\" dur=\"3.25s\"`.\n- **Khung hình và tick**: `00:00:04:12` (khung hình) hoặc `\"40000000t\"` (tick), được tính theo tốc độ khung hình hoặc tốc độ tick khai báo trên phần tử `<tt>`.\n\nMọi kết quả được làm tròn đến mili giây, đúng độ chính xác của SRT. Nếu không đọc được thời gian của một đoạn, đoạn đó sẽ bị bỏ qua và được liệt kê trong phần cảnh báo thay vì bị đoán bừa."
+    },
+    {
+      "heading": "SRT giữ được gì và không giữ được gì",
+      "body": "Được giữ lại: nội dung, ngắt dòng từ `<br/>`, thời gian, cùng chữ nghiêng, đậm và gạch chân từ `tts:fontStyle`, `tts:fontWeight` và `tts:textDecoration`.\n\nBị lược bỏ và có báo cáo:\n\n- **Vùng hiển thị và vị trí** (`tts:origin`, `tts:extent`, `tts:textAlign`). Phụ đề đặt ở đầu màn hình trong TTML sẽ hiện ở cuối màn hình trên hầu hết trình phát SRT.\n- **Màu sắc, phông chữ và nền** từ phần tử `<style>` và thuộc tính `tts:` nội dòng.\n- **Siêu dữ liệu** trong `<head>`, như tiêu đề, agent và thông báo bản quyền.\n- **Mã định danh phần tử** (`xml:id`); các dòng phụ đề SRT được đánh số lại từ 1.\n\nNếu phụ đề dùng cho trình phát web, chuyển sang [WebVTT](/vi/subtitle-converter/) sẽ giữ được nhiều thông tin vị trí hơn. Với tệp hoàn toàn không mở được, xem [cách khắc phục định dạng phụ đề không được hỗ trợ](/guides/troubleshoot-unsupported-subtitle-formats/)."
+    }
+  ],
+  "limitations": [
+    "Vùng hiển thị, màu sắc, phông chữ và các kiểu dáng TTML khác bị lược bỏ; báo cáo mất mát liệt kê từng loại.",
+    "Kiểu dáng động (`<set>`) và thời gian lồng nhau ngoài cấp đoạn và phần tử cha được đơn giản hóa thành một dòng phụ đề cho mỗi đoạn.",
+    "Phụ đề dạng hình ảnh (profile tham chiếu ảnh PNG) không chứa văn bản nên không thể chuyển đổi.",
+    "Mỗi lần một tệp, tối đa 10 MB, trên trình duyệt hiện đại có bật JavaScript."
+  ],
+  "faq": [
+    { "q": "Tệp TTML của tôi có bị tải lên không?", "a": "Không. XML được phân tích ngay trong trình duyệt và phụ đề vẫn nằm trên thiết bị của bạn." },
+    { "q": "TTML và DFXP khác nhau thế nào?", "a": "DFXP là một profile đời đầu của TTML. Tệp mang phần mở rộng nào thì cũng dùng cùng cấu trúc XML, và công cụ này xử lý được cả hai." },
+    { "q": "Tệp của tôi có đuôi .xml. Có dùng được không?", "a": "Có, nếu đó là tài liệu TTML (có phần tử gốc `<tt>`). Định dạng được nhận diện từ nội dung." },
+    { "q": "Vì sao một số phụ đề giờ hiện ở dưới thay vì ở trên?", "a": "SRT không có cách định vị chuẩn nên vùng hiển thị TTML bị lược bỏ. Trình phát sẽ hiển thị mọi dòng phụ đề ở vị trí mặc định." },
+    { "q": "Công cụ có xử lý mốc thời gian theo khung hình không?", "a": "Có. Giá trị khung hình và tick được chuyển đổi theo tốc độ khung hình và tốc độ tick khai báo trong tệp; nếu tệp không khai báo, giá trị mặc định của TTML sẽ được áp dụng." }
+  ]
+}

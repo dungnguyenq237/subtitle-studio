@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Xóa mốc thời gian khỏi phụ đề và bản chép lời",
+    "description": "Bỏ mốc thời gian và số thứ tự khỏi tệp SRT, VTT và phụ đề khác, hoặc mốc [00:01:02] trong bản chép lời. Con số trong lời thoại được giữ nguyên. Xử lý ngay trên máy."
+  },
+  "h1": "Xóa mốc thời gian khỏi phụ đề và bản chép lời",
+  "intro": "Dán tệp phụ đề hoặc bản chép lời có mốc thời gian để chỉ lấy lại phần chữ. Dòng thời gian, số thứ tự và mốc chèn trong dòng như `[00:01:02]` sẽ bị xóa; những con số nằm trong lời nói vẫn được giữ nguyên.",
+  "ui": {
+    "dropHint": "Tệp phụ đề (SRT, VTT, ASS, SBV, TTML) hoặc bản chép lời có mốc thời gian · tối đa {size}",
+    "options": "Tùy chọn",
+    "keepBlankLines": "Giữ dòng trống",
+    "keepBlankLinesHint": "Giữ các dòng trống giữa các câu phụ đề hoặc đoạn văn. Tắt đi để mỗi câu phụ đề gọn trên một dòng.",
+    "stripFormatting": "Bỏ thẻ định dạng",
+    "stripFormattingHint": "Bỏ thẻ <i>, <b>, <font> và thẻ ASS {\\…} để chỉ còn chữ thuần.",
+    "previewTitle": "Trước và sau",
+    "previewNote": "Những dòng đầu tiên của văn bản khi còn và khi đã bỏ mốc thời gian.",
+    "nothingLeft": "Không còn chữ nào sau khi xóa mốc thời gian. Hãy kiểm tra xem tệp có chứa lời thoại không.",
+    "detectedSubtitle": "Phụ đề {format}",
+    "detectedTranscript": "Bản chép lời",
+    "statLines": "{count} dòng",
+    "statRemoved": "Đã xóa {count} dòng",
+    "statWords": "{count} từ",
+    "defaultFilename": "ban-chep-loi",
+    "sampleName": "small-town-radio-ep12.txt",
+    "sample": "[00:00:00] Host: Welcome to episode 12 of Small Town Radio.\n[00:00:06] Host: Today we talk about the 1998 flood and the bridge that survived it.\n[00:00:15] Guest: I was nine. We watched the water from the school roof for 3 days.\n\n[00:01:02] Host: How long did the cleanup take?\n[00:01:05] Guest: About four months. The bakery on 5th Street reopened first.\n[00:01:12] Guest: Tiệm bánh mì là nơi mở cửa lại đầu tiên.\n"
+  },
+  "steps": [
+    { "title": "Thêm văn bản hoặc tệp", "body": "Thả tệp phụ đề (SRT, VTT, ASS, SBV hoặc TTML) hoặc bản chép lời xuất từ ứng dụng họp trực tuyến, podcast hay chuyển giọng nói thành văn bản. Bạn cũng có thể dán văn bản trực tiếp." },
+    { "title": "Chọn cách trình bày", "body": "Giữ dòng trống để giữ khoảng cách giữa các câu phụ đề hoặc đoạn văn, hoặc tắt tùy chọn này để có văn bản gọn." },
+    { "title": "So sánh trước và sau", "body": "Bản xem trước hiển thị văn bản gốc cạnh văn bản đã làm sạch, kèm số dòng còn lại và số dòng đã xóa, để bạn chắc chắn không mất nội dung quan trọng." },
+    { "title": "Sao chép hoặc tải xuống", "body": "Sao chép văn bản hoặc lưu thành tệp `.txt` UTF-8." }
+  ],
+  "example": {
+    "intro": "Mốc thời gian trong ngoặc vuông ở đầu mỗi dòng bị xóa. Nhãn người nói và các con số như 12, 1998 và 5th Street được giữ lại vì chúng là một phần nội dung.",
+    "inputLabel": "Bản chép lời có mốc thời gian",
+    "input": "[00:00:00] Host: Welcome to episode 12 of Small Town Radio.\n[00:00:06] Host: Today we talk about the 1998 flood.\n[00:01:05] Guest: The bakery on 5th Street reopened first.",
+    "outputLabel": "Văn bản đã làm sạch",
+    "output": "Host: Welcome to episode 12 of Small Town Radio.\nHost: Today we talk about the 1998 flood.\nGuest: The bakery on 5th Street reopened first."
+  },
+  "sections": [
+    {
+      "heading": "Những mốc thời gian nào bị xóa",
+      "body": "Công cụ nhận biết hai loại đầu vào và xử lý mỗi loại theo cách riêng.\n\n**Tệp phụ đề.** Trong SRT, WebVTT, SBV, ASS và TTML, thời gian nằm ở vị trí cố định: số thứ tự và dòng `-->` trong SRT, dòng thời gian và phần đầu tệp trong WebVTT, khoảng thời gian trong SBV, các trường của mỗi dòng `Dialogue:` trong ASS, và thuộc tính `begin`/`end` trong TTML. Những phần đó bị xóa, còn nội dung phụ đề được giữ lại.\n\n**Bản chép lời.** Tệp xuất từ ứng dụng ghi âm cuộc họp, công cụ podcast và dịch vụ chuyển giọng nói thành văn bản thường đặt mốc ở đầu mỗi dòng hoặc mỗi lượt nói, ví dụ:\n\n- `[00:01:02] Text` hoặc `(01:02) Text`\n- `00:01:02 Speaker: Text`\n- `01:02 - Text`\n\nNhững mốc này bị xóa ở bất cứ đâu chúng mở đầu một dòng."
+    },
+    {
+      "heading": "Con số trong lời thoại được bảo vệ",
+      "body": "Kiểu tìm và thay thế đơn giản, xóa mọi con số hay mọi mẫu `hh:mm:ss`, cũng sẽ phá hỏng nội dung: năm, giá tiền, địa chỉ, tỉ số và giờ giấc mà người nói nhắc đến (\"chuyến phà cuối rời bến lúc 22:10\"). Công cụ này chỉ xóa mốc thời gian khi nó thực sự đóng vai trò mốc thời gian, tức là ở đầu dòng hoặc là dòng thời gian của phụ đề, và không đụng đến con số ở giữa câu.\n\nDù vậy, hãy luôn xem lướt bản xem trước. Một dòng trong bản chép lời thực sự bắt đầu bằng giờ giấc (\"10:30 là giờ chúng tôi mở cửa\") có thể trông y hệt một mốc thời gian."
+    },
+    {
+      "heading": "Khi nào nên dùng công cụ này thay cho trình chuyển đổi",
+      "body": "Dùng **Xóa mốc thời gian** khi đầu vào là bản chép lời có mốc viết thẳng vào văn bản, hoặc khi bạn không chắc tệp thuộc định dạng nào và chỉ cần lấy phần chữ.\n\nDùng [Chuyển SRT sang TXT](/vi/srt-to-txt/) hoặc [Chuyển VTT sang TXT](/vi/vtt-to-txt/) khi bạn bắt đầu từ một tệp phụ đề chuẩn và muốn kiểm soát nhiều hơn: gộp các dòng thành đoạn văn, giữ hoặc bỏ tên người nói, hay xóa các dòng lặp của phụ đề tự động. Bài hướng dẫn [xóa mốc thời gian khỏi phụ đề](/guides/remove-timestamps-from-subtitles/) so sánh các cách làm này."
+    }
+  ],
+  "limitations": [
+    "Dòng thực sự bắt đầu bằng giờ giấc được nói ra (ví dụ \"10:30 thì tôi rảnh\") có thể bị nhầm là mốc thời gian; hãy kiểm tra bản xem trước.",
+    "Mốc thời gian ở giữa dòng được giữ lại để tránh xóa nhầm giờ giấc trong lời thoại.",
+    "Công cụ này không gộp các dòng lặp của phụ đề tự động dạng cuộn; hãy dùng [Chuyển VTT sang TXT](/vi/vtt-to-txt/) cho trường hợp đó.",
+    "Mỗi lần một tệp, tối đa 10 MB, trên trình duyệt hiện đại có bật JavaScript."
+  ],
+  "faq": [
+    { "q": "Văn bản của tôi có bị tải lên đâu không?", "a": "Không. Mốc thời gian được xóa bằng code chạy trong trình duyệt của bạn; văn bản không bao giờ rời khỏi thiết bị." },
+    { "q": "Công cụ có xóa các con số thuộc nội dung không?", "a": "Không. Chỉ mốc ở đầu dòng và dòng thời gian của phụ đề bị xóa. Năm, giá tiền và giờ giấc được nhắc đến trong câu vẫn được giữ." },
+    { "q": "Có dùng được với bản chép lời từ Zoom, Teams hoặc podcast không?", "a": "Có, miễn là mốc thời gian nằm ở đầu mỗi dòng hoặc mỗi lượt nói, vốn là cách trình bày của hầu hết bản chép lời xuất ra." },
+    { "q": "Tên người nói sẽ ra sao?", "a": "Được giữ lại. Chỉ mốc thời gian đứng trước tên bị xóa." },
+    { "q": "Sau này tôi có thể thêm lại mốc thời gian không?", "a": "Không. Thông tin thời gian bị loại bỏ hoàn toàn. Hãy giữ tệp gốc nếu bạn có thể cần lại phần thời gian." }
+  ]
+}

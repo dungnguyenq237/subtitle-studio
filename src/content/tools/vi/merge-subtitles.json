@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "title": "Ghép phụ đề online – Nối tệp SRT, VTT và ASS",
+    "description": "Nối các tệp phụ đề nối tiếp nhau hoặc trên cùng một dòng thời gian. Sắp xếp tệp, đặt độ lệch riêng, tìm câu chồng nhau và tải về một tệp đã đánh số lại."
+  },
+  "h1": "Ghép nhiều tệp phụ đề thành một",
+  "intro": "Ghép phụ đề của các phần trong một video bị chia nhỏ, hoặc các bản phụ đề bổ sung như biển hiệu và lời bài hát cho cùng một video. Sắp xếp các tệp theo thứ tự, đặt độ lệch riêng cho từng tệp nếu cần, và nhận về một tệp đã đánh số lại, sắp theo thời gian. Các câu chồng nhau được liệt kê trước khi bạn tải xuống.",
+  "ui": {
+    "outputFormat": "Định dạng đầu ra",
+    "outputFormatHint": "Mặc định là định dạng của tệp đầu tiên trong danh sách.",
+    "keepFirst": "Giống tệp đầu tiên",
+    "secondsValue": "{value} giây",
+    "defaultName": "phu-de",
+    "previewTitle": "Các câu đã ghép",
+    "filesTitle": "Tệp theo thứ tự ghép",
+    "filesHint": "Kéo tay nắm, hoặc dùng Lên và Xuống, để đổi thứ tự. Độ lệch của một tệp được cộng vào mọi câu trong tệp đó.",
+    "filesEmpty": "Chưa có tệp nào. Hãy thêm từ hai tệp phụ đề trở lên ở trên.",
+    "dragHint": "Kéo để sắp xếp lại",
+    "itemMeta": "Vị trí {position} · {format} · {count} câu · {range}",
+    "moveUp": "Đưa {name} lên",
+    "moveUpShort": "Lên",
+    "moveDown": "Đưa {name} xuống",
+    "moveDownShort": "Xuống",
+    "remove": "Xóa {name}",
+    "removeShort": "Xóa",
+    "offsetLabel": "Độ lệch cho {name}",
+    "offsetHint": "2.5, -1.25, 1500ms hoặc 00:52:10.000",
+    "offsetInvalid": "Độ lệch cho {name} không hợp lệ. Hãy dùng số giây (2.5), mili giây (1500ms) hoặc mốc thời gian (00:52:10.000).",
+    "added": "Đã thêm {count} tệp. Số tệp đang ghép: {total}.",
+    "moved": "Đã chuyển {name} đến vị trí {position} trên {total}.",
+    "removed": "Đã xóa {name} khỏi danh sách ghép.",
+    "needTwo": "Hãy thêm ít nhất một tệp nữa để ghép.",
+    "modeLegend": "Cách ghép",
+    "modeSequential": "Nối tiếp nhau",
+    "modeSequentialHint": "Mỗi tệp bắt đầu sau câu cuối của tệp trước, cộng thêm khoảng cách bên dưới. Dành cho phụ đề của video bị chia thành nhiều phần.",
+    "modeTimeline": "Trên cùng một dòng thời gian",
+    "modeTimelineHint": "Các câu giữ nguyên thời gian của mình (cộng độ lệch nếu có) và được xen kẽ với nhau. Dành cho các bản phụ đề bổ sung thuộc cùng một video.",
+    "gapLabel": "Khoảng cách giữa các tệp (ms)",
+    "gapHint": "Được thêm sau câu cuối của mỗi tệp. 1000 ms = 1 giây.",
+    "gapInvalid": "Hãy nhập khoảng cách từ 0 đến 3.600.000 ms (một giờ).",
+    "conflictsTitle": "Câu phụ đề chồng nhau: {count}",
+    "conflictsSummary": "Giữa các tệp khác nhau: {between}. Trong cùng một tệp: {within}.",
+    "conflictsTimeline": "Trên cùng một dòng thời gian, chồng nhau là bình thường khi hai bản phụ đề hiện chữ cùng lúc; hầu hết trình phát hiển thị cả hai câu.",
+    "conflictsNone": "Không có câu nào chồng nhau.",
+    "conflictItem": "{a} chồng lên {b} một khoảng {overlap}",
+    "cueRef": "{name} #{number}",
+    "cueRefMerged": "câu đã ghép #{number}",
+    "filesCount": "{count} tệp",
+    "colSource": "Nguồn",
+    "assStylesNote": "Style và thiết lập script lấy từ tệp đầu tiên. Các câu từ tệp ASS khác giữ tên style của mình; hãy thêm các style còn thiếu bằng trình chỉnh sửa ASS."
+  },
+  "steps": [
+    { "title": "Thêm tệp", "body": "Thả hoặc chọn từ hai tệp phụ đề trở lên, ở bất kỳ định dạng được hỗ trợ nào. Bạn có thể thêm tệp bất cứ lúc nào, hoặc dùng thử tệp mẫu gồm hai phần." },
+    { "title": "Đặt thứ tự và độ lệch", "body": "Kéo tay nắm, hoặc dùng **Lên** và **Xuống**, để sắp xếp các tệp. Đặt độ lệch cho tệp nào cần bắt đầu muộn hơn hoặc sớm hơn." },
+    { "title": "Chọn cách ghép", "body": "**Nối tiếp nhau** cho các phần liên tiếp, **Trên cùng một dòng thời gian** cho các bản phụ đề phát cùng lúc. Các chỗ chồng nhau được liệt kê kèm tên tệp và số thứ tự câu liên quan." },
+    { "title": "Tải xuống", "body": "Kiểm tra các câu đã ghép trong bản xem trước, chọn định dạng đầu ra và tải xuống một tệp được đánh số từ 1." }
+  ],
+  "example": {
+    "intro": "Hai phần của một buổi hướng dẫn được ghép **nối tiếp nhau** với khoảng cách 1000 ms. Phần 1 kết thúc lúc 0:10.400, nên phần 2 được dời muộn hơn 11,400 giây và số thứ tự tiếp tục từ 4.",
+    "inputLabel": "Đầu vào (workshop-part1.srt + workshop-part2.srt)",
+    "input": "1\n00:00:01,000 --> 00:00:03,500\nWelcome to part one of the bike repair workshop.\n\n2\n00:00:04,000 --> 00:00:07,000\nToday we start with the brakes.\n\n3\n00:00:07,600 --> 00:00:10,400\nCheck that the pads touch the rim evenly.\n\n— workshop-part2.srt —\n\n1\n00:00:00,800 --> 00:00:03,200\nPart two: adjusting the gears.\n\n2\n00:00:03,800 --> 00:00:06,600\n<i>Chỉnh từng nấc một, đừng vội.</i>\n\n3\n00:00:07,200 --> 00:00:09,900\nShift through every gear before you ride.",
+    "outputLabel": "Đầu ra (workshop-part1.merged.srt)",
+    "output": "1\n00:00:01,000 --> 00:00:03,500\nWelcome to part one of the bike repair workshop.\n\n2\n00:00:04,000 --> 00:00:07,000\nToday we start with the brakes.\n\n3\n00:00:07,600 --> 00:00:10,400\nCheck that the pads touch the rim evenly.\n\n4\n00:00:12,200 --> 00:00:14,600\nPart two: adjusting the gears.\n\n5\n00:00:15,200 --> 00:00:18,000\n<i>Chỉnh từng nấc một, đừng vội.</i>\n\n6\n00:00:18,600 --> 00:00:21,300\nShift through every gear before you ride."
+  },
+  "sections": [
+    {
+      "heading": "Nối tiếp nhau hay trên cùng một dòng thời gian?",
+      "body": "**Nối tiếp nhau** dành cho phụ đề của các phần video liên tiếp, như bản phát hành CD1/CD2 hoặc một bài giảng được ghi thành hai tệp. Các câu của mỗi tệp được dời để bắt đầu sau câu cuối của tệp trước cộng thêm khoảng cách, và số thứ tự được đánh tiếp.\n\n**Trên cùng một dòng thời gian** dành cho các tệp thuộc cùng một video và hiển thị cùng lúc. Ví dụ như một bản lời thoại kèm một bản biển hiệu, các tệp riêng cho từng người nói, hoặc một bản lời bài hát. Các câu giữ nguyên thời gian của mình và được sắp xếp theo thời điểm bắt đầu.\n\nỞ cả hai chế độ, độ lệch của tệp được áp dụng trước. Kết quả luôn được đánh số từ 1 và sắp xếp theo thời điểm bắt đầu."
+    },
+    {
+      "heading": "Căn phần 2 cho thật khớp",
+      "body": "Với **Nối tiếp nhau**, khoảng cách được tính từ *câu phụ đề* cuối của phần 1, không phải từ cuối video. Video phần 1 thường còn chạy tiếp sau câu phụ đề cuối cùng, nên khoảng cách cố định chỉ là ước lượng.\n\nĐể có kết quả chính xác, hãy dùng **Trên cùng một dòng thời gian** và đặt độ lệch cho phần 2 bằng đúng độ dài video phần 1. Ví dụ: phần 1 dài 52:10 và một câu trong phần 2 được nói ở 0:04.500 của tệp đó. Đặt độ lệch của phần 2 là `00:52:10.000` và câu đó sẽ rơi vào 52:14.500, đúng chỗ nó được nói trong video đã nối. Hãy dùng độ dài chính xác do trình phát hoặc phần mềm dựng hiển thị; chỉ vài khung hình cũng tạo ra khác biệt."
+    },
+    {
+      "heading": "Đọc danh sách chồng nhau",
+      "body": "Chồng nhau nghĩa là một câu bắt đầu trước khi câu trước đó kết thúc. Danh sách cho biết những tệp và số thứ tự câu gốc nào va chạm nhau và chồng bao lâu, ví dụ `part1.srt #212 chồng lên part2.srt #1 một khoảng 0.600 s`.\n\n- **Giữa các tệp, nối tiếp nhau**: thường do độ lệch âm hoặc khoảng cách quá nhỏ. Hãy tăng khoảng cách hoặc độ lệch.\n- **Giữa các tệp, cùng dòng thời gian**: thường là cố ý, chẳng hạn biển hiệu xuất hiện trên màn hình trong lúc có lời thoại. Hầu hết trình phát hiển thị cả hai.\n- **Trong cùng một tệp**: tệp nguồn vốn đã có chỗ chồng nhau. [Sửa lỗi phụ đề](/vi/subtitle-repair/) có thể cắt bớt, hoặc bạn tự chỉnh trong [Trình chỉnh sửa phụ đề](/vi/subtitle-editor/)."
+    }
+  ],
+  "limitations": [
+    "Nội dung câu không được gộp hay loại trùng: nếu hai tệp có cùng một câu, câu đó sẽ xuất hiện hai lần.",
+    "Thông tin phần đầu tệp như ghi chú WebVTT, style ASS và thiết lập script lấy từ tệp đầu tiên trong danh sách.",
+    "Để hiển thị hai ngôn ngữ cùng lúc với bố cục được thiết kế riêng, [Phụ đề song ngữ](/vi/bilingual-subtitles/) ghép cặp các câu theo thời gian thay vì chỉ xen kẽ chúng.",
+    "**Nối tiếp nhau** tính khoảng cách từ câu cuối, không phải từ độ dài video. Hãy dùng độ lệch trên cùng một dòng thời gian khi cần căn chính xác."
+  ],
+  "faq": [
+    { "q": "Tôi có ghép được các tệp khác định dạng không?", "a": "Được. Mỗi tệp được đọc theo định dạng riêng (SRT, WebVTT, ASS, SBV, TTML…) và kết quả được ghi theo một định dạng bạn chọn. Mặc định là định dạng của tệp đầu tiên." },
+    { "q": "Tôi có thể nhập độ lệch theo những dạng nào?", "a": "Số giây (`2.5`, `-1.25`), mili giây kèm `ms` (`1500ms`), hoặc mốc thời gian (`00:52:10.000`, có thể thêm dấu trừ). Độ lệch áp dụng cho mọi câu trong tệp đó." },
+    { "q": "Vì sao số thứ tự câu bị thay đổi?", "a": "Tệp đã ghép được sắp xếp theo thời điểm bắt đầu và đánh số từ 1, vì trình phát cần số thứ tự duy nhất và tăng dần. Danh sách chồng nhau và cột Nguồn trong bản xem trước vẫn hiển thị tệp và số thứ tự gốc của từng câu." },
+    { "q": "Làm sao sắp xếp lại tệp mà không cần chuột?", "a": "Nhấn Tab đến nút **Lên** hoặc **Xuống** của một tệp rồi nhấn Enter hoặc Space. Tiêu điểm vẫn ở trên tệp vừa di chuyển, và vị trí mới sẽ được thông báo." },
+    { "q": "Thứ tự tệp có quan trọng khi ghép trên cùng một dòng thời gian không?", "a": "Không ảnh hưởng đến thời gian, vì các câu vẫn được sắp xếp theo thời gian. Nhưng thứ tự quyết định tệp nào cung cấp thông tin phần đầu tệp, như style ASS, và tên tệp nào được dùng khi tải xuống." },
+    { "q": "Tệp của tôi có bị tải lên không?", "a": "Không. Mọi tệp được đọc và ghép trong trình duyệt của bạn, và tệp đã ghép được tạo trên thiết bị của bạn." }
+  ]
+}

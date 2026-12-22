@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "title": "Đồng bộ phụ đề online – Chỉnh SRT, VTT sớm hoặc muộn hơn",
+    "description": "Dịch phụ đề sớm hơn hoặc muộn hơn một khoảng chính xác đến mili giây. Tính độ lệch từ hai mốc thời gian, dịch một đoạn câu và kiểm tra trước khi tải xuống."
+  },
+  "h1": "Dịch thời gian phụ đề sớm hơn hoặc muộn hơn",
+  "intro": "Sửa phụ đề luôn hiện sớm hoặc muộn bằng cách dịch mọi câu phụ đề cùng một khoảng. Nhập độ lệch, tinh chỉnh từng bước, hoặc để công cụ tự tính dựa trên một câu thoại bạn nghe được. Bạn sẽ thấy kết quả trước khi tải xuống.",
+  "ui": {
+    "outputFormat": "Định dạng đầu ra",
+    "outputFormatHint": "Giữ định dạng nguồn, hoặc chuyển đổi luôn trong lúc chỉnh thời gian.",
+    "keepFormat": "Giống tệp nguồn",
+    "secondsValue": "{value} giây",
+    "defaultName": "phu-de",
+    "previewTitle": "Trước và sau",
+    "colOriginal": "Bắt đầu (gốc)",
+    "unchanged": "không đổi",
+    "before": "Trước",
+    "after": "Sau",
+    "timelineCaption": "Dòng thời gian của {count} câu phụ đề, từ {from} đến {to}. Các thanh thể hiện thời điểm bắt đầu và kết thúc thực tế; bảng bên dưới liệt kê cùng các giá trị đó.",
+    "offsetLegend": "Dịch thời gian",
+    "offsetLabel": "Độ lệch",
+    "offsetHint": "Số giây như 2.5 hoặc -1.25, hoặc mốc thời gian như -00:00:02.500. Số âm nghĩa là sớm hơn.",
+    "earlierBy": "Sớm hơn {step} giây",
+    "laterBy": "Muộn hơn {step} giây",
+    "stepLegend": "Bước nhảy",
+    "step100": "0.1 s",
+    "step500": "0.5 s",
+    "step1000": "1 s",
+    "noShift": "Chưa dịch thời gian. Hãy nhập độ lệch hoặc dùng nút Sớm hơn và Muộn hơn.",
+    "noShiftShort": "Không dịch",
+    "shiftLater": "Phụ đề sẽ hiện muộn hơn {value}.",
+    "shiftEarlier": "Phụ đề sẽ hiện sớm hơn {value}.",
+    "offsetInvalid": "Hãy nhập độ lệch dạng số giây (2.5 hoặc -1.25) hoặc dạng mốc thời gian (-00:00:02.500), tối đa 24 giờ.",
+    "offsetTooLarge": "Chênh lệch lớn hơn 24 giờ. Hãy kiểm tra lại cả hai mốc thời gian.",
+    "calcTitle": "Tính độ lệch từ hai mốc thời gian",
+    "calcIntro": "Dừng video ở một câu thoại nghe rõ. Ghi lại thời điểm phụ đề của câu đó đang hiện, và thời điểm câu đó thực sự được nói.",
+    "calcCurrent": "Phụ đề đang hiện lúc",
+    "calcCurrentHint": "Ví dụ 00:12:41,300 hoặc 12:41.3",
+    "calcCorrect": "Câu thoại được nói lúc",
+    "calcCorrectHint": "Ví dụ 00:12:43,800",
+    "calcEmpty": "Nhập cả hai mốc thời gian để tính độ lệch.",
+    "calcInvalid": "Một trong hai mốc thời gian không hợp lệ. Hãy dùng h:mm:ss,mmm, m:ss hoặc số giây.",
+    "calcNone": "Hai mốc thời gian giống nhau, nên không cần dịch.",
+    "calcLater": "Độ lệch {signed}: phụ đề cần hiện muộn hơn {value}.",
+    "calcEarlier": "Độ lệch {signed}: phụ đề cần hiện sớm hơn {value}.",
+    "calcUseFirst": "Dùng thời điểm bắt đầu của câu đầu tiên",
+    "calcApply": "Dùng độ lệch này",
+    "calcApplied": "Đã đặt độ lệch là {signed}.",
+    "rangeLegend": "Những câu nào",
+    "rangeScope": "Áp dụng cho",
+    "rangeAll": "Tất cả các câu",
+    "rangePart": "Một đoạn câu",
+    "rangeFrom": "Từ câu số",
+    "rangeTo": "Đến câu số",
+    "rangeHint": "Bao gồm cả hai câu ở đầu và cuối. Các câu ngoài đoạn giữ nguyên thời gian.",
+    "rangeInvalid": "Hãy chọn số thứ tự từ 1 đến {count}, với số đầu không lớn hơn số sau.",
+    "negativeLegend": "Câu phụ đề sẽ bắt đầu trước 00:00:00",
+    "negativeHint": "Chỉ áp dụng khi bạn dịch sớm hơn.",
+    "negativeClampLabel": "Dời về 00:00:00",
+    "negativeClampHint": "Các câu bị ảnh hưởng bắt đầu từ 0 và hiển thị ngắn hơn. Câu sẽ kết thúc trước 0 bị xóa.",
+    "negativeDropLabel": "Xóa chúng",
+    "negativeDropHint": "Xóa các câu sẽ bắt đầu trước 0.",
+    "negativeTitle": "Số câu sẽ bắt đầu trước 00:00:00: {count}",
+    "negativeClampResult": "Đã dời về 00:00:00: {count}. Nội dung được giữ, nhưng hiển thị ngắn hơn.",
+    "negativeClampZero": "Đã xóa vì sẽ kết thúc tại hoặc trước 00:00:00: {count}.",
+    "negativeDropResult": "Đã xóa khỏi kết quả: {count}.",
+    "allDropped": "Mọi câu đều sẽ bị xóa. Hãy dùng độ lệch nhỏ hơn.",
+    "overlapTitle": "Đoạn đã dịch giờ chồng lên các câu bên cạnh",
+    "overlapText": "Chỗ chồng nhau mới ở hai đầu đoạn: {count}. Hãy kiểm tra trong bản xem trước, hoặc sửa bằng công cụ Sửa lỗi phụ đề."
+  },
+  "steps": [
+    { "title": "Tải tệp phụ đề", "body": "Thả tệp SRT, VTT, ASS, SBV hoặc TTML vào, dán văn bản, hoặc dùng thử tệp mẫu. Không có gì bị tải lên." },
+    { "title": "Đặt độ lệch", "body": "Nhập giá trị như `-2.5`, tinh chỉnh bằng **Sớm hơn** và **Muộn hơn**, hoặc dùng công cụ tính với một câu thoại bạn nghe được trong video." },
+    { "title": "Kiểm tra bản xem trước", "body": "Dòng thời gian và bảng hiển thị từng câu trước và sau khi dịch. Các hàng thay đổi được tô sáng kèm mức thay đổi chính xác." },
+    { "title": "Tải xuống", "body": "Giữ định dạng gốc hoặc chọn định dạng khác. Tệp giữ nguyên tên, nên hầu hết trình phát sẽ tự tải nó cùng video." }
+  ],
+  "example": {
+    "intro": "Phụ đề hiện muộn 2 giây, được dịch với độ lệch `-2` (sớm hơn 2 giây). Thời lượng và nội dung giữ nguyên.",
+    "inputLabel": "Đầu vào (muộn 2 giây)",
+    "input": "1\n00:00:03,200 --> 00:00:05,600\nGood morning, and welcome to the market tour.\n\n2\n00:00:06,100 --> 00:00:08,900\nThe stalls open well before sunrise.\n\n3\n00:00:09,400 --> 00:00:12,000\n<i>Chào buổi sáng! Hôm nay mình đi chợ nhé.</i>",
+    "outputLabel": "Đầu ra (độ lệch −2.000 s)",
+    "output": "1\n00:00:01,200 --> 00:00:03,600\nGood morning, and welcome to the market tour.\n\n2\n00:00:04,100 --> 00:00:06,900\nThe stalls open well before sunrise.\n\n3\n00:00:07,400 --> 00:00:10,000\n<i>Chào buổi sáng! Hôm nay mình đi chợ nhé.</i>"
+  },
+  "sections": [
+    {
+      "heading": "Tìm đúng độ lệch trong chưa đầy một phút",
+      "body": "Độ lệch bằng **thời điểm đúng − thời điểm phụ đề hiện tại**. Kết quả dương nghĩa là phụ đề phải hiện muộn hơn; kết quả âm nghĩa là sớm hơn.\n\n1. Dừng ở một câu thoại nghe rõ, tốt nhất là câu bắt đầu ngay sau một quãng lặng.\n2. Ghi lại thời điểm phụ đề của câu đó đang hiện, ví dụ `00:12:41,300`.\n3. Ghi lại thời điểm câu đó thực sự được nói, ví dụ `00:12:43,800`.\n4. Độ lệch là 43,8 − 41,3 = **+2,5 giây**, nên phụ đề cần hiện muộn hơn 2,5 giây.\n\nCông cụ tính ở trên thực hiện phép trừ này và tự điền độ lệch cho bạn. Trước khi tải xuống, hãy kiểm tra thêm một câu gần cuối video. Nếu câu đó cũng muộn khoảng 2,5 giây, một độ lệch là đủ sửa cả tệp. Nếu sai số ở đó khác hẳn, chẳng hạn 2,5 giây ở đầu nhưng 6 giây ở cuối, thì phụ đề đang lệch dần. Dịch một khoảng cố định không sửa được trường hợp này; hãy dùng [Sửa phụ đề lệch dần](/vi/subtitle-drift-fixer/)."
+    },
+    {
+      "heading": "Câu phụ đề bị đẩy về trước 00:00:00 sẽ ra sao",
+      "body": "Dịch sớm hơn có thể đẩy những câu đầu tiên về trước điểm bắt đầu của video. Giả sử câu đầu tiên chạy từ `00:00:01,000` đến `00:00:02,500` và bạn dịch −2 giây:\n\n- **Dời về 00:00:00**: câu trở thành `00:00:00,000 --> 00:00:00,500`. Nội dung được giữ nhưng chỉ hiển thị 0,5 giây thay vì 1,5 giây.\n- **Xóa chúng**: câu bị xóa khỏi kết quả.\n\nCâu sẽ kết thúc tại hoặc trước 0 không còn thời gian hiển thị, nên sẽ bị xóa dù bạn chọn cách nào. Công cụ đếm số câu bị ảnh hưởng trước khi bạn tải xuống, nên không có gì bị cắt hay xóa mà bạn không biết. Thường chỉ có tiêu đề mở đầu và logo bị ảnh hưởng; nếu một câu chứa lời thoại thật, dùng độ lệch nhỏ hơn hoặc [chỉnh sửa thủ công](/vi/subtitle-editor/) sẽ là cách tốt hơn."
+    },
+    {
+      "heading": "Chỉ dịch một phần tệp",
+      "body": "Đôi khi chỉ một phần tệp bị sai. Trường hợp điển hình là bản ghi đã bị cắt đoạn mở đầu hoặc chèn thêm quảng cáo. Câu 1–40 khớp, còn từ câu 41 trở đi mọi thứ đều muộn 12 giây.\n\nChọn **Một đoạn câu**, nhập từ câu 41 đến số thứ tự câu cuối cùng, và dịch `-12`. Các câu ngoài đoạn giữ nguyên thời gian. Dịch một đoạn có thể khiến câu đầu hoặc câu cuối của đoạn chồng lên câu bên cạnh. Công cụ báo các chỗ chồng nhau mới để bạn kiểm tra trong bản xem trước, hoặc dọn dẹp bằng [Sửa lỗi phụ đề](/vi/subtitle-repair/)."
+    },
+    {
+      "heading": "Lưu cố định thiết lập độ trễ của trình phát",
+      "body": "Nhiều trình phát cho phép làm trễ phụ đề trong lúc xem. Ví dụ VLC dùng phím G và H để thay đổi độ trễ phụ đề theo từng bước 50 ms. Thiết lập đó chỉ áp dụng cho lần phát hiện tại. Khi đã tìm được giá trị phù hợp, hãy nhập cùng khoảng đó ở đây (độ trễ 750 ms trong VLC tương ứng với độ lệch `0.75`) để lưu vào tệp, dùng được trên mọi trình phát và thiết bị."
+    }
+  ],
+  "limitations": [
+    "Một độ lệch chỉ sửa được độ trễ cố định. Thời gian ngày càng lệch theo video cần dùng [Sửa phụ đề lệch dần](/vi/subtitle-drift-fixer/) hoặc [Đổi tốc độ khung hình](/vi/subtitle-frame-rate-converter/).",
+    "Công cụ không nghe âm thanh. Bạn đo độ lệch; công cụ áp dụng chính xác.",
+    "Ở đây không có bản xem trước video. Để đối chiếu với hình ảnh, hãy tiếp tục trong [Trình chỉnh sửa phụ đề](/vi/subtitle-editor/).",
+    "ASS và SSA lưu thời gian theo phần trăm giây, nên độ lệch như 0.125 giây sẽ được làm tròn đến 10 ms trong đầu ra ASS.",
+    "Chuyển sang định dạng khác trong lúc dịch thời gian có thể làm mất kiểu dáng hoặc vị trí mà định dạng đích không lưu được. Khung kết quả liệt kê mọi thứ bị ảnh hưởng."
+  ],
+  "faq": [
+    { "q": "Tôi nên nhập số dương hay số âm?", "a": "Số âm nếu phụ đề hiện **quá muộn** (cần hiện sớm hơn), số dương nếu phụ đề hiện **quá sớm**. Nếu không chắc, hãy dùng công cụ tính: nhập thời điểm phụ đề hiện và thời điểm câu thoại được nói, công cụ sẽ cho bạn dấu đúng." },
+    { "q": "Tôi có thể dịch theo mili giây không?", "a": "Có. Thời gian được xử lý theo mili giây nguyên. Nhập `-0.25` hoặc `-00:00:00.250` để sớm hơn một phần tư giây. Bước **0.1 s** hữu ích khi tinh chỉnh bằng mắt." },
+    { "q": "Phụ đề khớp ở đầu nhưng muộn ở cuối. Giờ làm sao?", "a": "Đó là lệch dần, không phải độ trễ, nên không có độ lệch đơn lẻ nào sửa được. Hãy dùng [Sửa phụ đề lệch dần](/vi/subtitle-drift-fixer/) với một câu mốc ở đầu và một câu mốc ở cuối. Nếu sai số khoảng 4 % (chừng 2,5 giây mỗi phút), nguyên nhân thường là chênh lệch 25 và 23.976 fps: xem [Đổi tốc độ khung hình](/vi/subtitle-frame-rate-converter/)." },
+    { "q": "Vì sao trình phát không nhận tệp mới?", "a": "Hầu hết trình phát chỉ tự tải phụ đề khi tệp có cùng tên với video (ví dụ `holiday.mp4` và `holiday.srt`) và nằm cùng thư mục. Tệp tải xuống giữ tên phụ đề gốc; nếu trình duyệt thêm ` (1)`, hãy đổi tên lại." },
+    { "q": "Tệp phụ đề của tôi có bị tải lên đâu không?", "a": "Không. Tệp được đọc và dịch thời gian trong trình duyệt của bạn, và kết quả được tạo trên thiết bị của bạn. Bạn thậm chí có thể ngắt kết nối internet sau khi trang đã tải xong." }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": "Chuyển đổi phụ đề online – SRT, VTT, ASS, SBV, TTML, TXT",
+    "description": "Chuyển phụ đề giữa SRT, WebVTT, ASS, SSA, SBV, TTML/DFXP, TXT, CSV và JSON. Tự nhận diện định dạng, cảnh báo kiểu dáng bị mất, chạy ngay trên trình duyệt."
+  },
+  "h1": "Trình chuyển đổi phụ đề",
+  "intro": "Chuyển tệp phụ đề từ bất kỳ định dạng phổ biến nào sang định dạng khác. Định dạng nguồn được nhận diện tự động, chỉ những định dạng đích hợp lý mới được đưa ra, và mọi thông tin mà định dạng đích không lưu được sẽ được liệt kê trước khi bạn tải xuống.",
+  "ui": {
+    "options": "Chuyển đổi",
+    "sourceHint": "Được nhận diện từ nội dung tệp. Hãy chọn lại nếu nhận diện sai.",
+    "targetHint": "Những định dạng không biểu diễn được tệp của bạn sẽ bị vô hiệu hóa.",
+    "fmtSrt": "SRT (SubRip)",
+    "fmtVtt": "WebVTT (.vtt)",
+    "fmtAss": "ASS (Advanced SubStation Alpha)",
+    "fmtSsa": "SSA (SubStation Alpha)",
+    "fmtSbv": "SBV (YouTube SubViewer)",
+    "fmtTtml": "TTML (Timed Text XML)",
+    "fmtDfxp": "DFXP (profile TTML)",
+    "fmtTxt": "Văn bản thuần (.txt)",
+    "fmtCsv": "Bảng tính (.csv)",
+    "fmtJson": "JSON (.json)",
+    "keepIds": "Giữ mã định danh dòng phụ đề",
+    "keepIdsHint": "Ghi số thứ tự SRT hoặc id WebVTT phía trên mỗi dòng phụ đề. Trình phát không cần đến chúng.",
+    "stripFormatting": "Bỏ chữ nghiêng, đậm và gạch chân",
+    "stripFormattingHint": "Để tắt nếu muốn giữ nhấn mạnh cơ bản khi định dạng đích hỗ trợ.",
+    "keepSpeakers": "Giữ tên người nói",
+    "mergeParagraphs": "Gộp các dòng thành đoạn văn",
+    "dedupeRolling": "Bỏ dòng lặp của phụ đề cuộn",
+    "lineEnding": "Ký tự xuống dòng",
+    "lineEndingHint": "Chỉ chọn Windows (CRLF) cho đầu phát phần cứng đời cũ hoặc phần mềm bắt buộc dùng kiểu này.",
+    "lineEndingLf": "Chuẩn (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "bom": "Thêm dấu thứ tự byte UTF-8 (BOM)",
+    "bomHint": "Giúp một số trình phát Windows cũ và ứng dụng bảng tính nhận ra UTF-8. Để tắt nếu dùng trên web.",
+    "previewTitle": "Trước và sau",
+    "previewNote": "Những dòng đầu tiên của tệp gốc đặt cạnh những dòng đầu tiên của kết quả đã chuyển đổi.",
+    "matrixTitle": "Mỗi định dạng lưu được gì",
+    "matrixIntro": "Chuyển sang định dạng ít tính năng hơn sẽ làm mất thông tin. Bảng này cho thấy tính năng của từng định dạng phụ đề; trình chuyển đổi sẽ cảnh báo bạn về mọi thứ phải lược bỏ.",
+    "matrixCaption": "Bảng so sánh khả năng của các định dạng phụ đề: tính năng theo định dạng",
+    "matrixFeature": "Tính năng",
+    "matrixFootnote": "Một phần nghĩa là định dạng hoặc các trình phát phổ biến chỉ hỗ trợ ở mức hạn chế hoặc không theo chuẩn. CSV và JSON là dữ liệu xuất gồm thời gian và nội dung, dùng cho bảng tính và script.",
+    "capTiming": "Thời gian",
+    "capMultiline": "Nhiều dòng trong một câu phụ đề",
+    "capBasic": "Nghiêng, đậm, gạch chân",
+    "capStyle": "Màu sắc và phông chữ",
+    "capPosition": "Vị trí hiển thị",
+    "capSpeaker": "Người nói / giọng",
+    "capIds": "Mã định danh dòng phụ đề",
+    "capComments": "Ghi chú",
+    "capYes": "Có",
+    "capPartial": "Một phần",
+    "capNo": "Không",
+    "noteMs": "mili giây",
+    "noteCs": "phần trăm giây",
+    "noteClock": "đồng hồ, offset, khung hình hoặc tick",
+    "noteTags": "thẻ <i> <b> <u>",
+    "noteOverride": "mã ghi đè {\\i1} {\\b1}",
+    "noteTts": "thuộc tính kiểu tts:",
+    "noteFont": "thẻ <font>, tùy trình phát",
+    "noteCss": "qua CSS và khối STYLE",
+    "noteStyles": "style có tên và mã ghi đè",
+    "noteAn": "mã {\\an8} trên một số trình phát",
+    "noteSettings": "cue setting và region",
+    "notePos": "\\pos, \\move, căn lề",
+    "noteRegions": "region",
+    "noteVoice": "thẻ giọng <v>",
+    "noteNameField": "trường Name",
+    "noteAgent": "ttm:agent, tùy profile",
+    "noteAsText": "chỉ dạng chữ trong dòng",
+    "noteSeq": "chỉ số thứ tự",
+    "noteAnyId": "văn bản bất kỳ",
+    "noteXmlId": "xml:id",
+    "noteNote": "khối NOTE",
+    "noteCommentEvt": "sự kiện Comment",
+    "noteXmlComment": "chú thích XML",
+    "noteBreakN": "ngắt dòng \\N",
+    "noteBr": "<br/>",
+    "defaultFilename": "phu-de",
+    "sampleName": "museum-audio-guide.vtt",
+    "sample": "WEBVTT\n\nSTYLE\n::cue(v[voice=\"Guide\"]) { color: #ffe08a; }\n\nNOTE Draft 4 – check the dates with the archive team\n\nroom-1\n00:00:01.000 --> 00:00:04.500\n<v Guide>Welcome to the east wing.\nThis room holds maps from 1820 to 1910.\n\nroom-1b\n00:00:05.000 --> 00:00:08.200 line:10% align:center\n<v Guide><i>Please do not touch the glass cases.</i>\n\nroom-2\n00:00:08.800 --> 00:00:12.000\n<v Visitor>Are the maps originals?\n\nroom-2b\n00:00:12.400 --> 00:00:16.000\n<v Guide>Most are. The copies have a <b>blue label</b>.\nBản sao có nhãn màu xanh.\n"
+  },
+  "steps": [
+    { "title": "Thêm tệp phụ đề", "body": "Thả tệp ở bất kỳ định dạng được hỗ trợ nào, chọn tệp hoặc dán văn bản. Định dạng được nhận diện từ nội dung và hiển thị ở mục **Định dạng nguồn**; hãy đổi lại nếu nhận diện sai." },
+    { "title": "Chọn định dạng đầu ra", "body": "Chọn SRT, WebVTT, ASS, SBV, TTML, văn bản thuần, CSV hoặc JSON. Những định dạng đích không biểu diễn được tệp của bạn sẽ bị vô hiệu hóa." },
+    { "title": "Tinh chỉnh chi tiết", "body": "Tùy chọn sẽ hiện ra theo định dạng đã chọn: mã định danh cho WebVTT, bố cục cho văn bản thuần, ký tự xuống dòng hoặc dấu thứ tự byte cho phần mềm khó tính. Lựa chọn của bạn được ghi nhớ trong trình duyệt này." },
+    { "title": "Xem lại và tải xuống", "body": "Đọc cảnh báo mất thông tin, kiểm tra bản xem trước rồi tải tệp xuống với đúng phần mở rộng." }
+  ],
+  "example": {
+    "intro": "Chuyển WebVTT sang SRT: khối STYLE và NOTE, cue setting và mã định danh dạng chữ bị lược bỏ (có báo cáo), thẻ giọng bị bỏ và các dòng phụ đề được đánh số lại.",
+    "inputLabel": "Đầu vào WebVTT",
+    "input": "WEBVTT\n\nNOTE Draft 4\n\nroom-1\n00:00:01.000 --> 00:00:04.500\n<v Guide>Welcome to the east wing.\n\nroom-1b\n00:00:05.000 --> 00:00:08.200 line:10%\n<v Guide><i>Please do not touch the glass.</i>",
+    "outputLabel": "Đầu ra SRT",
+    "output": "1\n00:00:01,000 --> 00:00:04,500\nWelcome to the east wing.\n\n2\n00:00:05,000 --> 00:00:08,200\n<i>Please do not touch the glass.</i>"
+  },
+  "sections": [
+    {
+      "heading": "Chọn định dạng đích",
+      "body": "- **SRT** là lựa chọn an toàn mặc định: hầu như mọi trình phát, phần mềm chỉnh sửa, TV và biểu mẫu tải lên đều đọc được.\n- **WebVTT** là bắt buộc với phụ đề HTML5 `<track>` trên website, đồng thời giữ được vị trí và giọng người nói.\n- **ASS** dành cho phụ đề có kiểu dáng: phông chữ, màu sắc, vị trí và dàn chữ, chủ yếu dùng trong VLC, mpv và phần mềm mã hóa video.\n- **SBV** là định dạng phụ đề đơn giản của YouTube, chỉ có thời gian và nội dung.\n- **TTML** phù hợp với quy trình truyền hình và streaming yêu cầu phụ đề XML.\n- **TXT** cho bản chép lời không có thời gian; **CSV** mở được trong bảng tính để rà soát hoặc dịch; **JSON** dành cho lập trình viên xử lý dòng phụ đề bằng code.\n\nBài hướng dẫn [SRT vs WebVTT vs ASS](/guides/srt-vs-webvtt-vs-ass/) so sánh sâu hơn ba định dạng chính."
+    },
+    {
+      "heading": "Vì sao một số thông tin bị mất",
+      "body": "Mỗi định dạng phụ đề được thiết kế cho một mục đích khác nhau nên không lưu cùng loại thông tin. Khi chuyển từ định dạng phong phú hơn (ASS, WebVTT, TTML) sang định dạng đơn giản hơn (SRT, SBV, TXT), một số chi tiết không có chỗ để lưu. Ví dụ điển hình:\n\n- Phông chữ, màu sắc và vị trí `{\\pos}` của ASS biến mất trong SRT.\n- Thẻ giọng và cue setting của WebVTT biến mất trong SRT.\n- Mọi định dạng chữ đều biến mất trong SBV và TXT.\n\nKhông có gì bị bỏ đi âm thầm. Cảnh báo phía trên kết quả nêu rõ từng loại thông tin bị mất và số dòng phụ đề bị ảnh hưởng, để bạn có thể chọn định dạng đích khác hoặc sửa tệp trước khi đăng. Bài hướng dẫn [giữ nguyên định dạng phụ đề](/guides/preserve-subtitle-formatting/) giải thích cách chuyển nào giữ lại nhiều nhất."
+    },
+    {
+      "heading": "Ký tự xuống dòng, dấu thứ tự byte và bảng mã",
+      "body": "Kết quả luôn ở dạng UTF-8, hiển thị được mọi ngôn ngữ, kể cả tiếng Việt, tiếng Trung và tiếng Ả Rập. Có hai tùy chọn dành cho phần mềm cũ:\n\n- **Xuống dòng kiểu Windows (CRLF).** Một số đầu phát phần cứng và công cụ Windows cũ cần kiểu này. Phần mềm hiện đại đọc được cả hai.\n- **UTF-8 BOM.** Dấu thứ tự byte ở đầu tệp giúp một số trình phát Windows cũ và ứng dụng bảng tính nhận ra UTF-8, để chữ có dấu không bị biến thành ký hiệu lạ. Trình phát web không cần đến nó.\n\nNếu chính tệp đầu vào đã bị lỗi phông chữ, hãy sửa trước bằng công cụ [sửa lỗi bảng mã](/vi/subtitle-encoding-fixer/). Để chuyển nhiều tệp cùng lúc, dùng công cụ [chuyển đổi hàng loạt](/vi/batch-subtitle-converter/)."
+    }
+  ],
+  "limitations": [
+    "Kiểu dáng, vị trí và siêu dữ liệu chỉ được giữ khi định dạng đích lưu được; phần còn lại được báo cáo và lược bỏ.",
+    "Không hỗ trợ định dạng phụ đề dạng hình ảnh (SUB/IDX của DVD/Blu-ray, PGS) và tệp `.sub` MicroDVD tính theo khung hình.",
+    "Văn bản thuần đầu vào không có thời gian nên mỗi dòng nhận một thời lượng mặc định; hãy chỉnh lại sau trong [trình chỉnh sửa](/vi/subtitle-editor/).",
+    "Mỗi lần một tệp, tối đa 10 MB, trên trình duyệt hiện đại có bật JavaScript."
+  ],
+  "faq": [
+    { "q": "Tệp của tôi có bị tải lên máy chủ không?", "a": "Không. Việc nhận diện, chuyển đổi và tải xuống đều diễn ra trong trình duyệt của bạn. Nội dung phụ đề không bao giờ rời khỏi thiết bị." },
+    { "q": "Vì sao một định dạng đầu ra bị làm mờ?", "a": "Một số tổ hợp không hợp lý với định dạng nguồn đã nhận diện nên các định dạng đích đó bị vô hiệu hóa. Nếu định dạng nguồn bị nhận diện sai, hãy tự chọn ở mục **Định dạng nguồn**." },
+    { "q": "Định dạng bị nhận diện sai. Tôi phải làm gì?", "a": "Chọn đúng định dạng ở mục **Định dạng nguồn**. Việc nhận diện dựa vào nội dung tệp, nên tệp quá ngắn hoặc bất thường có thể gây nhầm lẫn." },
+    { "q": "Tôi nên dùng định dạng nào cho website?", "a": "WebVTT. Trình phát video HTML5 chỉ tải WebVTT qua phần tử `<track>`. Xem [Chuyển SRT sang VTT](/vi/srt-to-vtt/) để biết chi tiết." },
+    { "q": "Tôi có mở tệp CSV xuất ra bằng Excel hoặc Google Sheets được không?", "a": "Được. Các ô được đặt trong dấu ngoặc kép, và giá trị có thể bị hiểu là công thức sẽ được thêm tiền tố để bảng tính coi chúng là văn bản. Hãy bật tùy chọn BOM nếu Excel hiển thị sai chữ có dấu." },
+    { "q": "Có công cụ riêng cho kiểu chuyển đổi của tôi không?", "a": "Với các cặp phổ biến nhất thì có: [SRT sang VTT](/vi/srt-to-vtt/), [VTT sang SRT](/vi/vtt-to-srt/), [ASS sang SRT](/vi/ass-to-srt/) và các công cụ khác có tùy chọn được tinh chỉnh riêng cho từng cặp." }
+  ]
+}

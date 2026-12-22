@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Đổi tốc độ khung hình phụ đề: 23.976, 25, 29.97 fps",
+    "description": "Chỉnh lại thời gian phụ đề làm cho một tốc độ khung hình để phát đúng ở tốc độ khác, như 25 sang 23.976 fps. Tỉ lệ chính xác, xem trước và sau, không tải lên."
+  },
+  "h1": "Đổi thời gian phụ đề giữa các tốc độ khung hình",
+  "intro": "Phụ đề làm cho bản phát hành 25 fps sẽ lệch dần khi phát cùng video 23.976 fps, và ngược lại. Hãy chọn tốc độ mà phụ đề được làm cho và tốc độ mà video của bạn đang phát. Mọi mốc thời gian sau đó được nhân theo đúng tỉ lệ giữa hai tốc độ.",
+  "ui": {
+    "outputFormat": "Định dạng đầu ra",
+    "outputFormatHint": "Giữ định dạng nguồn, hoặc chuyển đổi luôn trong lúc chỉnh thời gian.",
+    "keepFormat": "Giống tệp nguồn",
+    "secondsValue": "{value} giây",
+    "defaultName": "phu-de",
+    "previewTitle": "Trước và sau",
+    "colOriginal": "Bắt đầu (gốc)",
+    "unchanged": "không đổi",
+    "before": "Trước",
+    "after": "Sau",
+    "timelineCaption": "Dòng thời gian của {count} câu phụ đề gần cuối, từ {from} đến {to}. Các thanh thể hiện thời điểm bắt đầu và kết thúc thực tế; bảng bên dưới liệt kê cùng các giá trị đó.",
+    "ratesLegend": "Tốc độ khung hình",
+    "fromLabel": "Phụ đề được làm cho",
+    "toLabel": "Video của bạn phát ở",
+    "fpsOption": "{fps} fps",
+    "customOption": "Tùy chỉnh…",
+    "customFrom": "Tốc độ nguồn tùy chỉnh",
+    "customTo": "Tốc độ đích tùy chỉnh",
+    "customHint": "Số thập phân như 47.952 hoặc phân số như 24000/1001.",
+    "swap": "Đổi chiều",
+    "swapLabel": "Đổi chỗ hai tốc độ khung hình",
+    "swapped": "Đã đổi chiều: giờ là {from} → {to}.",
+    "ratesHint": "Thời gian mới = thời gian cũ × tốc độ nguồn ÷ tốc độ đích. Thời lượng câu phụ đề thay đổi theo cùng tỉ lệ.",
+    "invalidRate": "Hãy nhập tốc độ khung hình từ 1 đến 300, dạng số thập phân (23.976) hoặc phân số (24000/1001).",
+    "sameTitle": "Cùng tốc độ khung hình",
+    "same": "Hai tốc độ giống nhau, nên thời gian sẽ không thay đổi.",
+    "laterTitle": "Thời gian được kéo giãn {amount}",
+    "laterText": "{from} → {to}: mọi thời gian được nhân với {ratio}, nên phụ đề muộn dần về sau. Câu tại {ref} dời đến {after}.",
+    "earlierTitle": "Thời gian được nén lại {amount}",
+    "earlierText": "{from} → {to}: mọi thời gian được nhân với {ratio}, nên phụ đề sớm dần về sau. Câu tại {ref} dời đến {after}.",
+    "fileLast": "Trong tệp này, câu cuối hiện kết thúc lúc {before} và lúc {after} sau khi chuyển đổi ({diff}).",
+    "palTitle": "Tăng tốc PAL",
+    "palText": "Bản phát hành phim 25 fps thường là bản gốc 24 fps được phát nhanh hơn khoảng 4 %. Phụ đề từ bản PAL lệch khoảng 2,5 giây mỗi phút so với video 23.976 hoặc 24 fps; chuyển đổi này loại bỏ độ lệch đó.",
+    "smallTitle": "Chênh lệch nhỏ",
+    "smallText": "Trên quãng 1:30:00, thời gian chỉ thay đổi {diff} (1:30:00 thành {after}). Nếu phụ đề lệch cùng một khoảng ở mọi chỗ, hãy dùng Đồng bộ phụ đề."
+  },
+  "steps": [
+    { "title": "Tải tệp phụ đề", "body": "Thả tệp SRT, VTT, ASS, SBV hoặc TTML vào, dán nội dung, hoặc dùng thử tệp mẫu (canh cho bản phát hành 25 fps)." },
+    { "title": "Chọn cả hai tốc độ khung hình", "body": "**Phụ đề được làm cho** là bản phát hành mà phụ đề lấy từ đó; **Video của bạn phát ở** là tệp bạn đang xem. Dùng **Đổi chiều** nếu bạn chọn ngược." },
+    { "title": "Đọc phần tóm tắt", "body": "Công cụ cho biết chiều và mức độ thay đổi, cùng vị trí mới của câu cuối. So sánh thời gian gốc và thời gian mới trong bản xem trước." },
+    { "title": "Tải xuống", "body": "Giữ định dạng gốc hoặc chọn định dạng khác, rồi tải tệp đã chỉnh thời gian xuống." }
+  ],
+  "example": {
+    "intro": "Một phim tài liệu có phụ đề lấy từ bản phát hành 25 fps (PAL), được chuyển cho video 23.976 fps. Mọi thời gian được nhân với 25 ÷ (24000/1001) = 1.042708, nên câu cuối dời muộn hơn 3 phút 45,5 giây.",
+    "inputLabel": "Đầu vào (canh cho 25 fps)",
+    "input": "WEBVTT\n\n00:00:12.100 --> 00:00:15.500\nThe river rises in the highlands, two thousand metres up.\n\n00:47:22.500 --> 00:47:26.000\n<i>Con sông này nuôi sống cả làng chúng tôi.</i>\n\n01:27:55.000 --> 01:27:59.500\nAt last, it reaches the sea.",
+    "outputLabel": "Đầu ra (cho 23.976 fps)",
+    "output": "WEBVTT\n\n00:00:12.617 --> 00:00:16.162\nThe river rises in the highlands, two thousand metres up.\n\n00:49:23.898 --> 00:49:27.548\n<i>Con sông này nuôi sống cả làng chúng tôi.</i>\n\n01:31:40.286 --> 01:31:44.979\nAt last, it reaches the sea."
+  },
+  "sections": [
+    {
+      "heading": "Giải thích tăng tốc PAL bằng con số",
+      "body": "Phim điện ảnh được quay ở 24 khung hình mỗi giây; video gốc NTSC dùng 24000/1001 ≈ 23.976. Truyền hình PAL và nhiều đĩa DVD châu Âu phát cùng những khung hình đó ở tốc độ 25 khung hình mỗi giây. Không có gì bị cắt: cả bộ phim chỉ đơn giản là chạy nhanh hơn khoảng 4 %.\n\n- Một bộ phim dài 1:30:00 ở 24 fps sẽ chạy 1:30:00 × 24 ÷ 25 = **1:26:24** ở 25 fps.\n- Phụ đề canh theo bản PAL đó sẽ sớm khoảng 2,6 giây sau một phút của video 23.976 fps, và sớm 2 phút 34 giây sau một giờ.\n- Chuyển **25 → 23.976** nhân mọi thời gian với 1.042708. Một câu tại 1:00:00 trong phụ đề PAL sẽ dời đến **1:02:33.750**.\n\nTrường hợp ngược lại cũng xảy ra. Phụ đề làm cho video 23.976 fps khi phát cùng bản PAL sẽ bị muộn; hãy chuyển **23.976 → 25**."
+    },
+    {
+      "heading": "Khi nào không nên dùng công cụ này",
+      "body": "Trước hết hãy đo sai số ở đầu và cuối video:\n\n- **Sai số như nhau ở mọi chỗ** (ví dụ muộn 2 giây ở đầu và muộn 2 giây ở cuối): tốc độ khung hình không có vấn đề, chỉ có điểm bắt đầu bị lệch. Hãy dùng [Đồng bộ phụ đề](/vi/subtitle-sync/).\n- **Sai số tăng khoảng 2,5 giây mỗi phút**: chênh lệch 25 và 23.976/24 fps. Công cụ này sửa chính xác trường hợp đó.\n- **Sai số tăng, nhưng với tốc độ không khớp cặp tốc độ khung hình nào**: nguyên nhân là thứ khác, như bản dựng khác hoặc bản ghi bắt đầu muộn. Hãy dùng [Sửa phụ đề lệch dần](/vi/subtitle-drift-fixer/) với hai điểm đã đo.\n\n**23.976 và 29.97 thường đi cùng nhau mà không cần chuyển đổi.** Truyền hình và DVD NTSC thường hiển thị phim 23.976 fps ở 29.97 fps bằng cách lặp lại các trường ảnh (3:2 pulldown). Thời lượng không đổi, nên phụ đề tính theo giờ, phút, giây vẫn đúng. Chuyển đổi giữa hai tốc độ này sẽ tạo ra sai số 25 %."
+    },
+    {
+      "heading": "Tìm tốc độ khung hình của video",
+      "body": "Trong VLC, mở **Tools › Codec Information** (Công cụ › Thông tin codec) khi video đang phát; luồng video sẽ ghi tốc độ khung hình của nó. MediaInfo và hầu hết phần mềm dựng video cũng hiển thị thông tin này. Tốc độ nguồn của phụ đề thường nằm trong tên tệp của bản phát hành mà phụ đề lấy từ đó (\"PAL\", \"25fps\") hoặc trong ghi chú của người làm phụ đề. Nếu không chắc, hãy thử chuyển đổi rồi kiểm tra ngẫu nhiên một câu gần cuối video. Nếu chọn sai cặp, sai số ở cuối sẽ lớn hơn thay vì biến mất."
+    }
+  ],
+  "limitations": [
+    "Chuyển đổi chỉ sửa tốc độ. Nếu phụ đề còn bắt đầu sai thời điểm, hãy xử lý tiếp bằng [Đồng bộ phụ đề](/vi/subtitle-sync/).",
+    "Mốc thời gian được làm tròn đến mili giây gần nhất sau khi nhân tỉ lệ. Các tốc độ như 23.976 được tính theo phân số chính xác 24000/1001, nên sai số làm tròn không bao giờ cộng dồn trong tệp dài.",
+    "SRT, WebVTT và các định dạng được hỗ trợ khác lưu thời gian đồng hồ, không phải số khung hình, nên công cụ không thể biết tệp được làm cho tốc độ nào. Bạn sẽ là người chọn.",
+    "Thời lượng câu phụ đề thay đổi theo thời gian. Chuyển 23.976 → 25 làm mọi câu hiển thị ngắn đi khoảng 4 %."
+  ],
+  "faq": [
+    { "q": "Tốc độ nào nhập vào ô nào?", "a": "**Phụ đề được làm cho** là tốc độ khung hình của video mà phụ đề được canh ban đầu. **Video của bạn phát ở** là tốc độ khung hình của tệp bạn muốn xem. Nếu kết quả lệch theo chiều ngược lại, hãy bấm **Đổi chiều**." },
+    { "q": "Phụ đề của tôi ngày càng muộn, khoảng 4 %. Đây có phải công cụ phù hợp không?", "a": "Rất có thể. Lệch 4 % (khoảng 2,5 giây mỗi phút) là chênh lệch điển hình giữa 25 và 23.976/24 fps. Nếu phụ đề ngày càng muộn, có lẽ chúng được làm cho 23.976 hoặc 24 fps còn video của bạn là 25 fps, nên hãy chuyển 23.976 → 25 (hoặc 24 → 25)." },
+    { "q": "Tôi có nên chuyển từ 23.976 sang 29.97 không?", "a": "Thường là không. Video 29.97 fps làm từ phim thường dùng pulldown và có cùng thời lượng với bản 23.976 fps, nên thời gian phụ đề đã khớp sẵn. Hãy kiểm tra sai số ở cuối trước khi chuyển đổi." },
+    { "q": "Chuyển đổi chính xác đến mức nào?", "a": "Tỉ lệ được tính từ phân số chính xác, nên 23.976 thực chất là 24000/1001, và mỗi mốc thời gian chỉ được làm tròn một lần, đến mili giây gần nhất. Trong tệp dài 2 giờ, mọi câu đều cách thời gian chính xác về mặt toán học không quá 0,5 ms." },
+    { "q": "Tôi có dùng được tốc độ khung hình không có trong danh sách không?", "a": "Được. Chọn **Tùy chỉnh…** và nhập số thập phân như `47.952` hoặc phân số như `48000/1001`. Các số thập phân NTSC phổ biến được quy về phân số /1001 chính xác." },
+    { "q": "Công cụ có thay đổi video của tôi không?", "a": "Không. Chỉ mốc thời gian phụ đề thay đổi. Tệp video không bao giờ được mở hay tải lên, và tệp phụ đề được xử lý trong trình duyệt của bạn." }
+  ]
+}
