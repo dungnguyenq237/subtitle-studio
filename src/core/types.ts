@@ -77,9 +77,18 @@ export interface DocumentMeta {
   /** WebVTT header text after "WEBVTT", plus NOTE/STYLE/REGION blocks preserved verbatim. */
   vtt?: { header?: string; notes?: string[]; styles?: string[]; regions?: string[] };
   /** ASS [Script Info] key/values and styles. */
-  ass?: { scriptInfo: Record<string, string>; styles: AssStyle[]; extraSections?: string };
+  ass?: {
+    scriptInfo: Record<string, string>; styles: AssStyle[]; extraSections?: string;
+    /** Raw 'Comment:' event lines, re-emitted for ASS→ASS. */
+    comments?: string[];
+  };
   /** TTML document language and raw head when present. */
   ttml?: { lang?: string; frameRate?: number; tickRate?: number };
+  /**
+   * Features removed while parsing that no output can restore (loss code → affected cue count),
+   * e.g. WebVTT classes, TTML style references. Read by analyzeLoss.
+   */
+  dropped?: Record<string, number>;
 }
 
 export interface SubtitleDocument {
@@ -120,6 +129,8 @@ export interface SerializeOptions {
   assResolution?: { x: number; y: number };
   /** TXT output options. */
   txt?: TextExtractOptions;
+  /** TTML output: xml:lang (default: document language, else 'und'). */
+  ttmlLang?: string;
   /** JSON output: pretty print (default true). */
   pretty?: boolean;
   /** Add UTF-8 BOM (some legacy Windows players need it). Serializers return strings; callers add BOM bytes. */
