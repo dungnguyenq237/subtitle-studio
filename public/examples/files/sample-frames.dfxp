@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original sample by the Subtitle Studio project. Released under CC0. -->
+<!-- DFXP-style file: TTML with frame-based clock times at 25 frames per second. -->
+<tt xmlns="http://www.w3.org/ns/ttml"
+    xmlns:tts="http://www.w3.org/ns/ttml#styling"
+    xmlns:ttp="http://www.w3.org/ns/ttml#parameter"
+    ttp:timeBase="media" ttp:frameRate="25" xml:lang="en">
+  <head>
+    <styling>
+      <style xml:id="s1" tts:color="white" tts:textAlign="center"/>
+    </styling>
+  </head>
+  <body style="s1">
+    <div>
+      <p begin="00:00:01:00" end="00:00:03:12">The last field in these times is a frame number.</p>
+      <p begin="00:00:04:00" end="00:00:06:20">At 25 frames per second, frame 20 is 0.8 seconds.</p>
+      <p begin="00:00:07:05" end="00:00:09:22">Converters must know the frame rate<br/>to turn frames into milliseconds.</p>
+      <p begin="00:00:10:10" end="00:00:13:00">DFXP is the older name of the TTML 1 format.</p>
+    </div>
+  </body>
+</tt>

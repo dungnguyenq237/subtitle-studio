@@ -1,0 +1,36 @@
+﻿1
+00:00:01,000 --> 00:00:03,500
+The first cue is fine.
+
+2
+00:00:04.000 --> 00:00:06.800
+This cue uses dots instead of commas.
+
+00:00:07,200 --> 00:00:09,900
+This cue has no number.
+4
+00:00:10,400 --> 00:00:13,000
+There is no blank line before this cue.
+
+5
+0:00:13,500 --> 0:00:16,250
+This cue has a single-digit hour.
+
+7
+00:00:19,000 --> 00:00:17,500
+The end time is before the start time,
+and the numbering skips 6.
+
+8
+00:00:20,000 --> 00:00:22,000
+
+
+9
+00:00:23,000-->00:00:25,000
+No spaces around the arrow; the cue before is empty.
+
+10
+00:00:26,000 --> 00:00:28,000
+Trailing spaces and a tab.  	
+<i>An unclosed italic tag.
+

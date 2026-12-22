@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "id": "formats",
+      "heading": "One file per format",
+      "intro": "Clean, valid files for every format Subtitle Studio reads. Use them to see how each format looks and what a converter keeps or drops.",
+      "items": [
+        { "file": "sample-basic.srt", "title": "Basic SRT", "format": "SRT", "description": "Five numbered cues with a two-line cue, an italic tag and a dialogue pair. The reference file used on the [SRT format page](format:srt).", "tools": ["srt-to-vtt", "srt-to-ass", "srt-to-sbv", "srt-to-txt"] },
+        { "file": "sample-basic.vtt", "title": "Basic WebVTT", "format": "WebVTT", "description": "The same kind of content in WebVTT, with a NOTE comment, numeric identifiers and one cue without an identifier.", "tools": ["vtt-to-srt", "vtt-to-txt", "subtitle-converter"] },
+        { "file": "sample-styled.ass", "title": "ASS with styles", "format": "ASS", "description": "Three named styles, a top-of-screen sign, bold, italic and colour overrides, an exact position, karaoke timing, a fade, a comment line and two events on screen at once.", "tools": ["ass-to-srt", "subtitle-converter", "subtitle-editor"] },
+        { "file": "sample-basic.ssa", "title": "Legacy SSA (v4.00)", "format": "SSA", "description": "An older SubStation Alpha script with a `[V4 Styles]` section, decimal colours and the `Marked=` field.", "tools": ["ass-to-srt", "subtitle-converter"] },
+        { "file": "sample-basic.sbv", "title": "Basic SBV", "format": "SBV", "description": "Unnumbered cues with comma-separated start and end times, as used for YouTube captions.", "tools": ["sbv-to-srt", "subtitle-converter"] },
+        { "file": "sample-basic.ttml", "title": "TTML with styles and regions", "format": "TTML", "description": "A TTML 1 document with metadata, two named styles, top and bottom regions, a line break and one cue timed with an offset and duration.", "tools": ["ttml-to-srt", "subtitle-converter"] },
+        { "file": "sample-frames.dfxp", "title": "DFXP with frame-based times", "format": "DFXP", "description": "Times written as `HH:MM:SS:FF` at 25 frames per second. A good test of whether a converter reads `ttp:frameRate` correctly: the first cue should end at 3.48 seconds.", "tools": ["ttml-to-srt", "batch-subtitle-converter"] },
+        { "file": "sample-transcript.txt", "title": "Plain text transcript", "format": "TXT", "description": "What a timestamp-free transcript of the basic SRT file looks like. Compare it with your own output from the transcript tools.", "tools": ["srt-to-txt", "remove-timestamps"] }
+      ]
+    },
+    {
+      "id": "timing",
+      "heading": "Timing and structure",
+      "intro": "Files with timing situations that are easy to get wrong.",
+      "items": [
+        { "file": "sample-webvtt-settings.vtt", "title": "WebVTT with cue settings, STYLE and NOTE", "format": "WebVTT", "description": "Cue settings for position, size and alignment, a STYLE block, NOTE comments, a voice span, a class span and karaoke-style timestamp tags. Convert it to SRT to see the loss report.", "tools": ["vtt-to-srt", "subtitle-converter", "subtitle-editor"] },
+        { "file": "sample-overlapping.srt", "title": "Overlapping cues", "format": "SRT", "description": "A partial overlap, a cue nested inside another, two cues with identical times, cues that touch exactly and a 40 ms overlap.", "tools": ["subtitle-quality-checker", "subtitle-repair", "subtitle-editor"] },
+        { "file": "sample-drift-25fps.srt", "title": "Progressive drift (25 fps timing)", "format": "SRT", "description": "Each cue says when it should appear, but the file was timed for a 25 fps release. Against 23.976 fps video it runs progressively early — about 98 seconds early by the 40-minute mark.", "tools": ["subtitle-drift-fixer", "subtitle-frame-rate-converter", "subtitle-sync"] },
+        { "file": "sample-rolling-captions.vtt", "title": "Rolling auto-captions", "format": "WebVTT", "description": "Roll-up captions where every line appears in two consecutive cues, plus `Kind:` and `Language:` header lines. Turn it into a clean transcript without duplicated lines.", "tools": ["vtt-to-txt", "remove-timestamps", "subtitle-repair"] },
+        { "file": "sample-reading-speed.srt", "title": "Reading speed and line length problems", "format": "SRT", "description": "A cue that is far too fast to read, a line longer than 42 characters, a cue shorter than half a second, a three-line cue and a one-frame gap.", "tools": ["subtitle-quality-checker", "subtitle-editor"] }
+      ]
+    },
+    {
+      "id": "languages",
+      "heading": "Languages and encodings",
+      "intro": "Scripts, directions and byte encodings that expose weak spots in subtitle software.",
+      "items": [
+        { "file": "sample-vietnamese-utf8.srt", "title": "Vietnamese (UTF-8)", "format": "SRT", "description": "Correctly encoded Vietnamese with every special letter and all five tone marks. Use it to check that fonts and conversions keep diacritics intact.", "tools": ["subtitle-encoding-fixer", "srt-to-vtt", "subtitle-translator"] },
+        { "file": "sample-vietnamese-mojibake.srt", "title": "Vietnamese mojibake", "format": "SRT", "description": "Vietnamese UTF-8 text that was decoded as Windows-1252 and saved again, so `Việt` reads `Viá»‡t`. The encoding fixer should restore the original text.", "tools": ["subtitle-encoding-fixer"] },
+        { "file": "sample-windows-1252.srt", "title": "Windows-1252 encoded file", "format": "SRT", "description": "French, Spanish and German text saved in the legacy Windows-1252 code page (not UTF-8), with curly quotes and a euro sign. Opening it as UTF-8 shows replacement characters.", "tools": ["subtitle-encoding-fixer", "batch-subtitle-converter"] },
+        { "file": "sample-arabic-rtl.srt", "title": "Arabic (right-to-left)", "format": "SRT", "description": "Right-to-left Arabic with an embedded number, a Latin-script product name and end-of-line punctuation — the cases where bidirectional text often displays in the wrong order.", "tools": ["subtitle-editor", "srt-to-vtt", "subtitle-quality-checker"] },
+        { "file": "sample-cjk.srt", "title": "Chinese, Japanese and Korean", "format": "SRT", "description": "Japanese, Simplified and Traditional Chinese and Korean lines, plus full-width and half-width letters side by side.", "tools": ["subtitle-quality-checker", "srt-to-ass", "srt-to-vtt"] },
+        { "file": "sample-emoji.vtt", "title": "Emoji and symbols", "format": "WebVTT", "description": "Emoji with skin tones, joined family and profession sequences, flags, variation selectors and music notes. Checks that character counts and line wrapping do not split them.", "tools": ["vtt-to-srt", "subtitle-quality-checker"] },
+        { "file": "sample-bilingual-en.srt", "title": "Bilingual pair: English", "format": "SRT", "description": "The English half of a short market conversation. Pair it with the Vietnamese file below.", "tools": ["bilingual-subtitles", "merge-subtitles", "subtitle-translator"] },
+        { "file": "sample-bilingual-vi.srt", "title": "Bilingual pair: Vietnamese", "format": "SRT", "description": "The Vietnamese translation with the same cues. Cue 4 starts 40 ms later than in English, to test how tools align nearly matching cues.", "tools": ["bilingual-subtitles", "merge-subtitles"] }
+      ]
+    },
+    {
+      "id": "repair",
+      "heading": "Repair practice",
+      "intro": "A file with the structural faults that most often break players.",
+      "items": [
+        { "file": "sample-broken.srt", "title": "Broken SRT for repair", "format": "SRT", "description": "A UTF-8 byte order mark, mixed Windows and Unix line endings, dots instead of commas, a missing cue number, a missing blank line, a skipped number, an end time before its start, an empty cue, no spaces around the arrow, trailing whitespace and an unclosed italic tag.", "tools": ["subtitle-repair", "subtitle-quality-checker", "subtitle-editor"] }
+      ]
+    }
+  ]
+}

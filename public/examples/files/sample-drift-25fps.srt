@@ -1,0 +1,23 @@
+1
+00:00:09,590 --> 00:00:12,468
+This line should appear at 00:00:10.
+
+2
+00:01:55,085 --> 00:01:57,962
+This line should appear at 00:02:00.
+
+3
+00:04:47,712 --> 00:04:50,589
+This line should appear at 00:05:00.
+
+4
+00:09:35,425 --> 00:09:38,302
+This line should appear at 00:10:00.
+
+5
+00:19:10,849 --> 00:19:13,726
+This line should appear at 00:20:00.
+
+6
+00:38:21,698 --> 00:38:24,575
+This line should appear at 00:40:00.

@@ -1,3 +1,10 @@
 assets/examples/*.srt text eol=lf
 assets/examples/*.vtt text eol=lf
 ads.txt text eol=lf
+# Byte-exact sample files (deliberate encodings / mixed line endings)
+public/examples/files/sample-broken.srt -text
+public/examples/files/sample-windows-1252.srt -text
+public/examples/files/guide-encoding-windows-1258.srt -text
+public/examples/files/guide-encoding-mojibake.srt -text
+*.png binary
+*.woff2 binary

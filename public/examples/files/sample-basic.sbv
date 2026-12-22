@@ -1,0 +1,15 @@
+0:00:01.000,0:00:03.500
+Welcome to the Subtitle Studio sample file.
+
+0:00:04.000,0:00:06.800
+SBV cues have no numbers
+and use a comma between the two times.
+
+0:00:07.200,0:00:09.900
+Hours can be a single digit.
+
+0:00:10.400,0:00:13.000
+There is no styling, only plain text.
+
+0:00:13.500,0:00:16.250
+This sample is released under CC0.

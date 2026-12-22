@@ -1,0 +1,6 @@
+Welcome to the Subtitle Studio sample file.
+Every cue has a number, a time range and one or two lines of text.
+Italic text uses simple HTML-like tags.
+A blank line ends each cue.
+- Can I reuse this file?
+- Yes. It is released under CC0.

@@ -1,0 +1,23 @@
+1
+00:00:01,000 --> 00:00:03,200
+Good morning. Are the mangoes ripe today?
+
+2
+00:00:03,600 --> 00:00:05,800
+Yes, they came from the orchard this morning.
+
+3
+00:00:06,200 --> 00:00:08,400
+How much is one kilo?
+
+4
+00:00:08,800 --> 00:00:11,000
+Fifty thousand dong, and I will add one more.
+
+5
+00:00:11,400 --> 00:00:13,600
+Thank you! I will come back tomorrow.
+
+6
+00:00:14,000 --> 00:00:16,000
+See you tomorrow.

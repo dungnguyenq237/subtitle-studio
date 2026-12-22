@@ -1,0 +1,31 @@
+1
+00:00:01,000 --> 00:00:04,000
+This cue ends one second after the next one starts.
+
+2
+00:00:03,000 --> 00:00:06,000
+This cue starts before the previous one ends.
+
+3
+00:00:07,000 --> 00:00:12,000
+This long cue contains the next cue entirely.
+
+4
+00:00:08,500 --> 00:00:10,000
+A nested cue inside the previous one.
+
+5
+00:00:13,000 --> 00:00:15,000
+Two speakers can share the same time range...
+
+6
+00:00:13,000 --> 00:00:15,000
+...when a player should show both lines at once.
+
+7
+00:00:15,000 --> 00:00:17,000
+This cue starts exactly when the previous one ends.
+
+8
+00:00:16,960 --> 00:00:19,000
+This one overlaps by only 40 milliseconds.

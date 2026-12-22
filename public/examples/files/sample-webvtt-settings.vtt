@@ -1,0 +1,37 @@
+WEBVTT - Subtitle Studio cue settings sample
+
+NOTE
+Original sample by the Subtitle Studio project. Released under CC0.
+It demonstrates a STYLE block, cue identifiers, cue settings,
+voice spans, class spans, comments and timestamp tags.
+
+STYLE
+::cue(.highlight) {
+  color: yellow;
+}
+
+intro
+00:00:01.000 --> 00:00:04.000 line:85% align:center
+Cue settings change where text is drawn.
+
+top-left
+00:00:04.500 --> 00:00:07.500 line:10% position:20% align:start size:50%
+This cue sits near the top-left of the video.
+
+NOTE A comment between cues is ignored by players.
+
+right
+00:00:08.000 --> 00:00:11.000 position:95% align:end size:40%
+Right-aligned text for a speaker on the right.
+
+voices
+00:00:11.500 --> 00:00:14.500
+<v Maya>The voice tag names who is speaking.</v>
+
+classes
+00:00:15.000 --> 00:00:18.000
+A <c.highlight>class span</c> can be styled with CSS.
+
+timestamps
+00:00:18.500 --> 00:00:22.000
+One <00:00:19.300>word <00:00:20.100>at <00:00:20.800>a time.

@@ -1,0 +1,15 @@
+1
+00:00:01,000 --> 00:00:03,500
+Café, crème brûlée et œuvre d’art.
+
+2
+00:00:04,000 --> 00:00:06,500
+¿Dónde está el niño? ¡Aquí!
+
+3
+00:00:07,000 --> 00:00:09,500
+Grüße aus Köln – it costs 5 €.
+
+4
+00:00:10,000 --> 00:00:12,500
+“Curly quotes” are single bytes in Windows-1252.

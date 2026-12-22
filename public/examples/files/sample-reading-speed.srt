@@ -1,0 +1,25 @@
+1
+00:00:01,000 --> 00:00:03,500
+This cue is comfortable to read.
+
+2
+00:00:04,000 --> 00:00:05,000
+This cue squeezes far too many words into a single second of screen time.
+
+3
+00:00:05,500 --> 00:00:09,000
+This line is much longer than forty-two characters and should be wrapped.
+
+4
+00:00:09,500 --> 00:00:09,900
+Too short.
+
+5
+00:00:10,000 --> 00:00:14,000
+A third line
+is usually too much
+for a viewer to read.
+
+6
+00:00:14,040 --> 00:00:16,500
+The gap before this cue is a single frame at 25 fps.

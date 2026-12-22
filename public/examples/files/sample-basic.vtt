@@ -1,0 +1,23 @@
+WEBVTT
+
+NOTE Original sample by the Subtitle Studio project. Released under CC0.
+
+1
+00:00:01.000 --> 00:00:03.500
+Welcome to the Subtitle Studio sample file.
+
+2
+00:00:04.000 --> 00:00:06.800
+WebVTT starts with a WEBVTT line
+and uses a dot before milliseconds.
+
+3
+00:00:07.200 --> 00:00:09.900
+<i>Italic text</i> works the same way as in SRT.
+
+4
+00:00:10.400 --> 00:00:13.000
+Cue numbers are optional identifiers.
+
+00:00:13.500 --> 00:00:16.250
+This last cue has no identifier at all.
