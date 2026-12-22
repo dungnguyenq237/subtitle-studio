@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Subtitle Drift Fixer: Two-Point Sync for SRT & VTT",
+    "description": "Fix subtitles that slowly drift out of sync. Set the correct time for an early and a late line, and every cue is stretched or squeezed to fit, in your browser."
+  },
+  "h1": "Fix subtitles that gradually go out of sync",
+  "intro": "When subtitles match at the start but are further off later in the video, a single offset cannot fix them. Give the correct time for one early and one late line. Every cue is then stretched or squeezed in proportion, so both lines land exactly where they should.",
+  "ui": {
+    "outputFormat": "Output format",
+    "outputFormatHint": "Keep the source format, or convert while you re-time.",
+    "keepFormat": "Same as source",
+    "secondsValue": "{value} s",
+    "defaultName": "subtitles",
+    "previewTitle": "Before and after",
+    "colOriginal": "Original start",
+    "unchanged": "unchanged",
+    "before": "Before",
+    "after": "After",
+    "timelineCaption": "Timeline of {count} cues near the end, {from} to {to}. Bars show real start and end times; the table below lists the same values.",
+    "firstLegend": "Early reference point",
+    "lastLegend": "Late reference point",
+    "pickCue": "Pick a cue",
+    "pickCueHint": "Copies the cue's current start time into the field below.",
+    "pickCueEmpty": "Choose a cue…",
+    "firstOriginal": "Current time of the early line",
+    "lastOriginal": "Current time of the late line",
+    "useFirst": "Use first cue start",
+    "useLast": "Use last cue start",
+    "firstTarget": "Correct time of the early line",
+    "lastTarget": "Correct time of the late line",
+    "targetHint": "When the line is actually spoken in your video, for example 00:00:04,000 or 0:04.",
+    "resultsTitle": "Correction",
+    "statOffset": "Offset at 00:00:00",
+    "statScale": "Scale",
+    "statStart": "Change at first cue",
+    "statEnd": "Change at last cue",
+    "verifyTitle": "Reference points",
+    "verifyOk": "{point}: {from} → {to}, exact match",
+    "verifyOff": "{point}: {from} becomes {to}, {diff} from the correct time",
+    "errorTime": "Enter all four times as h:mm:ss,mmm, m:ss or seconds.",
+    "errorEqual": "The early and late lines have the same current time, so no correction can be calculated. Pick one line near the start and one near the end.",
+    "errorReversed": "The late line's current time is before the early line's. Swap the two points.",
+    "errorTargets": "The late line's correct time must be after the early line's correct time.",
+    "identityTitle": "No correction yet",
+    "identity": "The correct times are the same as the current times, so the file is unchanged. Enter when each line is actually spoken.",
+    "warnScaleTitle": "Unusually large speed change",
+    "warnScale": "Scale {scale} ({percent}) is outside 0.9–1.1. Real drift is rarely more than a few percent, so check for a typo such as minutes entered as hours.",
+    "warnOffsetTitle": "Very large offset",
+    "warnOffset": "The offset at 00:00:00 is {offset}, more than one hour. Check that both points refer to the same video.",
+    "tipDistanceTitle": "Reference points are close together",
+    "tipDistance": "The two lines are less than 10 minutes apart. Lines near the start and the end of the video give a more accurate result.",
+    "tipConstantTitle": "This looks like a constant delay",
+    "tipConstant": "The scale is practically 1, so every cue moves by the same amount. Subtitle Sync does the same with a single offset.",
+    "negativeTitle": "Cues before 00:00:00",
+    "negativeText": "Moved to 00:00:00: {clamped}. Removed because they would end before zero: {dropped}.",
+    "allBeforeZero": "Every cue would end before 00:00:00. Check the reference times.",
+    "loadedNext": "Now enter the correct times for an early and a late line."
+  },
+  "steps": [
+    { "title": "Load the subtitle file", "body": "Drop the file, paste the text, or try the sample. The first and last cues are filled in as reference points." },
+    { "title": "Measure two lines in the video", "body": "Play the video and note when an early line and a late line are actually spoken. Lines that start right after a pause are easiest to time." },
+    { "title": "Enter the correct times", "body": "Type them into the **Correct time** fields. The offset, scale and change at both ends update straight away, and both reference points are checked." },
+    { "title": "Check and download", "body": "Compare the original and corrected times in the preview, then download in the same format or a different one." }
+  ],
+  "example": {
+    "intro": "In this 47-minute file the first line is 1.0 s late and the last line is 4.0 s late. The reference points are cue 1 (`0:05.000` → `0:04.000`) and cue 10 (`46:58.000` → `46:54.000`). The result is a scale of 0.998934 (−0.107 %); the middle cue moves by 2.150 s.",
+    "inputLabel": "Input (cues 1, 5 and 10)",
+    "input": "1\n00:00:05,000 --> 00:00:08,000\nWelcome to the evening pottery class.\n\n5\n00:18:03,300 --> 00:18:06,800\n<i>Từ từ thôi, đất còn ướt lắm.</i>\n\n10\n00:46:58,000 --> 00:47:02,000\nThanks for joining us tonight.",
+    "outputLabel": "Output (both reference points exact)",
+    "output": "1\n00:00:04,000 --> 00:00:06,997\nWelcome to the evening pottery class.\n\n5\n00:18:01,150 --> 00:18:04,646\n<i>Từ từ thôi, đất còn ướt lắm.</i>\n\n10\n00:46:54,000 --> 00:46:57,996\nThanks for joining us tonight."
+  },
+  "sections": [
+    {
+      "heading": "Fixed delay or progressive drift?",
+      "body": "Measure the error at two places before choosing a tool.\n\n- **Fixed delay**: the subtitles are 2 s late at the start and still 2 s late at the end. Every cue needs the same shift, so use [Subtitle Sync](/subtitle-sync/).\n- **Progressive drift**: the error grows over time. In the example above it is 1.0 s at 0:05 and 4.0 s at 46:58.\n\nWith drift, no single offset works. A −1 s shift fixes the start but leaves the end 3 s late. A −4 s shift fixes the end but makes the first line appear 3 s early. The drift fixer finds the straight line through both measurements:\n\n- scale = (46:54.000 − 0:04.000) ÷ (46:58.000 − 0:05.000) = 2810 ÷ 2813 = **0.998934**, or −0.107 %\n- offset = 4.000 − 5.000 × 0.998934 = **−0.995 s**\n\nEach new time is the old time × scale + offset. Cue 1 lands on 0:04.000 and cue 10 on 46:54.000. A cue in the middle, at 18:03.300, moves by −2.150 s: between the two corrections, as it should."
+    },
+    {
+      "heading": "Choosing good reference points",
+      "body": "- **Far apart**: use a line in the first few minutes and one in the last few minutes. An error of 0.1 s in your measurement matters much less over 45 minutes than over 5.\n- **Easy to hear**: pick lines that start right after silence, not in the middle of overlapping speech.\n- **Same cut of the video**: if a scene was removed or added between the two points, the error jumps at that spot instead of growing smoothly. One straight line cannot fix that. Split the file at the jump with [Split Subtitles](/split-subtitles/), fix each part, then put them back together with [Merge Subtitles](/merge-subtitles/).\n\nAfter correcting, spot-check a line in the middle. If it is still clearly off, the error is not linear and needs to be fixed in sections."
+    },
+    {
+      "heading": "Where drift comes from",
+      "body": "The most common cause is a frame-rate mismatch: subtitles timed for one release of a video, played with another that runs at a different speed. Typical ratios:\n\n| Subtitles made for | Video plays at | Scale | Error after 90 minutes |\n|---|---|---|---|\n| 25 fps | 23.976 fps | 1.042708 | about 3 min 51 s |\n| 25 fps | 24 fps | 1.041667 | 3 min 45 s |\n| 23.976 fps | 24 fps | 0.999001 | about 5.4 s |\n\nIf your calculated scale is close to one of these, the [Frame Rate Converter](/subtitle-frame-rate-converter/) does the same job without measuring anything. A scale that matches no standard ratio usually means a different edit or a recording that started late. The [drift guide](/guides/fix-subtitle-drift/) covers these cases step by step."
+    }
+  ],
+  "limitations": [
+    "The correction is a straight line. It cannot fix timing that jumps at a cut or changes direction partway through; fix those files in sections.",
+    "The result is only as accurate as your two measurements. A 0.2 s error in one reference time shifts the cues near it by about the same amount.",
+    "Cue durations change with the scale, too. At 0.998934 a 4-second cue becomes 4 ms shorter, which you will not notice; much larger scales change reading time noticeably.",
+    "Cues that would land before 00:00:00 start at zero instead, and cues that would end before zero are removed. Both are counted in a warning.",
+    "There is no video playback in this tool. To check the result against the picture, continue in the [Subtitle Editor](/subtitle-editor/)."
+  ],
+  "faq": [
+    { "q": "How do I find the correct times?", "a": "Play the video in any player that shows the current time, pause where an early line is spoken and write down the time, then do the same for a line near the end. In VLC you can step forward one frame at a time with the E key for more precision." },
+    { "q": "What does a scale of 0.9989 mean?", "a": "Every time is multiplied by 0.9989 before the offset is added, so the further into the video a cue is, the more it moves earlier: about 1.1 s per 1000 s of video. A scale above 1 moves later cues progressively later." },
+    { "q": "Why are there check marks next to the reference points?", "a": "The tool runs both of your reference times through the calculated correction and compares the result with the correct times you entered. A check mark means they match to the millisecond. If one is off by 1 ms, that is rounding to whole milliseconds and will not be visible." },
+    { "q": "When should I use the Frame Rate Converter instead?", "a": "When you know the two frame rates, for example subtitles from a 25 fps release and a 23.976 fps video. The converter applies the exact ratio and needs no measuring. Use the drift fixer when the cause is unknown or the ratio is not a standard one." },
+    { "q": "Why do I get a warning for scales outside 0.9–1.1?", "a": "The biggest common frame-rate mismatch changes timing by about 4.3 %. A scale that is 10 % off or more almost always comes from a typo, such as `1:02:00` entered instead of `0:01:02`, or a reference cue from the wrong part of the video." },
+    { "q": "Can I fix a file that drifts and also has a cut in the middle?", "a": "Yes, in parts. Split the file at the cut with [Split Subtitles](/split-subtitles/), run each part through the drift fixer with its own reference points, then combine them with [Merge Subtitles](/merge-subtitles/) on the same timeline." }
+  ]
+}

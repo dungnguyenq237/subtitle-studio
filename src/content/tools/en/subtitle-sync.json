@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "title": "Subtitle Sync: Shift SRT & VTT Timing Earlier or Later",
+    "description": "Shift subtitles earlier or later by an exact amount, to the millisecond. Work out the offset from two times, shift a range of cues and check before download."
+  },
+  "h1": "Shift subtitle timing earlier or later",
+  "intro": "Fix subtitles that are consistently early or late by moving every cue by the same amount. Type an offset, nudge it in steps, or let the calculator work it out from one line you can hear. You see the result before you download it.",
+  "ui": {
+    "outputFormat": "Output format",
+    "outputFormatHint": "Keep the source format, or convert while you re-time.",
+    "keepFormat": "Same as source",
+    "secondsValue": "{value} s",
+    "defaultName": "subtitles",
+    "previewTitle": "Before and after",
+    "colOriginal": "Original start",
+    "unchanged": "unchanged",
+    "before": "Before",
+    "after": "After",
+    "timelineCaption": "Timeline of {count} cues, {from} to {to}. Bars show real start and end times; the table below lists the same values.",
+    "offsetLegend": "Shift",
+    "offsetLabel": "Offset",
+    "offsetHint": "Seconds such as 2.5 or -1.25, or a timestamp such as -00:00:02.500. Negative means earlier.",
+    "earlierBy": "Earlier by {step} s",
+    "laterBy": "Later by {step} s",
+    "stepLegend": "Step size",
+    "step100": "0.1 s",
+    "step500": "0.5 s",
+    "step1000": "1 s",
+    "noShift": "No shift yet. Enter an offset or use the Earlier and Later buttons.",
+    "noShiftShort": "No shift",
+    "shiftLater": "Subtitles will appear {value} later.",
+    "shiftEarlier": "Subtitles will appear {value} earlier.",
+    "offsetInvalid": "Enter the offset as seconds (2.5 or -1.25) or as a timestamp (-00:00:02.500), up to 24 hours.",
+    "offsetTooLarge": "The difference is more than 24 hours. Check both times.",
+    "calcTitle": "Work out the offset from two times",
+    "calcIntro": "Pause the video on a clearly spoken line. Note when its subtitle appears now, and when the line is actually spoken.",
+    "calcCurrent": "Subtitle appears at",
+    "calcCurrentHint": "For example 00:12:41,300 or 12:41.3",
+    "calcCorrect": "Line is spoken at",
+    "calcCorrectHint": "For example 00:12:43,800",
+    "calcEmpty": "Enter both times to calculate the offset.",
+    "calcInvalid": "One of the times is not valid. Use h:mm:ss,mmm, m:ss or seconds.",
+    "calcNone": "Both times are the same, so no shift is needed.",
+    "calcLater": "Offset {signed}: the subtitles need to appear {value} later.",
+    "calcEarlier": "Offset {signed}: the subtitles need to appear {value} earlier.",
+    "calcUseFirst": "Use first cue start",
+    "calcApply": "Use this offset",
+    "calcApplied": "Offset set to {signed}.",
+    "rangeLegend": "Which cues",
+    "rangeScope": "Apply the shift to",
+    "rangeAll": "All cues",
+    "rangePart": "A range of cues",
+    "rangeFrom": "From cue #",
+    "rangeTo": "To cue #",
+    "rangeHint": "Both cue numbers are included. Cues outside the range keep their timing.",
+    "rangeInvalid": "Choose cue numbers between 1 and {count}, with the first number no larger than the second.",
+    "negativeLegend": "Cues that would start before 00:00:00",
+    "negativeHint": "This only matters when you shift earlier.",
+    "negativeClampLabel": "Move them to 00:00:00",
+    "negativeClampHint": "Affected cues start at zero and stay on screen for less time. Cues that would end before zero are removed.",
+    "negativeDropLabel": "Remove them",
+    "negativeDropHint": "Deletes cues that would start before zero.",
+    "negativeTitle": "Cues that would start before 00:00:00: {count}",
+    "negativeClampResult": "Moved to 00:00:00: {count}. Their text is kept, but they stay on screen for less time.",
+    "negativeClampZero": "Removed because they would end at or before 00:00:00: {count}.",
+    "negativeDropResult": "Removed from the result: {count}.",
+    "allDropped": "Every cue would be removed. Use a smaller shift.",
+    "overlapTitle": "The shifted range now overlaps its neighbours",
+    "overlapText": "New overlaps at the edges of the range: {count}. Check them in the preview, or fix them with Subtitle Repair."
+  },
+  "steps": [
+    { "title": "Load the subtitle file", "body": "Drop an SRT, VTT, ASS, SBV or TTML file, paste the text, or try the sample. Nothing is uploaded." },
+    { "title": "Set the offset", "body": "Type a value such as `-2.5`, step it with **Earlier** and **Later**, or use the calculator with one line you can hear in the video." },
+    { "title": "Check the preview", "body": "The timeline and table show each cue before and after the shift. Changed rows are highlighted and show the exact change." },
+    { "title": "Download", "body": "Keep the original format or pick another. The file keeps its name, so most players load it with the video automatically." }
+  ],
+  "example": {
+    "intro": "Subtitles that appear 2 seconds late, shifted with an offset of `-2` (2 seconds earlier). Durations and text stay the same.",
+    "inputLabel": "Input (2 s late)",
+    "input": "1\n00:00:03,200 --> 00:00:05,600\nGood morning, and welcome to the market tour.\n\n2\n00:00:06,100 --> 00:00:08,900\nThe stalls open well before sunrise.\n\n3\n00:00:09,400 --> 00:00:12,000\n<i>Chào buổi sáng! Hôm nay mình đi chợ nhé.</i>",
+    "outputLabel": "Output (offset −2.000 s)",
+    "output": "1\n00:00:01,200 --> 00:00:03,600\nGood morning, and welcome to the market tour.\n\n2\n00:00:04,100 --> 00:00:06,900\nThe stalls open well before sunrise.\n\n3\n00:00:07,400 --> 00:00:10,000\n<i>Chào buổi sáng! Hôm nay mình đi chợ nhé.</i>"
+  },
+  "sections": [
+    {
+      "heading": "Find the right offset in under a minute",
+      "body": "The offset is **correct time − current subtitle time**. A positive result means the subtitles must appear later; a negative result means earlier.\n\n1. Pause on a line you can clearly hear, ideally one that starts right after a silence.\n2. Note when its subtitle appears now, for example `00:12:41,300`.\n3. Note when the line is actually spoken, for example `00:12:43,800`.\n4. The offset is 43.8 − 41.3 = **+2.5 seconds**, so the subtitles need to appear 2.5 s later.\n\nThe calculator above does this subtraction for you and fills in the offset. Before you download, check a second line near the end of the video. If it is also about 2.5 s late, one offset fixes the whole file. If the error there is clearly different, say 2.5 s at the start but 6 s at the end, the timing is drifting. A fixed shift cannot fix that; use the [Drift Fixer](/subtitle-drift-fixer/) instead."
+    },
+    {
+      "heading": "What happens to cues pushed before 00:00:00",
+      "body": "Shifting earlier can push the first cues before the start of the video. Suppose the first cue runs from `00:00:01,000` to `00:00:02,500` and you shift by −2 s:\n\n- **Move them to 00:00:00**: the cue becomes `00:00:00,000 --> 00:00:00,500`. The text is kept but is on screen for 0.5 s instead of 1.5 s.\n- **Remove them**: the cue is deleted from the result.\n\nA cue that would end at or before zero has no screen time left, so it is removed with either choice. The tool counts the affected cues before you download, so nothing is clipped or deleted without you knowing. Opening titles and logos are often the only cues affected; if one carries real dialogue, a smaller shift or a [manual edit](/subtitle-editor/) is the better fix."
+    },
+    {
+      "heading": "Shifting only part of a file",
+      "body": "Sometimes only part of the file is wrong. A typical case is a recording where an intro was cut or an ad break was added. Cues 1–40 match, and from cue 41 onward everything is 12 seconds late.\n\nChoose **A range of cues**, enter cues 41 to the last cue number, and shift by `-12`. Cues outside the range keep their timing. Moving a range can make its first or last cue overlap a neighbour. The tool reports new overlaps so you can check them in the preview, or clean them up with [Subtitle Repair](/subtitle-repair/)."
+    },
+    {
+      "heading": "Making a player's delay setting permanent",
+      "body": "Many players can delay subtitles while you watch. VLC, for example, uses the G and H keys to change the subtitle delay in 50 ms steps. That setting only applies to the current playback. Once a value works, enter the same amount here (a VLC delay of 750 ms is an offset of `0.75`) to save it in the file for every player and device."
+    }
+  ],
+  "limitations": [
+    "One offset can only fix a constant delay. Timing that gets worse over the video needs the [Drift Fixer](/subtitle-drift-fixer/) or the [Frame Rate Converter](/subtitle-frame-rate-converter/).",
+    "The tool does not listen to the audio. You measure the offset; it applies it exactly.",
+    "There is no video preview here. To check against the picture, continue in the [Subtitle Editor](/subtitle-editor/).",
+    "ASS and SSA store times in hundredths of a second, so an offset such as 0.125 s is rounded to 10 ms in ASS output.",
+    "Converting to another format while shifting can drop styling or positioning that the target format cannot store. The result panel lists anything affected."
+  ],
+  "faq": [
+    { "q": "Should I enter a positive or a negative number?", "a": "Negative if the subtitles appear **too late** (they need to come earlier), positive if they appear **too early**. If you are unsure, use the calculator: enter when the subtitle appears and when the line is spoken, and it gives you the sign." },
+    { "q": "Can I shift by milliseconds?", "a": "Yes. Times are handled in whole milliseconds. Enter `-0.25` or `-00:00:00.250` for a quarter of a second earlier. The **0.1 s** step is useful for fine-tuning by eye." },
+    { "q": "The subtitles match at the start but are late at the end. What now?", "a": "That is progressive drift, not a delay, so no single offset fixes it. Use the [Drift Fixer](/subtitle-drift-fixer/) with one early and one late reference line. If the error is about 4 % (roughly 2.5 seconds per minute), the cause is usually a 25 vs 23.976 fps mismatch: see the [Frame Rate Converter](/subtitle-frame-rate-converter/)." },
+    { "q": "Why does my player not pick up the new file?", "a": "Most players load subtitles automatically only when the file has the same name as the video (for example `holiday.mp4` and `holiday.srt`) and sits in the same folder. The download keeps the original subtitle name; if your browser adds ` (1)`, rename it." },
+    { "q": "Is my subtitle file uploaded anywhere?", "a": "No. The file is read and shifted in your browser, and the result is created on your device. You can even disconnect from the internet after the page has loaded." }
+  ]
+}

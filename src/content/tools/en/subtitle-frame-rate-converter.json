@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "Subtitle Frame Rate Converter: 23.976, 25, 29.97 fps",
+    "description": "Re-time subtitles made for one frame rate to play correctly at another, such as 25 to 23.976 fps. Exact ratios, a before/after preview and no upload."
+  },
+  "h1": "Convert subtitle timing between frame rates",
+  "intro": "Subtitles made for a 25 fps release drift steadily when played with a 23.976 fps video, and the other way round. Choose the rate the subtitles were made for and the rate your video plays at. Every timestamp is then scaled by the exact ratio between the two.",
+  "ui": {
+    "outputFormat": "Output format",
+    "outputFormatHint": "Keep the source format, or convert while you re-time.",
+    "keepFormat": "Same as source",
+    "secondsValue": "{value} s",
+    "defaultName": "subtitles",
+    "previewTitle": "Before and after",
+    "colOriginal": "Original start",
+    "unchanged": "unchanged",
+    "before": "Before",
+    "after": "After",
+    "timelineCaption": "Timeline of {count} cues near the end, {from} to {to}. Bars show real start and end times; the table below lists the same values.",
+    "ratesLegend": "Frame rates",
+    "fromLabel": "Subtitles were made for",
+    "toLabel": "Your video plays at",
+    "fpsOption": "{fps} fps",
+    "customOption": "Custom…",
+    "customFrom": "Custom source rate",
+    "customTo": "Custom target rate",
+    "customHint": "A decimal such as 47.952 or a fraction such as 24000/1001.",
+    "swap": "Swap",
+    "swapLabel": "Swap the two frame rates",
+    "swapped": "Swapped: now {from} → {to}.",
+    "ratesHint": "New time = old time × source rate ÷ target rate. Cue durations scale by the same ratio.",
+    "invalidRate": "Enter a frame rate between 1 and 300, as a decimal (23.976) or a fraction (24000/1001).",
+    "sameTitle": "Same frame rate",
+    "same": "Both rates are the same, so the timing will not change.",
+    "laterTitle": "Timing is stretched by {amount}",
+    "laterText": "{from} → {to}: every time is multiplied by {ratio}, so subtitles move progressively later. A cue at {ref} moves to {after}.",
+    "earlierTitle": "Timing is compressed by {amount}",
+    "earlierText": "{from} → {to}: every time is multiplied by {ratio}, so subtitles move progressively earlier. A cue at {ref} moves to {after}.",
+    "fileLast": "In this file, the last cue ends at {before} now and at {after} after conversion ({diff}).",
+    "palTitle": "PAL speed-up",
+    "palText": "25 fps releases of films are usually the 24 fps original played about 4 % faster. Subtitles from a PAL release drift by about 2.5 seconds per minute against a 23.976 or 24 fps video; this conversion removes that drift.",
+    "smallTitle": "Small difference",
+    "smallText": "Over 1:30:00 this changes the timing by only {diff} (1:30:00 becomes {after}). If your subtitles are off by the same amount everywhere, use Subtitle Sync instead."
+  },
+  "steps": [
+    { "title": "Load the subtitle file", "body": "Drop an SRT, VTT, ASS, SBV or TTML file, paste it, or try the sample (timed for a 25 fps release)." },
+    { "title": "Choose both frame rates", "body": "**Subtitles were made for** is the release the subtitles came from; **Your video plays at** is the file you are watching. Use **Swap** if you have them the wrong way round." },
+    { "title": "Read the summary", "body": "The tool shows the direction and size of the change, and where your last cue moves to. Compare the original and new times in the preview." },
+    { "title": "Download", "body": "Keep the original format or pick another, then download the re-timed file." }
+  ],
+  "example": {
+    "intro": "A documentary subtitled from a 25 fps (PAL) release, converted for a 23.976 fps video. Every time is multiplied by 25 ÷ (24000/1001) = 1.042708, so the last line moves 3 min 45.5 s later.",
+    "inputLabel": "Input (timed for 25 fps)",
+    "input": "WEBVTT\n\n00:00:12.100 --> 00:00:15.500\nThe river rises in the highlands, two thousand metres up.\n\n00:47:22.500 --> 00:47:26.000\n<i>Con sông này nuôi sống cả làng chúng tôi.</i>\n\n01:27:55.000 --> 01:27:59.500\nAt last, it reaches the sea.",
+    "outputLabel": "Output (for 23.976 fps)",
+    "output": "WEBVTT\n\n00:00:12.617 --> 00:00:16.162\nThe river rises in the highlands, two thousand metres up.\n\n00:49:23.898 --> 00:49:27.548\n<i>Con sông này nuôi sống cả làng chúng tôi.</i>\n\n01:31:40.286 --> 01:31:44.979\nAt last, it reaches the sea."
+  },
+  "sections": [
+    {
+      "heading": "PAL speed-up, explained with numbers",
+      "body": "Cinema films are shot at 24 frames per second; NTSC-derived video uses 24000/1001 ≈ 23.976. PAL television and many European DVDs play the same frames at 25 per second. Nothing is cut: the whole film simply runs about 4 % faster.\n\n- A 1:30:00 film at 24 fps runs 1:30:00 × 24 ÷ 25 = **1:26:24** at 25 fps.\n- Subtitles timed against that PAL version are about 2.6 s too early after one minute of a 23.976 fps video, and 2 min 34 s too early after one hour.\n- Converting **25 → 23.976** multiplies every time by 1.042708. A line at 1:00:00 in the PAL subtitles moves to **1:02:33.750**.\n\nThe reverse also happens. Subtitles made for a 23.976 fps video and played with a PAL release run late; convert **23.976 → 25**."
+    },
+    {
+      "heading": "When not to use this tool",
+      "body": "Measure the error at the start and at the end of the video first:\n\n- **Same error everywhere** (for example 2 s late at the start and 2 s late at the end): the frame rate is fine, only the start is off. Use [Subtitle Sync](/subtitle-sync/).\n- **Error grows by about 2.5 s per minute**: a 25 vs 23.976/24 fps mismatch. This tool fixes it exactly.\n- **Error grows, but at a rate that matches no pair of frame rates**: the cause is something else, such as a different edit or a recording that started late. Use the [Drift Fixer](/subtitle-drift-fixer/) with two measured points.\n\n**23.976 and 29.97 usually belong together without conversion.** NTSC broadcasts and DVDs often show 23.976 fps film at 29.97 fps by repeating fields (3:2 pulldown). The running time does not change, so subtitles timed in hours, minutes and seconds stay correct. Converting between these two rates would add a 25 % error."
+    },
+    {
+      "heading": "Finding your video's frame rate",
+      "body": "In VLC, open **Tools › Codec Information** while the video plays; the video stream lists its frame rate. MediaInfo and most video editors show it too. The source rate of the subtitles is often in the file name of the release they came from (\"PAL\", \"25fps\") or in a note from whoever made them. If you are unsure, try the conversion and spot-check a line near the end of the video. With the wrong pair, the error at the end gets bigger instead of disappearing."
+    }
+  ],
+  "limitations": [
+    "The conversion fixes speed only. If the subtitles also start at the wrong moment, follow up with [Subtitle Sync](/subtitle-sync/).",
+    "Timestamps are rounded to the nearest millisecond after scaling. Rates such as 23.976 are treated as the exact fraction 24000/1001, so rounding never builds up over a long file.",
+    "SRT, WebVTT and the other supported formats store clock time, not frame numbers, so the tool cannot tell which rate a file was made for. You choose it.",
+    "Cue durations scale with the timing. Converting 23.976 → 25 makes every cue about 4 % shorter on screen."
+  ],
+  "faq": [
+    { "q": "Which rate goes in which box?", "a": "**Subtitles were made for** is the frame rate of the video the subtitles were originally timed to. **Your video plays at** is the frame rate of the file you want to watch. If the result drifts the other way, press **Swap**." },
+    { "q": "My subtitles get later and later, about 4 %. Is this the right tool?", "a": "Very likely. A 4 % drift (about 2.5 s per minute) is the typical 25 vs 23.976/24 fps mismatch. If the subtitles are getting later, they were probably made for 23.976 or 24 fps and your video is 25 fps, so convert 23.976 → 25 (or 24 → 25)." },
+    { "q": "Should I convert from 23.976 to 29.97?", "a": "Usually not. A 29.97 fps video made from film normally uses pulldown and has the same running time as the 23.976 fps version, so the subtitle timing already matches. Check the error at the end before converting." },
+    { "q": "How exact is the conversion?", "a": "The ratio is calculated from exact fractions, so 23.976 is really 24000/1001, and each timestamp is rounded only once, to the nearest millisecond. In a 2-hour file every cue is within 0.5 ms of the mathematically exact time." },
+    { "q": "Can I use a frame rate that is not in the list?", "a": "Yes. Choose **Custom…** and enter a decimal such as `47.952` or a fraction such as `48000/1001`. Common NTSC decimals are mapped to their exact /1001 fractions." },
+    { "q": "Does this change my video?", "a": "No. Only the subtitle timestamps change. The video file is never opened or uploaded, and the subtitle file is processed in your browser." }
+  ]
+}

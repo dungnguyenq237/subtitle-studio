@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "title": "Merge Subtitles: Join SRT, VTT & ASS Files Online",
+    "description": "Join subtitle files one after another or on a single timeline. Reorder files, add per-file offsets, find overlapping cues and download one renumbered file."
+  },
+  "h1": "Merge subtitle files into one",
+  "intro": "Combine subtitles for the parts of a split video, or extra tracks such as signs and song lyrics for the same video. Put the files in order, give any file its own offset, and get one renumbered, chronologically sorted file. Overlapping cues are listed before you download.",
+  "ui": {
+    "outputFormat": "Output format",
+    "outputFormatHint": "Defaults to the format of the first file in the list.",
+    "keepFirst": "Same as first file",
+    "secondsValue": "{value} s",
+    "defaultName": "subtitles",
+    "previewTitle": "Merged cues",
+    "filesTitle": "Files in merge order",
+    "filesHint": "Drag the handle, or use Move up and Move down, to change the order. A file's offset is added to all of its cues.",
+    "filesEmpty": "No files yet. Add two or more subtitle files above.",
+    "dragHint": "Drag to reorder",
+    "itemMeta": "Position {position} · {format} · {count} cues · {range}",
+    "moveUp": "Move {name} up",
+    "moveUpShort": "Move up",
+    "moveDown": "Move {name} down",
+    "moveDownShort": "Move down",
+    "remove": "Remove {name}",
+    "removeShort": "Remove",
+    "offsetLabel": "Offset for {name}",
+    "offsetHint": "2.5, -1.25, 1500ms or 00:52:10.000",
+    "offsetInvalid": "The offset for {name} is not valid. Use seconds (2.5), milliseconds (1500ms) or a timestamp (00:52:10.000).",
+    "added": "Files added: {count}. Files in the merge: {total}.",
+    "moved": "{name} moved to position {position} of {total}.",
+    "removed": "{name} removed from the merge.",
+    "needTwo": "Add at least one more file to merge.",
+    "modeLegend": "How to combine",
+    "modeSequential": "One after another",
+    "modeSequentialHint": "Each file starts after the last cue of the previous file, plus the gap below. For subtitles of a video that was split into parts.",
+    "modeTimeline": "On the same timeline",
+    "modeTimelineHint": "Cues keep their own times (plus any offset) and are interleaved. For extra tracks that belong to the same video.",
+    "gapLabel": "Gap between files (ms)",
+    "gapHint": "Added after the last cue of each file. 1000 ms = 1 second.",
+    "gapInvalid": "Enter a gap between 0 and 3,600,000 ms (one hour).",
+    "conflictsTitle": "Overlapping cues: {count}",
+    "conflictsSummary": "Between different files: {between}. Within one file: {within}.",
+    "conflictsTimeline": "On one timeline, overlaps are normal when two tracks show text at the same moment; most players display both cues.",
+    "conflictsNone": "No overlapping cues.",
+    "conflictItem": "{a} overlaps {b} by {overlap}",
+    "cueRef": "{name} #{number}",
+    "cueRefMerged": "merged cue #{number}",
+    "filesCount": "{count} files",
+    "colSource": "Source",
+    "assStylesNote": "Styles and script settings come from the first file. Cues from other ASS files keep their style names; add any missing styles in an ASS editor."
+  },
+  "steps": [
+    { "title": "Add the files", "body": "Drop or choose two or more subtitle files, in any supported format. You can add more at any time, or try the two-part sample." },
+    { "title": "Set the order and offsets", "body": "Drag the handle, or use **Move up** and **Move down**, to put the files in order. Give a file an offset if it needs to start later or earlier." },
+    { "title": "Choose how to combine", "body": "**One after another** for consecutive parts, **On the same timeline** for tracks that play together. Overlaps are listed with the files and cue numbers involved." },
+    { "title": "Download", "body": "Check the merged cues in the preview, pick an output format and download one file numbered from 1." }
+  ],
+  "example": {
+    "intro": "Two parts of a workshop merged **one after another** with a 1000 ms gap. Part 1 ends at 0:10.400, so part 2 is moved 11.400 s later and numbering continues from 4.",
+    "inputLabel": "Input (workshop-part1.srt + workshop-part2.srt)",
+    "input": "1\n00:00:01,000 --> 00:00:03,500\nWelcome to part one of the bike repair workshop.\n\n2\n00:00:04,000 --> 00:00:07,000\nToday we start with the brakes.\n\n3\n00:00:07,600 --> 00:00:10,400\nCheck that the pads touch the rim evenly.\n\n— workshop-part2.srt —\n\n1\n00:00:00,800 --> 00:00:03,200\nPart two: adjusting the gears.\n\n2\n00:00:03,800 --> 00:00:06,600\n<i>Chỉnh từng nấc một, đừng vội.</i>\n\n3\n00:00:07,200 --> 00:00:09,900\nShift through every gear before you ride.",
+    "outputLabel": "Output (workshop-part1.merged.srt)",
+    "output": "1\n00:00:01,000 --> 00:00:03,500\nWelcome to part one of the bike repair workshop.\n\n2\n00:00:04,000 --> 00:00:07,000\nToday we start with the brakes.\n\n3\n00:00:07,600 --> 00:00:10,400\nCheck that the pads touch the rim evenly.\n\n4\n00:00:12,200 --> 00:00:14,600\nPart two: adjusting the gears.\n\n5\n00:00:15,200 --> 00:00:18,000\n<i>Chỉnh từng nấc một, đừng vội.</i>\n\n6\n00:00:18,600 --> 00:00:21,300\nShift through every gear before you ride."
+  },
+  "sections": [
+    {
+      "heading": "One after another, or on the same timeline?",
+      "body": "**One after another** is for subtitles of consecutive video parts, such as CD1/CD2 releases or a lecture recorded in two files. Each file's cues are moved to start after the last cue of the previous file plus the gap, and numbering continues.\n\n**On the same timeline** is for files that belong to the same video at the same time. Examples are a dialogue track plus a signs track, separate files per speaker, or a lyrics track for songs. Cues keep their own times and are sorted by start time.\n\nIn both modes, a file's offset is applied first. The result is always numbered from 1 and sorted by start time."
+    },
+    {
+      "heading": "Lining up part 2 exactly",
+      "body": "With **One after another**, the gap is measured from the last *cue* of part 1, not from the end of the video. Part 1's video usually runs on after its last subtitle, so a fixed gap is only an estimate.\n\nFor an exact result, use **On the same timeline** and give part 2 an offset equal to the length of part 1's video. Example: part 1 is 52:10 long and a line in part 2 is spoken at 0:04.500 of that file. Set part 2's offset to `00:52:10.000` and the line lands at 52:14.500, exactly where it is spoken in the joined video. Use the precise length shown by your player or editor; a few frames make a difference."
+    },
+    {
+      "heading": "Reading the overlap list",
+      "body": "An overlap means a cue starts before the previous one has ended. The list shows which files and original cue numbers collide and by how much, for example `part1.srt #212 overlaps part2.srt #1 by 0.600 s`.\n\n- **Between files, one after another**: usually a negative offset or a gap that is too small. Increase the gap or the offset.\n- **Between files, same timeline**: often intended, such as a sign on screen during dialogue. Most players show both.\n- **Within one file**: the source file already had overlaps. [Subtitle Repair](/subtitle-repair/) can trim them, or adjust them by hand in the [Subtitle Editor](/subtitle-editor/)."
+    }
+  ],
+  "limitations": [
+    "Cue text is not merged or deduplicated: if two files contain the same line, it appears twice.",
+    "Header information such as WebVTT notes, ASS styles and script settings comes from the first file in the list.",
+    "To show two languages at once in a layout designed for it, [Bilingual Subtitles](/bilingual-subtitles/) pairs lines by time instead of simply interleaving them.",
+    "**One after another** measures the gap from the last cue, not from the video length. Use offsets on the same timeline when exact alignment matters."
+  ],
+  "faq": [
+    { "q": "Can I merge files in different formats?", "a": "Yes. Each file is read in its own format (SRT, WebVTT, ASS, SBV, TTML…) and the result is written in one format of your choice. By default that is the format of the first file." },
+    { "q": "Which offset formats can I use?", "a": "Seconds (`2.5`, `-1.25`), milliseconds with `ms` (`1500ms`), or a timestamp (`00:52:10.000`, also with a minus sign). The offset applies to every cue in that file." },
+    { "q": "Why do the cue numbers change?", "a": "The merged file is sorted by start time and numbered from 1, because players expect unique, ascending numbers. The overlap list and the preview's Source column still show each cue's original file and number." },
+    { "q": "How do I reorder files without a mouse?", "a": "Tab to a file's **Move up** or **Move down** button and press Enter or Space. Focus stays on the moved file, and the new position is announced." },
+    { "q": "Does the file order matter on the same timeline?", "a": "Not for timing, because cues are sorted by time anyway. It does decide which file supplies the header information, such as ASS styles, and which file name is used for the download." },
+    { "q": "Are my files uploaded?", "a": "No. All files are read and merged in your browser, and the merged file is created on your device." }
+  ]
+}

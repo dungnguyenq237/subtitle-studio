@@ -5,7 +5,7 @@ import globals from 'globals';
 export default tseslint.config(
   {
     ignores: [
-      'dist/**', 'node_modules/**', 'playwright-report/**', 'test-results/**', 'performance-report/**',
+      'dist/**', '.build-tmp/**', 'node_modules/**', 'playwright-report/**', 'test-results/**', 'performance-report/**',
       // Legacy v1 files are preserved unchanged for existing tests and backwards compatibility.
       'app.js', 'core.js', 'prepare-seo.js', 'ads.test.js', 'assets/**', 'e2e/**', 'tests/*.test.js', 'index.html'
     ]

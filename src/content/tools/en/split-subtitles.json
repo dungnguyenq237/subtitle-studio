@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "Split Subtitles: Cut SRT & VTT Files into Parts Online",
+    "description": "Split a subtitle file by timestamps, cue numbers, fixed duration or number of parts. Optionally restart each part at zero, preview the parts and download a ZIP."
+  },
+  "h1": "Split a subtitle file into parts",
+  "intro": "Cut one subtitle file into several, for example to match a video split into parts or to stay under an upload limit. Choose where to cut, preview every part with its cue count and time range, and download parts one by one or together as a ZIP.",
+  "ui": {
+    "outputFormat": "Output format",
+    "outputFormatHint": "All parts use the same format.",
+    "keepFormat": "Same as source",
+    "secondsValue": "{value} s",
+    "defaultName": "subtitles",
+    "methodLegend": "Split by",
+    "methodTime": "Timestamps",
+    "methodCue": "Cue numbers",
+    "methodDuration": "Fixed duration",
+    "methodCount": "Number of parts",
+    "methodCustom": "Picking cues from the list",
+    "timesLabel": "Split at",
+    "timesHint": "One or more times, separated by commas: 45:00, 1:30:00 or 00:45:00,000.",
+    "timesEmpty": "Enter at least one split time.",
+    "timesInvalid": "A split time is not valid. Use h:mm:ss, m:ss or h:mm:ss,mmm, separated by commas.",
+    "cuesLabel": "Start a new part at cue #",
+    "cuesHint": "One or more cue numbers, separated by commas. Entering 5 makes cue 5 the first cue of part 2.",
+    "cuesEmpty": "Enter at least one cue number.",
+    "cuesInvalid": "Use cue numbers from 2 to {count}.",
+    "minutesLabel": "Minutes per part",
+    "minutesHint": "Starts a new part every N minutes of video time.",
+    "minutesInvalid": "Enter a number of minutes greater than zero.",
+    "tooManyParts": "That would create more than 500 parts. Choose a longer duration.",
+    "partsLabel": "Number of parts",
+    "partsHint": "Each part gets about the same number of cues (not the same duration).",
+    "partsInvalid": "Choose between 2 and {max} parts.",
+    "customHint": "Select a cue (click it, or press Enter or Space) to start a new part there. Select it again to remove the split.",
+    "customCaption": "Cues. Select a cue to add or remove a split point.",
+    "colSplit": "Split",
+    "firstPart": "Part 1 starts here",
+    "splitHere": "New part starts here",
+    "customFirst": "Part 1 always starts with the first cue.",
+    "customAdded": "New part starts at cue #{number}. Parts: {parts}.",
+    "customRemoved": "Split at cue #{number} removed. Parts: {parts}.",
+    "customEmpty": "Select at least one cue to start a new part.",
+    "resetLabel": "Start each part at 00:00:00",
+    "resetHint": "Use this when the video is cut into separate files at the same points. Each part is moved back by its split point.",
+    "outputTitle": "Split result",
+    "partsTitle": "Parts",
+    "partsCaption": "Parts of {name}",
+    "colPart": "File",
+    "colCues": "Cues",
+    "colRange": "Original time range",
+    "colDuration": "Length",
+    "colDownload": "Download",
+    "partsCount": "{count} parts",
+    "onePart": "These settings produce only one part. Choose a split point inside the file.",
+    "emptyParts": "Parts with no cues were skipped: {count}.",
+    "countAdjusted": "To keep the number of cues per part equal, {requested} parts became {count}.",
+    "crossing": "Cues still on screen at a split point: {count}. Each is kept whole in one part, so check the end of each part."
+  },
+  "steps": [
+    { "title": "Load the subtitle file", "body": "Drop an SRT, VTT, ASS, SBV or TTML file, paste the text, or try the sample." },
+    { "title": "Choose where to split", "body": "Enter timestamps or cue numbers, split every N minutes, choose a number of parts, or click cues in the list to mark split points." },
+    { "title": "Review the parts", "body": "Each part shows its file name, cue count, original time range and length. Turn on **Start each part at 00:00:00** if your video parts are separate files." },
+    { "title": "Download", "body": "Download a single part, or all parts at once as a ZIP. Files are named in order: `movie.part1.srt`, `movie.part2.srt` and so on." }
+  ],
+  "example": {
+    "intro": "A 29-minute walking tour split at `15:00` with **Start each part at 00:00:00** turned on. Cues 1–5 go to part 1. Part 2 starts with cue 6, renumbered from 1 and moved back by 15 minutes.",
+    "inputLabel": "Input (city-walk.srt, cues 5–7)",
+    "input": "5\n00:12:30,000 --> 00:12:33,400\n<i>Bánh mì ở đây ngon nhất phố.</i>\n\n6\n00:15:05,200 --> 00:15:08,800\nCross the footbridge to the east bank.\n\n7\n00:18:44,000 --> 00:18:47,500\nThe murals here change every summer.",
+    "outputLabel": "Output (city-walk.part2.srt, first cues)",
+    "output": "1\n00:00:05,200 --> 00:00:08,800\nCross the footbridge to the east bank.\n\n2\n00:03:44,000 --> 00:03:47,500\nThe murals here change every summer."
+  },
+  "sections": [
+    {
+      "heading": "Which split method to use",
+      "body": "- **Timestamps** when you know where the video is cut, for example `46:00` for a film split into two files. You can enter several times: `30:00, 1:00:00`.\n- **Cue numbers** when you have found the right place in an editor, for example the first line after an intermission.\n- **Fixed duration** for regular chunks, such as one file per 10 minutes for a platform with a length limit. A 47-minute file in 10-minute parts gives five parts: four of 10 minutes and one of 7.\n- **Number of parts** to share the cues evenly, for example among translators. Parts get about the same number of *cues*, so their durations can differ a lot.\n- **Picking cues from the list** when the split points are irregular: select the first cue of each new part."
+    },
+    {
+      "heading": "Splitting subtitles to match video parts",
+      "body": "If the video was cut into separate files, each part's subtitles must start counting from zero again. Example: a 1:32:00 film is cut at 46:00 into two files. Split at `46:00` and turn on **Start each part at 00:00:00**. A line at 47:12.500 in the original file appears at **1:12.500** in part 2, which is where it is spoken in the second video file.\n\nWith cue-number or list-based splits, part 1 keeps its times and every later part is moved back so that its first cue starts at 00:00:00. If the video was cut slightly before that first line, fix the remaining difference with [Subtitle Sync](/subtitle-sync/)."
+    },
+    {
+      "heading": "Cues at a split point",
+      "body": "A cue is never cut in two. If a line is still on screen when the split time is reached, for example a cue from 45:58.000 to 46:01.500 with a split at 46:00, the tool warns you and keeps the cue whole in one part. Check the last cue of each part in the parts list. If needed, choose a split time in a pause between lines; it does not have to match the video cut to the millisecond as long as no cue falls between the two."
+    }
+  ],
+  "limitations": [
+    "Splitting by file size is not offered; use a duration or a number of parts instead.",
+    "**Number of parts** balances cue counts, not running time.",
+    "Every part keeps the original file's header information, such as ASS styles or WebVTT notes.",
+    "To put parts back together, use [Merge Subtitles](/merge-subtitles/); lining parts up again relies on the video lengths, not on the split points."
+  ],
+  "faq": [
+    { "q": "Will part 2 start at 00:00:00?", "a": "Only if you turn on **Start each part at 00:00:00**. Without it, every cue keeps its original time, which is what you want when the video itself is not cut." },
+    { "q": "How are the files named?", "a": "After the original file with a part number: `movie.part1.srt`, `movie.part2.srt` and so on. With 10 or more parts the numbers are zero-padded (`part01`), so they sort correctly. The ZIP is called `movie.parts.zip`." },
+    { "q": "Can I download just one part?", "a": "Yes. Every row in the parts list has its own download button. **Download all as ZIP** puts all parts in one archive, created in your browser." },
+    { "q": "Can I enter times like 00:45:00,000?", "a": "Yes. SRT-style times with a comma before the milliseconds are recognised even in a comma-separated list, so `00:45:00,000, 01:30:00,000` gives two split points." },
+    { "q": "What does \"Number of parts\" do with a 1,000-cue file?", "a": "Four parts give about 250 cues each. If the dialogue is dense at the start and sparse at the end, the first part covers less time than the last. Use **Fixed duration** if equal running time matters." },
+    { "q": "Is my file uploaded?", "a": "No. Splitting and ZIP creation happen in your browser; nothing is sent to a server." }
+  ]
+}
