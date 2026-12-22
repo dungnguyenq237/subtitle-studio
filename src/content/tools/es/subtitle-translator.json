@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Flujo de traducción de subtítulos: exportar y reconstruir",
-    "description": "Exporta el texto de los subtítulos con marcadores, tradúcelo con la herramienta que prefieras, impórtalo, revísalo línea a línea y reconstruye un SRT con tiempos o un archivo bilingüe."
+    "description": "Exporta el texto con marcadores, tradúcelo donde prefieras, impórtalo, revísalo línea a línea y reconstruye un SRT con tiempos o un archivo bilingüe."
   },
   "h1": "Flujo de traducción de subtítulos",
   "intro": "Convierte un archivo de subtítulos en texto listo para traducir, recupera la traducción, revísala junto al original y reconstruye un archivo con el tiempo original. Esta página no traduce nada por sí sola; el traductor opcional en el dispositivo solo funciona cuando tu navegador lo ofrece y tú lo inicias.",

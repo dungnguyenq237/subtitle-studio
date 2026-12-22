@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Subtitle Studio – Editor y conversor de subtítulos gratis",
-    "description": "Edita, convierte, sincroniza y repara subtítulos SRT, VTT, ASS, SBV y TTML gratis en tu navegador. Los archivos se procesan en local: sin subir nada, sin cuenta, sin marcas de agua."
+    "description": "Edita, convierte, sincroniza y repara subtítulos SRT, VTT, ASS, SBV y TTML gratis en tu navegador. Sin subir archivos, sin cuenta y sin marcas de agua."
   },
   "hero": {
     "eyebrow": "Tu sala privada de acabado de subtítulos",
@@ -53,13 +53,35 @@
     "heading": "Por qué Subtitle Studio",
     "intro": "Datos claros sobre cómo funcionan las herramientas.",
     "items": {
-      "browser": { "title": "Funciona en tu navegador", "body": "Convertir, sincronizar y reparar ocurre en tu dispositivo. No hay nada que instalar." },
-      "local": { "title": "Tus archivos se quedan en local", "body": "El texto de los subtítulos se procesa en esta pestaña y no se sube. Al cerrarla, se borra." },
-      "account": { "title": "Sin cuenta", "body": "Todas las herramientas principales funcionan sin registrarte y nada lleva marca de agua." },
-      "formats": { "title": "Los formatos habituales", "body": "SRT, WebVTT, ASS/SSA, SBV, TTML/DFXP y texto sin formato, con un aviso antes de que una conversión pierda estilos." },
-      "accessible": { "title": "Controles accesibles", "body": "Se manejan con teclado, foco visible, etiquetas para lectores de pantalla, temas claro y oscuro, y respeto por la reducción de movimiento." },
-      "free": { "title": "Herramientas principales gratis", "body": "Convertir, sincronizar, reparar y revisar subtítulos no cuesta nada." },
-      "open": { "title": "Código abierto", "body": "El código es público, así que puedes comprobar exactamente cómo se tratan tus archivos.", "link": "Ver el código en GitHub" }
+      "browser": {
+        "title": "Funciona en tu navegador",
+        "body": "Convertir, sincronizar y reparar ocurre en tu dispositivo. No hay nada que instalar."
+      },
+      "local": {
+        "title": "Tus archivos se quedan en local",
+        "body": "El texto de los subtítulos se procesa en esta pestaña y no se sube. Al cerrarla, se borra."
+      },
+      "account": {
+        "title": "Sin cuenta",
+        "body": "Todas las herramientas principales funcionan sin registrarte y nada lleva marca de agua."
+      },
+      "formats": {
+        "title": "Los formatos habituales",
+        "body": "SRT, WebVTT, ASS/SSA, SBV, TTML/DFXP y texto sin formato, con un aviso antes de que una conversión pierda estilos."
+      },
+      "accessible": {
+        "title": "Controles accesibles",
+        "body": "Se manejan con teclado, foco visible, etiquetas para lectores de pantalla, temas claro y oscuro, y respeto por la reducción de movimiento."
+      },
+      "free": {
+        "title": "Herramientas principales gratis",
+        "body": "Convertir, sincronizar, reparar y revisar subtítulos no cuesta nada."
+      },
+      "open": {
+        "title": "Código abierto",
+        "body": "El código es público, así que puedes comprobar exactamente cómo se tratan tus archivos.",
+        "link": "Ver el código en GitHub"
+      }
     }
   },
   "guides": {
@@ -111,7 +133,7 @@
   "toolsHub": {
     "meta": {
       "title": "Todas las herramientas de subtítulos | Subtitle Studio",
-      "description": "Todas las herramientas gratuitas de Subtitle Studio en un solo lugar: conversores, sincronización, reparación, codificación, unir, dividir, bilingües y control de calidad."
+      "description": "Todas las herramientas gratuitas de Subtitle Studio: conversores, sincronización, reparación, codificación, unir, dividir, bilingües y control de calidad."
     },
     "h1": "Todas las herramientas de subtítulos",
     "intro": "Todas las herramientas funcionan en tu navegador y sin cuenta. Explora por tarea o busca por nombre o formato.",

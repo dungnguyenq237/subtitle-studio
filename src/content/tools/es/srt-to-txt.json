@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Convertir SRT a TXT: transcripción limpia de subtítulos",
-    "description": "Convierte un archivo de subtítulos SRT en texto sin formato. Quita números y marcas de tiempo, elimina etiquetas, conserva nombres de hablante y une líneas en párrafos. Sin subir nada."
+    "description": "Convierte un SRT en texto plano: quita números, marcas de tiempo y etiquetas, conserva hablantes y une líneas en párrafos. Sin subir nada."
   },
   "h1": "Convertir SRT a texto sin formato (TXT)",
   "intro": "Extrae el diálogo de un archivo SubRip como texto legible: sin números de secuencia, sin marcas de tiempo, sin etiquetas. Úsalo para transcripciones, notas de programa, traducción o corrección.",

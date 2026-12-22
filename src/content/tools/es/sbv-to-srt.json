@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Convertir SBV a SRT: subtítulos de YouTube a SubRip",
-    "description": "Convierte archivos de subtítulos .sbv de YouTube a SRT. Reescribe los rangos de tiempo SBV separados por coma como marcas SRT y numera cada entrada. En local, sin subir nada."
+    "description": "Convierte subtítulos .sbv de YouTube a SRT: los tiempos SBV pasan a marcas SRT y cada entrada se numera. Todo en local, sin subir nada."
   },
   "h1": "Convertir SBV (YouTube) a SRT",
   "intro": "Convierte un archivo SubViewer `.sbv`, el formato de subtítulos que YouTube Studio ofrece desde hace tiempo para descargar, en un archivo `.srt` estándar para editores de vídeo, reproductores y otras plataformas.",

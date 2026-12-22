@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Juntar legendas: una arquivos SRT, VTT e ASS online",
-    "description": "Una arquivos de legenda em sequência ou em uma única linha do tempo. Reordene arquivos, aplique deslocamentos por arquivo, encontre sobreposições e baixe um arquivo renumerado."
+    "description": "Una legendas em sequência ou em uma única linha do tempo. Reordene arquivos, aplique deslocamentos, encontre sobreposições e baixe o resultado renumerado."
   },
   "h1": "Juntar arquivos de legenda em um só",
   "intro": "Combine as legendas das partes de um vídeo dividido, ou faixas extras como placas e letras de músicas do mesmo vídeo. Coloque os arquivos em ordem, dê a qualquer arquivo o seu próprio deslocamento e obtenha um único arquivo renumerado e ordenado cronologicamente. As entradas sobrepostas são listadas antes de você baixar.",
@@ -50,10 +50,22 @@
     "assStylesNote": "Os estilos e as configurações do script vêm do primeiro arquivo. As entradas de outros arquivos ASS mantêm os nomes dos seus estilos; adicione os estilos que faltarem em um editor de ASS."
   },
   "steps": [
-    { "title": "Adicione os arquivos", "body": "Solte ou escolha dois ou mais arquivos de legenda, em qualquer formato compatível. Você pode adicionar mais a qualquer momento ou experimentar o arquivo de exemplo em duas partes." },
-    { "title": "Defina a ordem e os deslocamentos", "body": "Arraste a alça, ou use **Mover para cima** e **Mover para baixo**, para colocar os arquivos em ordem. Dê um deslocamento a um arquivo se ele precisar começar mais tarde ou mais cedo." },
-    { "title": "Escolha como combinar", "body": "**Um depois do outro** para partes consecutivas, **Na mesma linha do tempo** para faixas que tocam juntas. As sobreposições são listadas com os arquivos e os números de entrada envolvidos." },
-    { "title": "Baixe", "body": "Confira as entradas unidas na prévia, escolha um formato de saída e baixe um único arquivo numerado a partir de 1." }
+    {
+      "title": "Adicione os arquivos",
+      "body": "Solte ou escolha dois ou mais arquivos de legenda, em qualquer formato compatível. Você pode adicionar mais a qualquer momento ou experimentar o arquivo de exemplo em duas partes."
+    },
+    {
+      "title": "Defina a ordem e os deslocamentos",
+      "body": "Arraste a alça, ou use **Mover para cima** e **Mover para baixo**, para colocar os arquivos em ordem. Dê um deslocamento a um arquivo se ele precisar começar mais tarde ou mais cedo."
+    },
+    {
+      "title": "Escolha como combinar",
+      "body": "**Um depois do outro** para partes consecutivas, **Na mesma linha do tempo** para faixas que tocam juntas. As sobreposições são listadas com os arquivos e os números de entrada envolvidos."
+    },
+    {
+      "title": "Baixe",
+      "body": "Confira as entradas unidas na prévia, escolha um formato de saída e baixe um único arquivo numerado a partir de 1."
+    }
   ],
   "example": {
     "intro": "Duas partes de um workshop unidas **um depois do outro** com um intervalo de 1000 ms. A parte 1 termina em 0:10.400, então a parte 2 é movida 11,400 s para mais tarde e a numeração continua a partir de 4.",
@@ -83,11 +95,29 @@
     "**Um depois do outro** mede o intervalo a partir da última entrada, não da duração do vídeo. Use deslocamentos na mesma linha do tempo quando o alinhamento exato importar."
   ],
   "faq": [
-    { "q": "Posso juntar arquivos em formatos diferentes?", "a": "Sim. Cada arquivo é lido no seu próprio formato (SRT, WebVTT, ASS, SBV, TTML…) e o resultado é gravado em um formato à sua escolha. Por padrão, é o formato do primeiro arquivo." },
-    { "q": "Quais formatos de deslocamento posso usar?", "a": "Segundos (`2.5`, `-1.25`), milissegundos com `ms` (`1500ms`) ou uma marca de tempo (`00:52:10.000`, também com sinal de menos). O deslocamento vale para todas as entradas desse arquivo." },
-    { "q": "Por que os números das entradas mudam?", "a": "O arquivo unido é ordenado pelo horário de início e numerado a partir de 1, porque os players esperam números únicos e crescentes. A lista de sobreposições e a coluna Origem da prévia continuam mostrando o arquivo e o número originais de cada entrada." },
-    { "q": "Como reordeno os arquivos sem mouse?", "a": "Use Tab até o botão **Mover para cima** ou **Mover para baixo** de um arquivo e pressione Enter ou Espaço. O foco permanece no arquivo movido, e a nova posição é anunciada." },
-    { "q": "A ordem dos arquivos importa na mesma linha do tempo?", "a": "Não para o tempo, porque as entradas são ordenadas por horário de qualquer forma. Ela define qual arquivo fornece as informações de cabeçalho, como estilos ASS, e qual nome de arquivo é usado no download." },
-    { "q": "Meus arquivos são enviados?", "a": "Não. Todos os arquivos são lidos e unidos no seu navegador, e o arquivo unido é criado no seu dispositivo." }
+    {
+      "q": "Posso juntar arquivos em formatos diferentes?",
+      "a": "Sim. Cada arquivo é lido no seu próprio formato (SRT, WebVTT, ASS, SBV, TTML…) e o resultado é gravado em um formato à sua escolha. Por padrão, é o formato do primeiro arquivo."
+    },
+    {
+      "q": "Quais formatos de deslocamento posso usar?",
+      "a": "Segundos (`2.5`, `-1.25`), milissegundos com `ms` (`1500ms`) ou uma marca de tempo (`00:52:10.000`, também com sinal de menos). O deslocamento vale para todas as entradas desse arquivo."
+    },
+    {
+      "q": "Por que os números das entradas mudam?",
+      "a": "O arquivo unido é ordenado pelo horário de início e numerado a partir de 1, porque os players esperam números únicos e crescentes. A lista de sobreposições e a coluna Origem da prévia continuam mostrando o arquivo e o número originais de cada entrada."
+    },
+    {
+      "q": "Como reordeno os arquivos sem mouse?",
+      "a": "Use Tab até o botão **Mover para cima** ou **Mover para baixo** de um arquivo e pressione Enter ou Espaço. O foco permanece no arquivo movido, e a nova posição é anunciada."
+    },
+    {
+      "q": "A ordem dos arquivos importa na mesma linha do tempo?",
+      "a": "Não para o tempo, porque as entradas são ordenadas por horário de qualquer forma. Ela define qual arquivo fornece as informações de cabeçalho, como estilos ASS, e qual nome de arquivo é usado no download."
+    },
+    {
+      "q": "Meus arquivos são enviados?",
+      "a": "Não. Todos os arquivos são lidos e unidos no seu navegador, e o arquivo unido é criado no seu dispositivo."
+    }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Convertir VTT a TXT: texto limpio de WebVTT",
-    "description": "Extrae texto sin formato de subtítulos WebVTT. Quita cabeceras, ajustes de entrada y etiquetas de tiempo, y elimina las líneas repetidas de los subtítulos automáticos progresivos."
+    "description": "Extrae texto plano de subtítulos WebVTT: quita cabeceras, ajustes y etiquetas de tiempo, y elimina las líneas repetidas de los subtítulos automáticos."
   },
   "h1": "Convertir WebVTT (VTT) a texto sin formato",
   "intro": "Obtén texto legible de un archivo de subtítulos `.vtt`, incluidos los subtítulos progresivos desordenados que genera el reconocimiento automático de voz. Se eliminan las cabeceras, los ajustes de entrada, los bloques NOTE y las etiquetas de tiempo por palabra.",

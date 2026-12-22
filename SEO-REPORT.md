@@ -22,9 +22,9 @@ hreflang, JSON-LD), `src/build/build.ts` (sitemap, robots), checks in `scripts/c
 | robots.txt | Allows all, references the sitemap; CSS/JS under `/_app/` crawlable (enforced) |
 | Legacy URLs | 7 V1 URLs → 301 to V2 equivalents (DEPLOYMENT.md); fallback stubs are `noindex` with canonical to the target |
 | Internal links | Header tools menu (all tools by category), footer (popular tools, learn, project), breadcrumbs, per-tool related tools + related guides, guides link back to tools; "continue with" hand-off links between tools |
-| Performance | Static HTML, per-route JS, self-hosted fonts with Latin preload; Lighthouse job in CI (non-blocking). TODO: record Core Web Vitals from the final build in TEST-REPORT.md |
+| Performance | Static HTML, per-route JS, self-hosted fonts with Latin preload; Lighthouse job in CI (non-blocking). Measured lab results (Lighthouse 13.6, local production build) are in TEST-REPORT.md: performance 99–100, CLS 0.000 |
 
-Language coverage at the time of writing: TODO(final): fill from `npm run check:i18n` ("Tool content" line)
+Language coverage at the time of writing: vi, es, pt, ja — 23/23 tool pages, homepage and tools hub complete (25 indexable pages each); guides, formats, glossary, examples and trust pages English-only (67 pages)
 and the built sitemap once translations land. Target: home, `/tools/` and all tool pages in en + vi/es/pt/ja;
 guides, formats, glossary, examples and trust pages in English only.
 
@@ -46,7 +46,7 @@ guides, formats, glossary, examples and trust pages in English only.
 
 Each tool page: H1 + intro, workspace, how-to steps, worked example, format notes, limitations, FAQ, related
 tools (from `related`) and related guides (from `guides` in `routes.ts`). The differentiation column states the
-intended angle from the tool specifications; TODO(final): confirm each against the shipped tool before
+intended angle from the tool specifications; Each was checked against the shipped tool during the final integration pass (headless smoke test of every tool with its sample); re-check after future changes before
 quoting it in marketing copy.
 
 | Slug | Search intent / primary task | Audience | Related terminology | Differentiation |

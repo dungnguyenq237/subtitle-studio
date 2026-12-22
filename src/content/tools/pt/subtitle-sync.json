@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Sincronizar legendas: adiante ou atrase o tempo de SRT e VTT",
-    "description": "Adiante ou atrase legendas por um valor exato, ao milissegundo. Calcule o deslocamento a partir de dois horários, ajuste um intervalo de entradas e confira antes de baixar."
+    "description": "Adiante ou atrase legendas por um valor exato, ao milissegundo. Calcule o deslocamento a partir de dois horários, ajuste um intervalo e confira antes de baixar."
   },
   "h1": "Adiantar ou atrasar o tempo das legendas",
   "intro": "Corrija legendas que estão sempre adiantadas ou atrasadas movendo todas as entradas pelo mesmo valor. Digite um deslocamento, ajuste em passos ou deixe a calculadora descobri-lo a partir de uma linha que você consegue ouvir. Você vê o resultado antes de baixar.",
@@ -69,10 +69,22 @@
     "overlapText": "Novas sobreposições nas bordas do intervalo: {count}. Confira-as na prévia ou corrija-as com o Reparo de legendas."
   },
   "steps": [
-    { "title": "Carregue o arquivo de legenda", "body": "Solte um arquivo SRT, VTT, ASS, SBV ou TTML, cole o texto ou experimente o arquivo de exemplo. Nada é enviado." },
-    { "title": "Defina o deslocamento", "body": "Digite um valor como `-2.5`, ajuste em passos com **Mais cedo** e **Mais tarde** ou use a calculadora com uma linha que você ouve no vídeo." },
-    { "title": "Confira a prévia", "body": "A linha do tempo e a tabela mostram cada entrada antes e depois do deslocamento. As linhas alteradas ficam destacadas e mostram a mudança exata." },
-    { "title": "Baixe", "body": "Mantenha o formato original ou escolha outro. O arquivo mantém o nome, então a maioria dos players o carrega com o vídeo automaticamente." }
+    {
+      "title": "Carregue o arquivo de legenda",
+      "body": "Solte um arquivo SRT, VTT, ASS, SBV ou TTML, cole o texto ou experimente o arquivo de exemplo. Nada é enviado."
+    },
+    {
+      "title": "Defina o deslocamento",
+      "body": "Digite um valor como `-2.5`, ajuste em passos com **Mais cedo** e **Mais tarde** ou use a calculadora com uma linha que você ouve no vídeo."
+    },
+    {
+      "title": "Confira a prévia",
+      "body": "A linha do tempo e a tabela mostram cada entrada antes e depois do deslocamento. As linhas alteradas ficam destacadas e mostram a mudança exata."
+    },
+    {
+      "title": "Baixe",
+      "body": "Mantenha o formato original ou escolha outro. O arquivo mantém o nome, então a maioria dos players o carrega com o vídeo automaticamente."
+    }
   ],
   "example": {
     "intro": "Legendas que aparecem 2 segundos atrasadas, deslocadas com um valor de `-2` (2 segundos mais cedo). As durações e o texto continuam os mesmos.",
@@ -107,10 +119,25 @@
     "Converter para outro formato durante o deslocamento pode descartar estilos ou posicionamento que o formato de destino não consegue armazenar. O painel de resultado lista tudo o que foi afetado."
   ],
   "faq": [
-    { "q": "Devo informar um número positivo ou negativo?", "a": "Negativo se as legendas aparecem **tarde demais** (precisam vir mais cedo), positivo se aparecem **cedo demais**. Se estiver em dúvida, use a calculadora: informe quando a legenda aparece e quando a linha é falada, e ela dá o sinal." },
-    { "q": "Posso deslocar em milissegundos?", "a": "Sim. Os tempos são tratados em milissegundos inteiros. Informe `-0.25` ou `-00:00:00.250` para um quarto de segundo mais cedo. O passo de **0.1 s** é útil para ajustes finos a olho." },
-    { "q": "As legendas batem no início, mas ficam atrasadas no fim. E agora?", "a": "Isso é dessincronização progressiva, não um atraso, então nenhum deslocamento único resolve. Use o [Corretor de dessincronia](/pt/subtitle-drift-fixer/) com uma linha de referência no início e outra no fim. Se o erro é de cerca de 4 % (aproximadamente 2,5 segundos por minuto), a causa geralmente é uma diferença entre 25 e 23.976 fps: veja o [Conversor de taxa de quadros](/pt/subtitle-frame-rate-converter/)." },
-    { "q": "Por que o meu player não reconhece o novo arquivo?", "a": "A maioria dos players só carrega legendas automaticamente quando o arquivo tem o mesmo nome do vídeo (por exemplo `holiday.mp4` e `holiday.srt`) e está na mesma pasta. O download mantém o nome original da legenda; se o navegador acrescentar ` (1)`, renomeie." },
-    { "q": "Meu arquivo de legenda é enviado para algum lugar?", "a": "Não. O arquivo é lido e deslocado no seu navegador, e o resultado é criado no seu dispositivo. Você pode até se desconectar da internet depois que a página carregar." }
+    {
+      "q": "Devo informar um número positivo ou negativo?",
+      "a": "Negativo se as legendas aparecem **tarde demais** (precisam vir mais cedo), positivo se aparecem **cedo demais**. Se estiver em dúvida, use a calculadora: informe quando a legenda aparece e quando a linha é falada, e ela dá o sinal."
+    },
+    {
+      "q": "Posso deslocar em milissegundos?",
+      "a": "Sim. Os tempos são tratados em milissegundos inteiros. Informe `-0.25` ou `-00:00:00.250` para um quarto de segundo mais cedo. O passo de **0.1 s** é útil para ajustes finos a olho."
+    },
+    {
+      "q": "As legendas batem no início, mas ficam atrasadas no fim. E agora?",
+      "a": "Isso é dessincronização progressiva, não um atraso, então nenhum deslocamento único resolve. Use o [Corretor de dessincronia](/pt/subtitle-drift-fixer/) com uma linha de referência no início e outra no fim. Se o erro é de cerca de 4 % (aproximadamente 2,5 segundos por minuto), a causa geralmente é uma diferença entre 25 e 23.976 fps: veja o [Conversor de taxa de quadros](/pt/subtitle-frame-rate-converter/)."
+    },
+    {
+      "q": "Por que o meu player não reconhece o novo arquivo?",
+      "a": "A maioria dos players só carrega legendas automaticamente quando o arquivo tem o mesmo nome do vídeo (por exemplo `holiday.mp4` e `holiday.srt`) e está na mesma pasta. O download mantém o nome original da legenda; se o navegador acrescentar ` (1)`, renomeie."
+    },
+    {
+      "q": "Meu arquivo de legenda é enviado para algum lugar?",
+      "a": "Não. O arquivo é lido e deslocado no seu navegador, e o resultado é criado no seu dispositivo. Você pode até se desconectar da internet depois que a página carregar."
+    }
   ]
 }

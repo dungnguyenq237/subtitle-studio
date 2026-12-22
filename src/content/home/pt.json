@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Subtitle Studio – Editor e conversor de legendas grátis",
-    "description": "Edite, converta, sincronize e repare legendas SRT, VTT, ASS, SBV e TTML grátis no navegador. Os arquivos são processados localmente: sem envio, sem conta, sem marca d'água."
+    "description": "Edite, converta, sincronize e repare legendas SRT, VTT, ASS, SBV e TTML grátis no navegador. Sem enviar arquivos, sem conta e sem marca d'água."
   },
   "hero": {
     "eyebrow": "Seu ateliê privado de acabamento de legendas",
@@ -53,13 +53,35 @@
     "heading": "Por que o Subtitle Studio",
     "intro": "Fatos diretos sobre como as ferramentas funcionam.",
     "items": {
-      "browser": { "title": "Roda no seu navegador", "body": "Converter, sincronizar e reparar acontece no seu dispositivo. Não há nada para instalar." },
-      "local": { "title": "Seus arquivos ficam locais", "body": "O texto das legendas é processado nesta aba e não é enviado. Fechar a aba apaga tudo." },
-      "account": { "title": "Sem precisar de conta", "body": "Toda ferramenta principal funciona sem cadastro, e nada recebe marca d'água." },
-      "formats": { "title": "Os formatos mais comuns", "body": "SRT, WebVTT, ASS/SSA, SBV, TTML/DFXP e texto simples, com um aviso antes de uma conversão descartar a estilização." },
-      "accessible": { "title": "Controles acessíveis", "body": "Operáveis pelo teclado, foco visível, rotulados para leitores de tela, temas claro e escuro, com respeito à redução de movimento." },
-      "free": { "title": "Ferramentas principais grátis", "body": "Converter, sincronizar, reparar e verificar legendas não custa nada." },
-      "open": { "title": "Código aberto", "body": "O código é público, então você pode conferir exatamente como seus arquivos são tratados.", "link": "Ver o código no GitHub" }
+      "browser": {
+        "title": "Roda no seu navegador",
+        "body": "Converter, sincronizar e reparar acontece no seu dispositivo. Não há nada para instalar."
+      },
+      "local": {
+        "title": "Seus arquivos ficam locais",
+        "body": "O texto das legendas é processado nesta aba e não é enviado. Fechar a aba apaga tudo."
+      },
+      "account": {
+        "title": "Sem precisar de conta",
+        "body": "Toda ferramenta principal funciona sem cadastro, e nada recebe marca d'água."
+      },
+      "formats": {
+        "title": "Os formatos mais comuns",
+        "body": "SRT, WebVTT, ASS/SSA, SBV, TTML/DFXP e texto simples, com um aviso antes de uma conversão descartar a estilização."
+      },
+      "accessible": {
+        "title": "Controles acessíveis",
+        "body": "Operáveis pelo teclado, foco visível, rotulados para leitores de tela, temas claro e escuro, com respeito à redução de movimento."
+      },
+      "free": {
+        "title": "Ferramentas principais grátis",
+        "body": "Converter, sincronizar, reparar e verificar legendas não custa nada."
+      },
+      "open": {
+        "title": "Código aberto",
+        "body": "O código é público, então você pode conferir exatamente como seus arquivos são tratados.",
+        "link": "Ver o código no GitHub"
+      }
     }
   },
   "guides": {

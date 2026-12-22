@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Subtítulos bilingües: dos idiomas en un solo archivo",
-    "description": "Combina dos pistas de subtítulos en un solo archivo SRT o ASS bilingüe. Empareja entradas por tiempo o número, corrige emparejamientos a mano y elige colores en tu navegador."
+    "description": "Combina dos pistas de subtítulos en un SRT o ASS bilingüe. Empareja por tiempo o número, corrige pares a mano y elige colores, todo en tu navegador."
   },
   "h1": "Creador de subtítulos bilingües",
   "intro": "Combina dos pistas de subtítulos, por ejemplo inglés y vietnamita, en un solo archivo que muestra ambos idiomas a la vez. Las entradas se emparejan por marca de tiempo o por número, y puedes corregir cualquier emparejamiento a mano antes de descargar un archivo SRT, ASS o WebVTT.",

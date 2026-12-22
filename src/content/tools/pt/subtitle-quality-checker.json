@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Verificador de qualidade: velocidade de leitura e CPS",
-    "description": "Verifique legendas quanto à velocidade de leitura (CPS, WPM), linhas longas, excesso de linhas, entradas curtas ou longas, intervalos pequenos e sobreposições. Exporte em CSV ou JSON."
+    "description": "Verifique velocidade de leitura (CPS, WPM), linhas longas, excesso de linhas, entradas curtas ou longas, intervalos e sobreposições. Exporte em CSV ou JSON."
   },
   "h1": "Verificar velocidade de leitura e layout das legendas",
   "intro": "Meça caracteres por segundo, tamanho da linha, duração, intervalos e sobreposições de cada entrada, com base em limites que você escolhe. Clique em um problema para ir até a entrada e depois exporte o relatório em CSV ou JSON.",
@@ -97,10 +97,22 @@
     "csvColumns": "cue,start,end,duration_ms,type,severity,value,limit,message"
   },
   "steps": [
-    { "title": "Carregue as legendas", "body": "Solte um arquivo de legenda, cole o texto ou carregue o arquivo de exemplo. Nada é enviado." },
-    { "title": "Escolha os limites", "body": "Comece com uma predefinição ou informe seus próprios limites de velocidade de leitura, tamanho da linha, número de linhas, duração e intervalos." },
-    { "title": "Revise as entradas com problemas", "body": "Filtre a lista por tipo de problema e selecione um item para destacar a entrada na tabela." },
-    { "title": "Exporte e corrija", "body": "Baixe o relatório em CSV ou JSON e depois corrija as entradas no [Editor de legendas](/pt/subtitle-editor/)." }
+    {
+      "title": "Carregue as legendas",
+      "body": "Solte um arquivo de legenda, cole o texto ou carregue o arquivo de exemplo. Nada é enviado."
+    },
+    {
+      "title": "Escolha os limites",
+      "body": "Comece com uma predefinição ou informe seus próprios limites de velocidade de leitura, tamanho da linha, número de linhas, duração e intervalos."
+    },
+    {
+      "title": "Revise as entradas com problemas",
+      "body": "Filtre a lista por tipo de problema e selecione um item para destacar a entrada na tabela."
+    },
+    {
+      "title": "Exporte e corrija",
+      "body": "Baixe o relatório em CSV ou JSON e depois corrija as entradas no [Editor de legendas](/pt/subtitle-editor/)."
+    }
   ],
   "example": {
     "intro": "Esta entrada tem 40 caracteres (contando espaços e pontuação) exibidos por 2 segundos, o que dá 20 caracteres por segundo. Isso fica bem acima de uma diretriz de 17 CPS.",
@@ -130,11 +142,29 @@
     "Arquivos maiores que 10 MB não são aceitos no navegador."
   ],
   "faq": [
-    { "q": "Qual é um bom limite de caracteres por segundo?", "a": "Muitos guias de estilo usam cerca de 15–17 CPS para espectadores adultos e 12–13 CPS para crianças. Conteúdo adulto de ritmo acelerado às vezes permite cerca de 20. Use o limite que a sua plataforma ou cliente especificar, quando houver." },
-    { "q": "Espaços e pontuação são contados?", "a": "Sim. Espaços e pontuação levam tempo de leitura, então são incluídos. Tags de formatação como `<i>` e quebras de linha não são contadas." },
-    { "q": "Por que minhas legendas em japonês ou chinês são sinalizadas o tempo todo?", "a": "Os limites padrão foram pensados para idiomas escritos com o alfabeto latino. Cada caractere CJK carrega mais informação, então as diretrizes desses idiomas usam limites bem menores. Informe os limites de um guia de estilo do seu idioma." },
-    { "q": "Uma entrada sinalizada é um erro?", "a": "Não necessariamente. Uma exclamação curta ou uma troca rápida de falas pode ser aceitável no contexto. O verificador mostra onde olhar; você decide o que mudar." },
-    { "q": "Posso abrir o relatório em uma planilha?", "a": "Sim. A exportação CSV abre no Excel, no LibreOffice e no Google Planilhas. Células que começam com caracteres como `=` recebem escape para não serem executadas como fórmulas." },
-    { "q": "Os meus ajustes de limites são guardados em algum lugar?", "a": "Apenas no armazenamento local deste navegador, para continuarem lá na próxima vez. O texto das suas legendas não é guardado." }
+    {
+      "q": "Qual é um bom limite de caracteres por segundo?",
+      "a": "Muitos guias de estilo usam cerca de 15–17 CPS para espectadores adultos e 12–13 CPS para crianças. Conteúdo adulto de ritmo acelerado às vezes permite cerca de 20. Use o limite que a sua plataforma ou cliente especificar, quando houver."
+    },
+    {
+      "q": "Espaços e pontuação são contados?",
+      "a": "Sim. Espaços e pontuação levam tempo de leitura, então são incluídos. Tags de formatação como `<i>` e quebras de linha não são contadas."
+    },
+    {
+      "q": "Por que minhas legendas em japonês ou chinês são sinalizadas o tempo todo?",
+      "a": "Os limites padrão foram pensados para idiomas escritos com o alfabeto latino. Cada caractere CJK carrega mais informação, então as diretrizes desses idiomas usam limites bem menores. Informe os limites de um guia de estilo do seu idioma."
+    },
+    {
+      "q": "Uma entrada sinalizada é um erro?",
+      "a": "Não necessariamente. Uma exclamação curta ou uma troca rápida de falas pode ser aceitável no contexto. O verificador mostra onde olhar; você decide o que mudar."
+    },
+    {
+      "q": "Posso abrir o relatório em uma planilha?",
+      "a": "Sim. A exportação CSV abre no Excel, no LibreOffice e no Google Planilhas. Células que começam com caracteres como `=` recebem escape para não serem executadas como fórmulas."
+    },
+    {
+      "q": "Os meus ajustes de limites são guardados em algum lugar?",
+      "a": "Apenas no armazenamento local deste navegador, para continuarem lá na próxima vez. O texto das suas legendas não é guardado."
+    }
   ]
 }

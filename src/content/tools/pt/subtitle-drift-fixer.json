@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Corretor de dessincronia: sincronia em dois pontos",
-    "description": "Corrija legendas que vão saindo de sincronia aos poucos. Informe o horário correto de uma linha do início e de uma do fim, e cada entrada é esticada ou comprimida, no navegador."
+    "description": "Corrija legendas que saem de sincronia aos poucos: informe o horário certo de uma linha do início e de uma do fim, e todas as entradas se ajustam."
   },
   "h1": "Corrigir legendas que saem de sincronia aos poucos",
   "intro": "Quando as legendas batem no início, mas ficam cada vez mais fora do ponto no restante do vídeo, um único deslocamento não resolve. Informe o horário correto de uma linha do início e de uma do fim. Cada entrada é então esticada ou comprimida na mesma proporção, e as duas linhas caem exatamente onde deveriam.",
@@ -57,10 +57,22 @@
     "loadedNext": "Agora informe os horários corretos de uma linha do início e de uma do fim."
   },
   "steps": [
-    { "title": "Carregue o arquivo de legenda", "body": "Solte o arquivo, cole o texto ou experimente o arquivo de exemplo. A primeira e a última entrada são preenchidas como pontos de referência." },
-    { "title": "Meça duas linhas no vídeo", "body": "Reproduza o vídeo e anote quando uma linha do início e uma do fim são realmente faladas. Linhas que começam logo depois de uma pausa são as mais fáceis de medir." },
-    { "title": "Informe os horários corretos", "body": "Digite-os nos campos **Horário correto**. O deslocamento, a escala e a mudança nas duas pontas se atualizam na hora, e os dois pontos de referência são conferidos." },
-    { "title": "Confira e baixe", "body": "Compare os horários originais e corrigidos na prévia e depois baixe no mesmo formato ou em outro." }
+    {
+      "title": "Carregue o arquivo de legenda",
+      "body": "Solte o arquivo, cole o texto ou experimente o arquivo de exemplo. A primeira e a última entrada são preenchidas como pontos de referência."
+    },
+    {
+      "title": "Meça duas linhas no vídeo",
+      "body": "Reproduza o vídeo e anote quando uma linha do início e uma do fim são realmente faladas. Linhas que começam logo depois de uma pausa são as mais fáceis de medir."
+    },
+    {
+      "title": "Informe os horários corretos",
+      "body": "Digite-os nos campos **Horário correto**. O deslocamento, a escala e a mudança nas duas pontas se atualizam na hora, e os dois pontos de referência são conferidos."
+    },
+    {
+      "title": "Confira e baixe",
+      "body": "Compare os horários originais e corrigidos na prévia e depois baixe no mesmo formato ou em outro."
+    }
   ],
   "example": {
     "intro": "Neste arquivo de 47 minutos, a primeira linha está 1,0 s atrasada e a última, 4,0 s atrasada. Os pontos de referência são a entrada 1 (`0:05.000` → `0:04.000`) e a entrada 10 (`46:58.000` → `46:54.000`). O resultado é uma escala de 0.998934 (−0,107 %); a entrada do meio se move 2,150 s.",
@@ -91,11 +103,29 @@
     "Não há reprodução de vídeo nesta ferramenta. Para conferir o resultado com a imagem, continue no [Editor de legendas](/pt/subtitle-editor/)."
   ],
   "faq": [
-    { "q": "Como descubro os horários corretos?", "a": "Reproduza o vídeo em qualquer player que mostre o tempo atual, pause onde uma linha do início é falada e anote o horário; depois faça o mesmo com uma linha perto do fim. No VLC, você pode avançar um quadro de cada vez com a tecla E para ter mais precisão." },
-    { "q": "O que significa uma escala de 0.9989?", "a": "Todo horário é multiplicado por 0.9989 antes de o deslocamento ser somado, então quanto mais adiante no vídeo está uma entrada, mais ela se move para mais cedo: cerca de 1,1 s a cada 1000 s de vídeo. Uma escala acima de 1 move as entradas posteriores progressivamente para mais tarde." },
-    { "q": "Por que há marcas de verificação ao lado dos pontos de referência?", "a": "A ferramenta passa os seus dois horários de referência pela correção calculada e compara o resultado com os horários corretos que você informou. Uma marca de verificação significa que coincidem ao milissegundo. Se um deles difere em 1 ms, é arredondamento para milissegundos inteiros e não será visível." },
-    { "q": "Quando devo usar o Conversor de taxa de quadros em vez disto?", "a": "Quando você sabe as duas taxas de quadros, por exemplo legendas de uma versão de 25 fps e um vídeo de 23.976 fps. O conversor aplica a proporção exata e não exige medição. Use o corretor de dessincronia quando a causa é desconhecida ou a proporção não é padrão." },
-    { "q": "Por que recebo um aviso para escalas fora de 0.9–1.1?", "a": "A maior diferença comum de taxa de quadros muda o tempo em cerca de 4,3 %. Uma escala com 10 % de diferença ou mais quase sempre vem de um erro de digitação, como `1:02:00` informado no lugar de `0:01:02`, ou de uma entrada de referência de outra parte do vídeo." },
-    { "q": "Posso corrigir um arquivo que sai de sincronia e também tem um corte no meio?", "a": "Sim, por partes. Divida o arquivo no corte com o [Dividir legendas](/pt/split-subtitles/), passe cada parte pelo corretor de dessincronia com os seus próprios pontos de referência e depois combine-as com o [Juntar legendas](/pt/merge-subtitles/) na mesma linha do tempo." }
+    {
+      "q": "Como descubro os horários corretos?",
+      "a": "Reproduza o vídeo em qualquer player que mostre o tempo atual, pause onde uma linha do início é falada e anote o horário; depois faça o mesmo com uma linha perto do fim. No VLC, você pode avançar um quadro de cada vez com a tecla E para ter mais precisão."
+    },
+    {
+      "q": "O que significa uma escala de 0.9989?",
+      "a": "Todo horário é multiplicado por 0.9989 antes de o deslocamento ser somado, então quanto mais adiante no vídeo está uma entrada, mais ela se move para mais cedo: cerca de 1,1 s a cada 1000 s de vídeo. Uma escala acima de 1 move as entradas posteriores progressivamente para mais tarde."
+    },
+    {
+      "q": "Por que há marcas de verificação ao lado dos pontos de referência?",
+      "a": "A ferramenta passa os seus dois horários de referência pela correção calculada e compara o resultado com os horários corretos que você informou. Uma marca de verificação significa que coincidem ao milissegundo. Se um deles difere em 1 ms, é arredondamento para milissegundos inteiros e não será visível."
+    },
+    {
+      "q": "Quando devo usar o Conversor de taxa de quadros em vez disto?",
+      "a": "Quando você sabe as duas taxas de quadros, por exemplo legendas de uma versão de 25 fps e um vídeo de 23.976 fps. O conversor aplica a proporção exata e não exige medição. Use o corretor de dessincronia quando a causa é desconhecida ou a proporção não é padrão."
+    },
+    {
+      "q": "Por que recebo um aviso para escalas fora de 0.9–1.1?",
+      "a": "A maior diferença comum de taxa de quadros muda o tempo em cerca de 4,3 %. Uma escala com 10 % de diferença ou mais quase sempre vem de um erro de digitação, como `1:02:00` informado no lugar de `0:01:02`, ou de uma entrada de referência de outra parte do vídeo."
+    },
+    {
+      "q": "Posso corrigir um arquivo que sai de sincronia e também tem um corte no meio?",
+      "a": "Sim, por partes. Divida o arquivo no corte com o [Dividir legendas](/pt/split-subtitles/), passe cada parte pelo corretor de dessincronia com os seus próprios pontos de referência e depois combine-as com o [Juntar legendas](/pt/merge-subtitles/) na mesma linha do tempo."
+    }
   ]
 }

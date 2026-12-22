@@ -65,43 +65,49 @@ Content JSON (`src/content/tools/en/srt-to-vtt.json`): `meta{title,description}`
 - [x] Repository audit, docs read, baseline tests (50/50)
 - [x] Branch `feat/subtitle-studio-v2` from `fix/adsense-review`
 - [x] Toolchain: TypeScript, esbuild, ESLint, Vitest; scripts in package.json
-- [ ] RESEARCH.md (policies, specs, competitors)
+- [x] RESEARCH.md (policies, specs, competitors)
 
 ### Phase 1 — foundation
 - [x] Build system, page model, layout (head metadata, hreflang, JSON-LD, header, footer)
 - [x] Design tokens (light/dark/system), base/layout/component CSS, self-hosted fonts
 - [x] Client runtime: theme, menus, language switching (static + runtime), favorites, share, recent
 - [x] Engine contract (`src/core/types.ts`, `src/core/index.ts`)
-- [ ] Engine implementation + unit tests
+- [x] Engine implementation + unit tests
 
 ### Phase 2–3 — tools
-- [ ] Converters: srt-to-vtt, vtt-to-srt, srt-to-txt, vtt-to-txt, ass-to-srt, srt-to-ass, sbv-to-srt, srt-to-sbv, ttml-to-srt, subtitle-converter, remove-timestamps
-- [ ] Timing & structure: subtitle-sync, subtitle-drift-fixer, subtitle-frame-rate-converter, merge-subtitles, split-subtitles
-- [ ] Repair & analysis: subtitle-repair, subtitle-quality-checker, subtitle-encoding-fixer, batch-subtitle-converter
-- [ ] Languages: bilingual-subtitles, subtitle-translator
-- [ ] Homepage + /tools/ hub
+- [x] Converters: srt-to-vtt, vtt-to-srt, srt-to-txt, vtt-to-txt, ass-to-srt, srt-to-ass, sbv-to-srt, srt-to-sbv, ttml-to-srt, subtitle-converter, remove-timestamps
+- [x] Timing & structure: subtitle-sync, subtitle-drift-fixer, subtitle-frame-rate-converter, merge-subtitles, split-subtitles
+- [x] Repair & analysis: subtitle-repair, subtitle-quality-checker, subtitle-encoding-fixer, batch-subtitle-converter
+- [x] Languages: bilingual-subtitles, subtitle-translator
+- [x] Homepage + /tools/ hub
 
 ### Phase 4 — editor
-- [ ] /subtitle-editor/: video preview, table, inspector, timeline, shortcuts, undo/redo, IndexedDB projects
+- [x] /subtitle-editor/: video preview, table, inspector, timeline, shortcuts, undo/redo, IndexedDB projects
 
 ### Phase 5 — content
-- [ ] 25 guides + hub; formats (5) + hub; examples; glossary
-- [ ] Trust pages: about, contact, privacy, terms, accessibility, advertising, changelog
+- [x] 25 guides + hub; formats (5) + hub; examples; glossary
+- [x] Trust pages: about, contact, privacy, terms, accessibility, advertising, changelog
 
 ### Phase 6 — localization & SEO
-- [ ] common/tools catalogs for all 38 languages
-- [ ] vi/es/pt/ja tool content, homepage, core diagnostics
-- [ ] Sitemap with alternates, robots, legacy redirects (stubs + documented 301s)
+- [x] common/tools catalogs for all 38 languages
+- [x] vi/es/pt/ja tool content, homepage, core diagnostics
+- [x] Sitemap with alternates, robots, legacy redirects (stubs + documented 301s)
 
 ### Phase 7–8 — platform
-- [ ] Advertising eligibility (language registry, page type, consent boundary) — disabled
-- [ ] Analytics boundary (disabled), PWA (manifest, icons, service worker, offline), 404
+- [x] Advertising eligibility (language registry, page type, consent boundary) — disabled
+- [x] Analytics boundary (disabled), PWA (manifest, icons, service worker, offline), 404
 
 ### Phase 9–10 — quality & delivery
-- [ ] check:seo, check:links, check:adsense, check:i18n scripts; CI workflow
-- [ ] Typecheck, lint, unit tests, production build all green
-- [ ] Docs: DEPLOYMENT, SEO-REPORT, ADSENSE-READINESS, GROWTH, PREMIUM-ROADMAP, TEST-REPORT, CHANGELOG, REVIEW-GUIDE
-- [ ] Push feature branch (never main)
+- [x] check:seo, check:links, check:adsense, check:i18n scripts; CI workflow
+- [x] Typecheck, lint, unit tests, production build all green
+- [x] Docs: DEPLOYMENT, SEO-REPORT, ADSENSE-READINESS, GROWTH, PREMIUM-ROADMAP, TEST-REPORT, CHANGELOG, REVIEW-GUIDE
+- [x] Push feature branch (never main)
+
+## Outcome (2026-12-22)
+All checklist items are implemented and verified with build, typecheck, lint, 255 automated tests, static
+checks, a headless smoke test of every tool and Lighthouse (see TEST-REPORT.md). Owner-only/external items
+(Render settings, DNS, Search Console, AdSense review, CMP, native translation review) are documented in
+DEPLOYMENT.md and ADSENSE-READINESS.md and were deliberately not performed.
 
 ## Decisions
 - **esbuild + custom static generator** instead of a framework: tiny dependency surface, exact control over
