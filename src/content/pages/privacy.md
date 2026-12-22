@@ -16,7 +16,7 @@ kind: legal
 | Recently used and favourite tools | Your browser's local storage (tool names only) | No | Clear this site's data |
 | File passed on with **Continue with** | Your browser's session storage, this tab only | No | Read once, expires after 30 minutes or when the tab closes |
 | Editor projects you choose to save | Your browser's IndexedDB storage | No | **Delete all saved projects** in the editor, or clear this site's data |
-| Translation drafts you choose to save | Your browser's storage | No | Clear this site's data |
+| Translation drafts you choose to save | Your browser's local storage | No | **Delete draft** in the translation workflow, or clear this site's data |
 | Offline copy of the website | Your browser's cache (site code and pages only) | No | Clear this site's data |
 | Standard request information (IP address, browser, page URL) | Hosting provider logs | Received by the hosting provider | Governed by the provider's policy |
 
@@ -46,8 +46,8 @@ Subtitle Studio uses standard browser storage, which stays on your device and is
 | Local storage | `ss-recent` | Names of up to 8 recently used tools | When you open a tool |
 | Local storage | `ss-favorites` | Names of tools you starred | When you star or unstar a tool |
 | Session storage | `ss-handoff` | The current subtitle file's name and text | Only when you click a **Continue with** link to open the file in another tool; it is read and removed by the next tool, expires after 30 minutes and disappears when the tab is closed |
-| IndexedDB | Editor projects | Subtitle text, timing and project settings | Only when you explicitly save a project in the editor |
-| Browser storage | Translation draft | Your in-progress translation | Only when you click save in the translation workflow |
+| IndexedDB | `subtitle-studio-editor` | Saved editor projects: subtitle text, timing, project settings and the name of the video file (never the video itself) | Only when you explicitly save a project, or turn on autosave, in the editor |
+| Local storage | `ss-translator-draft` | Your in-progress translation (source text, timing and your translations) | Only when you click **Save draft in this browser** in the translation workflow; **Delete draft** removes it |
 | Cache storage | Offline cache | The website's own pages, scripts, styles, fonts and icons | When you visit the site, so it can work offline; never your files and never advertising scripts |
 
 **To delete saved editor projects**, use **Delete all saved projects** in the editor. **To remove everything**, clear this site's data in your browser settings (often listed as "Cookies and site data" or "Website data"). Private or incognito windows discard all of this when closed. If storage is disabled, the tools still work but nothing is remembered.

@@ -81,11 +81,11 @@ ${options.workspace(ctx, ui, content)}
 ${privacyNote(ctx)}
 <div class="tool-content">
   <section class="tool-section" aria-labelledby="howto">
-    <h2 id="howto">${t('tool.howTo')}</h2>
+    <h2 id="howto"><span data-i18n="tool.howTo">${t('tool.howTo')}</span></h2>
     <ol class="steps">${content.steps.map(s => html`<li><h3>${s.title}</h3><p>${inline(s.body)}</p></li>`)}</ol>
   </section>
   ${content.example ? html`<section class="tool-section" aria-labelledby="example">
-    <h2 id="example">${t('tool.example')}</h2>
+    <h2 id="example"><span data-i18n="tool.example">${t('tool.example')}</span></h2>
     ${content.example.intro ? html`<p>${inline(content.example.intro)}</p>` : ''}
     <div class="before-after">
       ${codeBlock(content.example.input, content.example.inputLabel ?? t('tool.input'))}
@@ -94,19 +94,19 @@ ${privacyNote(ctx)}
   </section>` : ''}
   ${content.sections.map((s, i) => html`<section class="tool-section prose" aria-labelledby="s${i}"><h2 id="s${i}">${s.heading}</h2>${markdown(s.body)}</section>`)}
   ${content.limitations.length ? html`<section class="tool-section" aria-labelledby="limits">
-    <h2 id="limits">${t('tool.limitations')}</h2>
+    <h2 id="limits"><span data-i18n="tool.limitations">${t('tool.limitations')}</span></h2>
     <ul class="bullets">${content.limitations.map(l => html`<li>${inline(l)}</li>`)}</ul>
   </section>` : ''}
   ${content.faq.length ? html`<section class="tool-section" aria-labelledby="faq">
-    <h2 id="faq">${t('tool.faq')}</h2>
+    <h2 id="faq"><span data-i18n="tool.faq">${t('tool.faq')}</span></h2>
     ${faqList(content.faq)}
   </section>` : ''}
   <section class="tool-section" aria-labelledby="related">
-    <h2 id="related">${t('tool.related')}</h2>
+    <h2 id="related"><span data-i18n="tool.related">${t('tool.related')}</span></h2>
     <div class="card-grid">${tool.related.map(r => toolCard(ctx, r))}</div>
   </section>
   ${tool.guides.length ? html`<section class="tool-section" aria-labelledby="guides">
-    <h2 id="guides">${t('tool.guides')}</h2>
+    <h2 id="guides"><span data-i18n="tool.guides">${t('tool.guides')}</span></h2>
     <ul class="link-list">${tool.guides.map(g => html`<li><a href="${ctx.link('guide:' + g)}"${ctx.locale !== 'en' ? raw(' hreflang="en"') : ''}>${icon('book-open', { size: 16 })}<span>${guideTitle(g)}</span></a>${ctx.locale !== 'en' ? html` <span class="badge">${t('tool.englishContent')}</span>` : ''}</li>`)}</ul>
   </section>` : ''}
 </div>`;
