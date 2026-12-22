@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "Chuyển SRT sang VTT – Miễn phí, riêng tư, trên trình duyệt",
+    "description": "Chuyển phụ đề SRT sang WebVTT cho video HTML5. Thêm tiêu đề WEBVTT, đổi dấu phẩy thành dấu chấm, giữ nguyên thời gian đến mili giây. Xử lý cục bộ, không tải lên."
+  },
+  "h1": "Chuyển SRT sang WebVTT (VTT)",
+  "intro": "Chuyển tệp SubRip `.srt` thành tệp WebVTT `.vtt` mà trình phát video HTML5 có thể tải bằng thẻ `<track>`. Thời gian, ngắt dòng và định dạng nghiêng, đậm cơ bản đều được giữ nguyên.",
+  "ui": {
+    "options": "Tùy chọn",
+    "keepIds": "Giữ số thứ tự làm mã định danh",
+    "keepIdsHint": "Ghi số thứ tự SRT phía trên mỗi dòng phụ đề. WebVTT không bắt buộc có số này; hãy bật nếu script hoặc trình phát tìm dòng phụ đề theo id.",
+    "previewTitle": "Trước và sau",
+    "previewNote": "Những dòng đầu của tệp SRT đặt cạnh những dòng đầu của kết quả WebVTT.",
+    "wrongFormatTitle": "Đây không phải tệp SRT",
+    "wrongFormat": "Nội dung có vẻ là {detected}, không phải {expected}. Tệp vẫn được chuyển sang WebVTT, vì vậy hãy kiểm tra kỹ kết quả.",
+    "suggestTool": "Công cụ phù hợp hơn cho tệp này:",
+    "defaultFilename": "phu-de",
+    "sampleName": "garden-tour.srt",
+    "sample": "1\n00:00:01,200 --> 00:00:04,000\nChào mừng bạn đến với chuyến tham quan vườn cộng đồng.\n\n2\n00:00:04,500 --> 00:00:07,250\n<i>Năm nay cà chua được trồng muộn ba tuần.</i>\n\n3\n00:00:07,800 --> 00:00:11,000\nBring a hat – the greenhouse gets warm by noon.\nNhớ mang mũ – nhà kính nóng lên vào buổi trưa.\n\n4\n00:00:11,500 --> 00:00:14,120\n<b>Tình nguyện viên</b> tập trung cạnh kho dụng cụ vào thứ Bảy.\n"
+  },
+  "steps": [
+    { "title": "Thêm tệp SRT", "body": "Thả tệp `.srt` vào vùng tải lên, chọn tệp từ thiết bị hoặc dán văn bản phụ đề. Mã hóa ký tự được tự động nhận diện, nên các tệp lưu bằng bảng mã Windows cũ vẫn được tải đúng." },
+    { "title": "Quyết định về mã định danh", "body": "Theo mặc định, số thứ tự sẽ bị bỏ vì WebVTT không bắt buộc. Đánh dấu **Giữ số thứ tự làm mã định danh** nếu trình phát hoặc script của bạn tìm dòng phụ đề theo id." },
+    { "title": "Kiểm tra kết quả", "body": "Văn bản WebVTT hiện ra ngay, kèm số dòng phụ đề và tổng thời lượng. Mọi vấn đề phát hiện trong tệp nguồn, như một khối lỗi bị bỏ qua, đều được liệt kê phía trên bản xem trước." },
+    { "title": "Tải xuống tệp .vtt", "body": "Nút Tải xuống lưu tệp `.vtt` UTF-8 cùng tên gốc với tệp SRT của bạn. Bạn cũng có thể sao chép văn bản, hoặc chuyển thẳng sang công cụ đồng bộ hay trình chỉnh sửa." }
+  ],
+  "example": {
+    "intro": "Có ba thay đổi: thêm tiêu đề `WEBVTT`, dấu phẩy trước phần mili giây đổi thành dấu chấm, và số thứ tự bị xóa (trừ khi bạn giữ chúng làm mã định danh).",
+    "inputLabel": "Đầu vào SRT",
+    "input": "1\n00:00:01,200 --> 00:00:04,000\nChào mừng bạn đến với chuyến tham quan vườn cộng đồng.\n\n2\n00:00:04,500 --> 00:00:07,250\n<i>Cà chua được trồng muộn ba tuần.</i>",
+    "outputLabel": "Đầu ra WebVTT",
+    "output": "WEBVTT\n\n00:00:01.200 --> 00:00:04.000\nChào mừng bạn đến với chuyến tham quan vườn cộng đồng.\n\n00:00:04.500 --> 00:00:07.250\n<i>Cà chua được trồng muộn ba tuần.</i>"
+  },
+  "sections": [
+    {
+      "heading": "Điều gì thực sự khác giữa SRT và WebVTT",
+      "body": "SRT và WebVTT trông gần như giống hệt nhau, nên một tệp `.srt` chỉ đổi đuôi thường hỏng âm thầm trên trình duyệt. Những khác biệt quan trọng:\n\n- **Tiêu đề.** Tệp WebVTT phải bắt đầu bằng dòng `WEBVTT`. Thiếu dòng này, trình duyệt từ chối toàn bộ tệp.\n- **Dấu thập phân.** SRT viết `00:01:02,500`; WebVTT yêu cầu `00:01:02.500`. Dấu phẩy làm dòng thời gian không hợp lệ.\n- **Số thứ tự.** SRT yêu cầu số thứ tự trước mỗi dòng phụ đề. Trong WebVTT, dòng đó là *mã định danh* tùy chọn và có thể là văn bản bất kỳ.\n- **Định dạng.** `<i>`, `<b>` và `<u>` dùng được ở cả hai định dạng. Thẻ `<font color>` không chính thức của SRT không thuộc WebVTT; màu sắc trong WebVTT được áp dụng bằng CSS.\n\nBản thân các mốc thời gian được sao chép chính xác, nên dòng phụ đề bắt đầu ở giây thứ 4,5 trong tệp SRT cũng bắt đầu ở giây thứ 4,5 trong tệp VTT. Không có gì bị làm tròn."
+    },
+    {
+      "heading": "Dùng tệp VTT với thẻ HTML5 <track>",
+      "body": "Đặt tệp đã chuyển đổi cạnh video và tham chiếu đến nó từ một thẻ `<track>`:\n\n```html\n<video controls>\n  <source src=\"talk.mp4\" type=\"video/mp4\">\n  <track kind=\"subtitles\" srclang=\"en\" label=\"English\" src=\"captions.vtt\" default>\n</video>\n```\n\n- `kind=\"subtitles\"` dùng cho bản dịch lời thoại; dùng `kind=\"captions\"` khi văn bản còn mô tả âm thanh cho người khiếm thính hoặc nghe kém.\n- `srclang` là ngôn ngữ của văn bản, còn `label` là tên người xem thấy trong menu phụ đề của trình phát.\n- `default` tự động bật phụ đề. Bỏ thuộc tính này nếu muốn người xem tự bật.\n\nBạn có thể thêm nhiều thẻ `<track>`, mỗi thẻ cho một ngôn ngữ. Để xem hướng dẫn từng bước, hãy đọc bài [chuyển SRT sang WebVTT](/guides/convert-srt-to-webvtt/)."
+    },
+    {
+      "heading": "Vì sao phụ đề vẫn không hiện: CORS và kiểu MIME text/vtt",
+      "body": "Nếu tệp chuyển đổi suôn sẻ mà trình phát không hiện gì, nguyên nhân thường nằm ở máy chủ web chứ không phải tệp:\n\n- **Cùng nguồn gốc.** Trình duyệt chỉ tải track từ cùng nguồn gốc (origin) với trang. Nếu tệp `.vtt` nằm trên CDN hoặc tên miền khác, máy chủ đó phải gửi header `Access-Control-Allow-Origin` và thẻ `<video>` cần có thuộc tính `crossorigin`.\n- **Kiểu MIME.** Hãy phục vụ tệp với kiểu `text/vtt`. Một số máy chủ gửi tệp `.vtt` dưới dạng `application/octet-stream` hoặc `text/plain`, và khi đó một số trình duyệt sẽ bỏ qua track.\n- **Tệp cục bộ.** Mở trang trực tiếp từ ổ đĩa (`file://`) sẽ chặn track trên hầu hết trình duyệt. Hãy thử qua một máy chủ web cục bộ.\n- **Mã hóa ký tự.** Tệp do công cụ này tạo là UTF-8, đúng yêu cầu của WebVTT, nên chữ có dấu và chữ không phải Latin như tiếng Việt hiển thị chính xác."
+    }
+  ],
+  "limitations": [
+    "Thẻ `<font color>` và mã vị trí `{\\an8}` của SRT không có tương đương trực tiếp trong WebVTT; chúng được báo trước khi bạn tải xuống và có thể bị bỏ.",
+    "Không thêm thiết lập dòng phụ đề như `line:` hay `position:`. Hãy sửa tệp VTT sau đó nếu muốn đặt phụ đề ở vị trí khác phía dưới.",
+    "Mỗi lần một tệp, tối đa 10 MB. Với nhiều tệp, hãy dùng [công cụ chuyển đổi hàng loạt](/vi/batch-subtitle-converter/).",
+    "Cần trình duyệt hiện đại có bật JavaScript. Sau khi trang đã tải, việc chuyển đổi vẫn hoạt động khi ngoại tuyến."
+  ],
+  "faq": [
+    { "q": "Tệp phụ đề của tôi có bị tải lên đâu không?", "a": "Không. Tệp được đọc và chuyển đổi bằng JavaScript trong thẻ trình duyệt của bạn. Không có gì được gửi lên máy chủ, và văn bản sẽ biến mất khi bạn đóng thẻ." },
+    { "q": "Tôi có thể chỉ đổi đuôi .srt thành .vtt không?", "a": "Không. Trình duyệt từ chối tệp thiếu tiêu đề `WEBVTT`, và dòng thời gian dùng dấu phẩy là không hợp lệ trong WebVTT. Đổi đuôi có thể chạy trên vài trình phát máy tính dễ tính, nhưng không chạy với video HTML5." },
+    { "q": "Thời gian có bị lệch sau khi chuyển đổi không?", "a": "Không. Mốc thời gian được sao chép chính xác đến mili giây; chỉ dấu phân cách đổi từ dấu phẩy sang dấu chấm. Nếu phụ đề vốn đã sớm hoặc muộn, hãy sửa bằng [công cụ đồng bộ phụ đề](/vi/subtitle-sync/)." },
+    { "q": "Có nên giữ số thứ tự không?", "a": "Thường là không. Trình phát bỏ qua chúng. Chỉ giữ lại nếu JavaScript của bạn dùng `track.cues.getCueById()` hoặc quy trình làm việc cần đến chúng." },
+    { "q": "Có dùng được với YouTube hoặc Vimeo không?", "a": "Cả hai đều nhận tệp WebVTT tải lên, và cũng nhận trực tiếp SRT, nên ở đó việc chuyển đổi là không bắt buộc. WebVTT chủ yếu cần thiết cho trình phát HTML5 của riêng bạn." },
+    { "q": "Làm sao để chuyển theo chiều ngược lại?", "a": "Dùng công cụ [chuyển VTT sang SRT](/vi/vtt-to-srt/). Công cụ sẽ xóa tiêu đề, đánh số lại các dòng phụ đề và báo những tính năng chỉ có ở WebVTT mà SRT không lưu được." }
+  ]
+}

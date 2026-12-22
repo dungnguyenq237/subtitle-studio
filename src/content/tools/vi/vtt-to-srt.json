@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "Chuyển VTT sang SRT – Đổi WebVTT sang SubRip online",
+    "description": "Chuyển phụ đề WebVTT sang SRT. Xóa thiết lập dòng phụ đề và khối NOTE, đánh số lại và có thể đổi thẻ giọng nói thành tên người nói. Riêng tư, trên trình duyệt."
+  },
+  "h1": "Chuyển WebVTT (VTT) sang SRT",
+  "intro": "Chuyển tệp phụ đề `.vtt` thành tệp SubRip `.srt` cho trình chỉnh sửa video, trình phát và các biểu mẫu tải lên chỉ nhận SRT. Các dòng phụ đề được đánh số lại, và mọi thứ SRT không lưu được sẽ được liệt kê trước khi bạn tải xuống.",
+  "ui": {
+    "options": "Tùy chọn",
+    "voicePrefix": "Đổi thẻ giọng nói thành tên người nói",
+    "voicePrefixHint": "Ghi <v Mai> thành \"Mai: \" ở đầu dòng phụ đề. Nếu tắt, tên giọng nói sẽ bị bỏ vì SRT không có trường giọng nói.",
+    "stripFormatting": "Xóa in nghiêng, in đậm và gạch chân",
+    "stripFormattingHint": "Để tắt nếu muốn giữ <i>, <b> và <u>, vốn được hầu hết trình phát hiển thị.",
+    "lineEnding": "Ký tự xuống dòng",
+    "lineEndingHint": "Chỉ dùng Windows (CRLF) cho đầu phát phần cứng đời cũ hoặc phần mềm bắt buộc kiểu này.",
+    "lineEndingLf": "Chuẩn (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Trước và sau",
+    "previewNote": "Những dòng đầu của tệp WebVTT đặt cạnh những dòng đầu của kết quả SRT.",
+    "wrongFormatTitle": "Đây không phải tệp WebVTT",
+    "wrongFormat": "Nội dung có vẻ là {detected}, không phải {expected}. Tệp vẫn được chuyển sang SRT, vì vậy hãy kiểm tra kỹ kết quả.",
+    "suggestTool": "Công cụ phù hợp hơn cho tệp này:",
+    "defaultFilename": "phu-de",
+    "sampleName": "soldering-workshop.vtt",
+    "sample": "WEBVTT - Ghi hình buổi thực hành\n\nNOTE Ghi tại xưởng chế tạo, bản dựng thô số 2\n\nintro\n00:00:00.500 --> 00:00:03.000\n<v Mai>Hôm nay chúng ta sẽ hàn một chiếc huy hiệu LED đơn giản.\n\nstep-1\n00:00:03.400 --> 00:00:06.800 align:start position:10%\n<v Jonas>Trước tiên, kiểm tra xem mũi hàn đã <i>sạch và sáng bóng</i> chưa.\n\nstep-2\n00:00:07.200 --> 00:00:10.500 line:0\n<v Mai>Giữ mỗi mối hàn khoảng hai giây,\nrồi để nó tự nguội.\n\n00:00:11.000 --> 00:00:13.750\n<b>Safety glasses on</b> before you trim the leads.\nĐeo kính bảo hộ trước khi cắt chân linh kiện.\n"
+  },
+  "steps": [
+    { "title": "Tải tệp WebVTT", "body": "Thả tệp `.vtt`, chọn tệp từ thiết bị hoặc dán văn bản phụ đề. Tệp xuất từ YouTube, Zoom, Vimeo và trình phát HTML5 đều dùng được." },
+    { "title": "Chọn cách xử lý người nói", "body": "Nếu phụ đề dùng thẻ giọng nói như `<v Mai>`, hãy bật **Đổi thẻ giọng nói thành tên người nói** để ghi thành `Mai: ` trong văn bản. Nếu không, tên sẽ bị bỏ." },
+    { "title": "Xem những gì SRT không giữ được", "body": "Thiết lập dòng phụ đề, chú thích NOTE, khối STYLE và mã định danh dạng chữ không có chỗ trong SRT. Chúng được liệt kê phía trên kết quả, kèm số dòng phụ đề bị ảnh hưởng." },
+    { "title": "Tải xuống tệp .srt", "body": "Các dòng phụ đề được đánh số từ 1 và thời gian dùng dấu phẩy theo yêu cầu của SRT. Chỉ chọn ký tự xuống dòng Windows nếu một trình phát đời cũ bắt buộc." }
+  ],
+  "example": {
+    "intro": "Tiêu đề, khối NOTE và thiết lập dòng phụ đề biến mất, mã định danh dạng chữ trở thành số thứ tự, và `.` đổi thành `,` trong mốc thời gian. Khi bật tên người nói, thẻ giọng nói trở thành tiền tố.",
+    "inputLabel": "Đầu vào WebVTT",
+    "input": "WEBVTT\n\nNOTE Ghi tại xưởng chế tạo\n\nintro\n00:00:00.500 --> 00:00:03.000\n<v Mai>Hôm nay chúng ta sẽ hàn một huy hiệu LED.\n\nstep-1\n00:00:03.400 --> 00:00:06.800 align:start\n<v Jonas>Kiểm tra xem mũi hàn đã <i>sạch</i> chưa.",
+    "outputLabel": "Đầu ra SRT",
+    "output": "1\n00:00:00,500 --> 00:00:03,000\nMai: Hôm nay chúng ta sẽ hàn một huy hiệu LED.\n\n2\n00:00:03,400 --> 00:00:06,800\nJonas: Kiểm tra xem mũi hàn đã <i>sạch</i> chưa."
+  },
+  "sections": [
+    {
+      "heading": "Những gì được giữ và những gì bị mất",
+      "body": "WebVTT mô tả được nhiều hơn SRT rất nhiều, nên đây là chiều chuyển đổi có thể làm mất thông tin. Công cụ giữ lại:\n\n- **Thời gian**, chính xác đến mili giây.\n- **Ngắt dòng** trong mỗi dòng phụ đề.\n- **In nghiêng, in đậm và gạch chân** (`<i>`, `<b>`, `<u>`), được trình phát SRT hỗ trợ rộng rãi.\n\nKhông thể chuyển sang:\n\n- **Thiết lập dòng phụ đề** như `align:start`, `line:0` hay `position:10%`. SRT không có cú pháp định vị, nên mọi dòng phụ đề trở về vị trí mặc định của trình phát.\n- **Khối NOTE, STYLE và REGION.** Chú thích và CSS bị xóa.\n- **Class và chữ ruby** như `<c.yellow>` hay `<ruby>`. Văn bản được giữ; thẻ bị bỏ.\n- **Mã định danh dạng chữ** như `intro` hay `step-1`. SRT cần số thuần, nên các dòng phụ đề được đánh số lại 1, 2, 3…\n\nMỗi mục trên đều được báo kèm số lượng trước khi bạn tải xuống, để bạn biết chính xác điều gì đã thay đổi."
+    },
+    {
+      "heading": "Giọng người nói trong SRT",
+      "body": "WebVTT đánh dấu ai đang nói bằng thẻ giọng nói: `<v Jonas>Kiểm tra mũi hàn.` Trình phát có thể tạo kiểu riêng cho từng giọng, và trình đọc màn hình có thể đọc tên. SRT không có trường nào như vậy.\n\nKhi bật **Đổi thẻ giọng nói thành tên người nói**, tên được ghi vào văn bản thành `Jonas: Kiểm tra mũi hàn.`, đây là quy ước thông dụng cho phụ đề SRT dành cho người khiếm thính hoặc nghe kém. Hãy tắt tùy chọn này với phụ đề dịch, nơi tên người nói chỉ gây rối mắt; khi đó tên sẽ bị bỏ và được báo là mất."
+    },
+    {
+      "heading": "Khi nào bạn cần SRT thay vì WebVTT",
+      "body": "WebVTT là định dạng của web, nhưng phần lớn thế giới video vẫn dùng SubRip:\n\n- **Trình chỉnh sửa video.** Nhiều ứng dụng dựng phim nhập phụ đề SRT ổn định hơn WebVTT. Xem hướng dẫn cho [Premiere Pro](/guides/import-subtitles-into-premiere-pro/) và [CapCut](/guides/import-subtitles-into-capcut/).\n- **TV và đầu phát phần cứng** đọc phụ đề từ USB thường chỉ nhận tệp `.srt` đặt cạnh tệp video.\n- **Phần mềm máy tính đời cũ** và một số kho phụ đề chỉ nhận SRT.\n\nNếu bạn tải phụ đề tự động và chỉ cần lời thoại, công cụ [chuyển VTT sang TXT](/vi/vtt-to-txt/) phù hợp hơn: nó còn xóa các dòng lặp lại đặc trưng của phụ đề cuộn."
+    }
+  ],
+  "limitations": [
+    "Vị trí, vùng hiển thị (region), kiểu CSS và chú thích NOTE không thể biểu diễn trong SRT nên bị xóa (mỗi mục đều được báo).",
+    "Phụ đề cuộn tạo tự động vẫn giữ các dòng chồng nhau, lặp lại; hãy dọn chúng bằng [công cụ sửa lỗi phụ đề](/vi/subtitle-repair/) hoặc trình chỉnh sửa.",
+    "Mỗi lần một tệp, tối đa 10 MB. Dùng [công cụ chuyển đổi hàng loạt](/vi/batch-subtitle-converter/) cho cả thư mục tệp.",
+    "Cần trình duyệt hiện đại có bật JavaScript."
+  ],
+  "faq": [
+    { "q": "Tệp có bị tải lên máy chủ không?", "a": "Không. Việc chuyển đổi diễn ra hoàn toàn trên trình duyệt của bạn. Nội dung phụ đề không bao giờ rời khỏi thiết bị." },
+    { "q": "Vì sao tên dòng phụ đề bị thay bằng số?", "a": "SRT yêu cầu số thứ tự trước mỗi dòng phụ đề, đếm tăng dần từ 1. Mã định danh WebVTT như `intro` không hợp lệ ở đó, nên các dòng phụ đề được đánh số lại theo thứ tự thời gian." },
+    { "q": "Vị trí phụ đề đã đi đâu?", "a": "SRT không có cách chuẩn để định vị phụ đề, nên các thiết lập dòng phụ đề WebVTT như `line:0` bị xóa và được liệt kê trong cảnh báo. Trình phát sẽ hiện phụ đề ở vị trí mặc định, thường là giữa phía dưới." },
+    { "q": "Chữ in nghiêng có được giữ lại không?", "a": "Có. `<i>`, `<b>` và `<u>` được giữ trừ khi bạn đánh dấu tùy chọn xóa chúng. Các thẻ WebVTT khác, như class, bị xóa nhưng văn bản bên trong vẫn được giữ." },
+    { "q": "Tệp VTT của tôi có BOM hoặc ký tự xuống dòng Windows. Có sao không?", "a": "Không sao. BOM và ký tự xuống dòng CRLF được xử lý tự động khi đọc tệp." },
+    { "q": "Sau này tôi có thể chuyển SRT về lại VTT không?", "a": "Có, bằng công cụ [chuyển SRT sang VTT](/vi/srt-to-vtt/). Những gì đã bị xóa trong lần chuyển đổi này, như thiết lập dòng phụ đề, sẽ không quay lại." }
+  ]
+}

@@ -98,7 +98,7 @@ export function pages(): PageDef[] {
       const crumbs = [{ name: ctx.t('breadcrumb.home'), href: ctx.link('home') }, { name: ctx.t('breadcrumb.guides'), href: ctx.path }];
       const groups = Object.keys(CATEGORY_LABELS).map(cat => ({ cat, items: guides.filter(g => g.category === cat) })).filter(g => g.items.length);
       return {
-        title: 'Subtitle Guides: Sync, Convert, Repair and Translate | Subtitle Studio',
+        title: 'Subtitle Guides: Sync, Convert, Repair, Translate',
         description: 'Practical, step-by-step subtitle guides with sample files: fix timing, convert SRT and WebVTT, repair broken files, create bilingual and accessible captions.',
         breadcrumbs: crumbs,
         adEligible: true,

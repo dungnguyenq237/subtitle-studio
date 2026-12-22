@@ -123,6 +123,12 @@ async function main() {
   if (existsSync(join(ROOT, 'public'))) cpSync(join(ROOT, 'public'), OUT, { recursive: true });
   for (const legacy of ['assets/examples', 'assets/favicon.svg']) if (existsSync(join(ROOT, legacy))) cpSync(join(ROOT, legacy), join(OUT, legacy), { recursive: true });
 
+  // Every path that will exist, so localized links to untranslated pages can fall back to English.
+  const existingPaths = new Set(pages.flatMap(p => p.locales.map(l => localizePath(p.path, l))));
+  const localeLink = new RegExp(`(href=")/(${PAGE_LOCALES.filter(l => l !== 'en').join('|')})(/[^"#?]*)`, 'g');
+  const fixLocaleLinks = (doc: string) => doc.replace(localeLink, (match, prefix: string, locale: string, rest: string) =>
+    existingPaths.has(`/${locale}${rest}`) || !existingPaths.has(rest) ? match : `${prefix}${rest}`);
+
   const sitemap: { loc: string; lastmod: string; alternates: Partial<Record<PageLocale, string>> }[] = [];
   let count = 0;
   for (const def of pages) {
@@ -146,7 +152,7 @@ async function main() {
       };
       const page = def.render(ctx);
       const messages = { ...loadMessages('en', ['common', 'core']), ...loadMessages(locale, ['common', 'core']), ...(page.messages ?? {}) };
-      const doc = renderDocument({ def, page, ctx, assets, alternates, messages });
+      const doc = fixLocaleLinks(renderDocument({ def, page, ctx, assets, alternates, messages }));
       writeFile(join(OUT, path, 'index.html'), doc);
       count++;
       if (def.sitemap !== false && !/noindex/.test(page.robots ?? '')) sitemap.push({ loc: SITE.url + path, lastmod: lastmodOf(def), alternates: Object.keys(alternates).length > 1 ? alternates : {} });

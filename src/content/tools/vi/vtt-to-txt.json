@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Chuyển VTT sang TXT – Lấy văn bản từ phụ đề tự động",
+    "description": "Trích văn bản thuần từ phụ đề WebVTT. Xóa tiêu đề, thiết lập dòng phụ đề, thẻ thời gian trong dòng và gộp các dòng lặp lại của phụ đề tự động dạng cuộn."
+  },
+  "h1": "Chuyển WebVTT (VTT) sang văn bản thuần",
+  "intro": "Lấy văn bản dễ đọc từ tệp phụ đề `.vtt`, kể cả phụ đề cuộn lộn xộn do nhận dạng giọng nói tự động tạo ra. Tiêu đề, thiết lập dòng phụ đề, khối NOTE và thẻ thời gian theo từng từ đều được xóa.",
+  "ui": {
+    "options": "Tùy chọn",
+    "dedupeRolling": "Xóa dòng lặp của phụ đề cuộn",
+    "dedupeRollingHint": "Phụ đề tạo tự động lặp lại mỗi dòng khi dòng tiếp theo cuộn lên. Tùy chọn này chỉ giữ mỗi dòng một lần.",
+    "mergeParagraphs": "Nối dòng thành đoạn văn",
+    "mergeParagraphsHint": "Nối văn bản thành câu liền mạch thay vì mỗi dòng phụ đề một hàng.",
+    "keepSpeakers": "Giữ tên người nói",
+    "keepSpeakersHint": "Ghi thẻ giọng nói như <v Mai> thành \"Mai:\". Tắt nếu muốn văn bản không có tên.",
+    "stripFormatting": "Xóa thẻ định dạng",
+    "stripFormattingHint": "Xóa <i>, <b>, class <c> và các thẻ tương tự để chỉ còn lại chữ.",
+    "previewTitle": "Trước và sau",
+    "previewNote": "Những dòng đầu của tệp phụ đề đặt cạnh những dòng đầu của văn bản đã trích.",
+    "wrongFormatTitle": "Đây không phải tệp WebVTT",
+    "wrongFormat": "Nội dung có vẻ là {detected}, không phải {expected}. Văn bản vẫn được trích xuất, vì vậy hãy kiểm tra kết quả.",
+    "suggestTool": "Công cụ phù hợp hơn cho tệp này:",
+    "defaultFilename": "ban-chep-loi",
+    "sampleName": "shelf-build-auto-captions.vtt",
+    "sample": "WEBVTT\nKind: captions\nLanguage: en\n\n00:00:00.000 --> 00:00:02.400 align:start position:0%\nokay<00:00:00.480><c> so</c><00:00:00.720><c> the</c><00:00:00.960><c> first</c><00:00:01.300><c> thing</c><00:00:01.600><c> we</c><00:00:01.900><c> do</c>\n\n00:00:02.400 --> 00:00:05.200 align:start position:0%\nokay so the first thing we do\nis<00:00:02.900><c> measure</c><00:00:03.400><c> the</c><00:00:03.700><c> board</c><00:00:04.200><c> twice</c>\n\n00:00:05.200 --> 00:00:07.900 align:start position:0%\nis measure the board twice\nand mark the cut with a pencil\n\n00:00:07.900 --> 00:00:10.600 align:start position:0%\nand mark the cut with a pencil\nthen clamp it to the bench\n\nNOTE người nói chuyển sang tiếng Việt ở đây\n\n00:00:10.600 --> 00:00:13.000 align:start position:0%\nthen clamp it to the bench\nrồi kẹp chặt nó vào bàn\n"
+  },
+  "steps": [
+    { "title": "Thêm tệp VTT", "body": "Thả tệp `.vtt`, chọn tệp hoặc dán phụ đề. Phụ đề tạo tự động tải về từ các nền tảng video đều dùng được, kể cả loại có thẻ thời gian theo từng từ." },
+    { "title": "Xóa dòng trùng lặp", "body": "Giữ bật **Xóa dòng lặp của phụ đề cuộn** với phụ đề tự động, nơi mỗi dòng xuất hiện hai lần khi văn bản cuộn lên. Tắt tùy chọn này với phụ đề làm thủ công." },
+    { "title": "Chọn bố cục", "body": "Để mỗi dòng phụ đề một hàng, hoặc đánh dấu **Nối dòng thành đoạn văn** để có văn bản đọc như một bài viết." },
+    { "title": "Sao chép hoặc tải xuống", "body": "Lưu thành tệp `.txt` UTF-8 hoặc sao chép văn bản vào ghi chú, trình soạn thảo hay công cụ dịch." }
+  ],
+  "example": {
+    "intro": "Phụ đề cuộn hiện mỗi dòng hai lần: một lần ở dưới, rồi lại ở trên khi dòng tiếp theo xuất hiện. Khi xóa trùng lặp, mỗi dòng chỉ được giữ một lần và các thẻ thời gian theo từ như `<00:00:00.480><c>` biến mất.",
+    "inputLabel": "Đầu vào WebVTT (phụ đề tự động)",
+    "input": "WEBVTT\nKind: captions\nLanguage: en\n\n00:00:00.000 --> 00:00:02.400 align:start position:0%\nokay<00:00:00.480><c> so</c><00:00:00.720><c> the</c><00:00:00.960><c> first</c> thing we do\n\n00:00:02.400 --> 00:00:05.200 align:start position:0%\nokay so the first thing we do\nis measure the board twice\n\n00:00:05.200 --> 00:00:07.900 align:start position:0%\nis measure the board twice\nand mark the cut with a pencil",
+    "outputLabel": "Đầu ra văn bản",
+    "output": "okay so the first thing we do\nis measure the board twice\nand mark the cut with a pencil"
+  },
+  "sections": [
+    {
+      "heading": "Vì sao tệp VTT tạo tự động trông lộn xộn",
+      "body": "Phụ đề tự động được tạo để hiển thị trực tiếp, không phải để đọc như tài liệu. Ba đặc điểm khiến tệp gốc khó dùng:\n\n- **Dòng cuộn.** Trình phát hiện hai dòng cùng lúc và cuộn chúng lên. Để làm vậy, mỗi dòng phụ đề lặp lại dòng trước phía trên dòng mới, nên mỗi câu xuất hiện hai lần trong tệp.\n- **Thời gian theo từ.** Các thẻ như `<00:00:01.300><c> thing</c>` báo cho trình phát khi nào hiện từng từ. Chúng hữu ích trên màn hình nhưng là rác ở mọi nơi khác.\n- **Siêu dữ liệu tiêu đề.** Các dòng như `Kind: captions` và `Language: en` nằm dưới tiêu đề `WEBVTT` và không phải lời thoại.\n\nCông cụ này xóa cả ba. Tính năng xóa trùng lặp chỉ bỏ một dòng khi nó lặp lại y hệt dòng ngay trước đó, nên một cụm từ mà người nói thực sự nói hai lần ở những chỗ khác nhau vẫn được giữ."
+    },
+    {
+      "heading": "Những gì bị xóa và những gì được giữ",
+      "body": "Bị xóa: tiêu đề `WEBVTT` và các dòng siêu dữ liệu, mã định danh, mốc thời gian, thiết lập dòng phụ đề (`align:start position:0%`), các khối `NOTE`, `STYLE` và `REGION`, thẻ thời gian theo từ và, theo mặc định, cả thẻ định dạng.\n\nĐược giữ: mọi từ trong lời thoại, mô tả âm thanh viết dưới dạng văn bản (như `[nhạc]`), và tên người nói từ thẻ giọng nói `<v>`, được ghi thành `Tên:` trừ khi bạn tắt tùy chọn này.\n\nKý tự xuống dòng được chuẩn hóa: kiểu xuống dòng của Windows và Mac đời cũ trở thành ký tự xuống dòng chuẩn, và các dòng phụ đề trống bị bỏ."
+    },
+    {
+      "heading": "Phụ đề tự động vẫn cần người rà soát",
+      "body": "Nhận dạng giọng nói hiếm khi thêm dấu câu hay chữ hoa đáng tin cậy, và thường nghe nhầm tên riêng cũng như thuật ngữ chuyên môn. Sau khi trích văn bản:\n\n- Đọc lại một lượt đối chiếu với video để tìm từ nghe nhầm.\n- Thêm dấu câu trước khi dùng **Nối dòng thành đoạn văn**, nếu không đoạn văn sẽ rất dài.\n- Nếu bạn muốn có phụ đề thay vì bản chép lời, hãy chuyển phụ đề đã làm sạch bằng [chuyển VTT sang SRT](/vi/vtt-to-srt/) và sửa thời gian trong [trình chỉnh sửa](/vi/subtitle-editor/).\n\nBài hướng dẫn [trích bản chép lời từ phụ đề](/guides/extract-transcript-from-subtitles/) trình bày toàn bộ quá trình làm sạch."
+    }
+  ],
+  "limitations": [
+    "Tính năng xóa trùng lặp nhắm vào các dòng lặp y hệt liên tiếp; phụ đề diễn đạt lại khi cuộn có thể còn sót phần chồng lặp.",
+    "Phụ đề tự động thường thiếu dấu câu, nên đoạn văn sau khi nối có thể dài cho đến khi bạn thêm dấu chấm.",
+    "Không bao gồm mốc thời gian. Hãy giữ tệp VTT gốc nếu sau này cần thời gian.",
+    "Mỗi lần một tệp, tối đa 10 MB, trên trình duyệt hiện đại có bật JavaScript."
+  ],
+  "faq": [
+    { "q": "Tệp phụ đề có bị tải lên không?", "a": "Không. Mọi thứ diễn ra trong thẻ trình duyệt của bạn; phụ đề không bao giờ được gửi đi đâu." },
+    { "q": "Vì sao văn bản của tôi có mỗi dòng hai lần?", "a": "Đó là cách phụ đề cuộn được lưu. Hãy bật **Xóa dòng lặp của phụ đề cuộn** và mỗi dòng sẽ chỉ xuất hiện một lần." },
+    { "q": "Có xử lý được tệp VTT làm thủ công không?", "a": "Có. Hãy tắt xóa trùng lặp với các tệp đó; tùy chọn này hiếm khi thay đổi gì, nhưng tắt đi sẽ đảm bảo những chỗ lặp có chủ ý được giữ lại." },
+    { "q": "Tên người nói được xử lý thế nào?", "a": "Thẻ giọng nói như `<v Mai>` trở thành `Mai:` ở đầu dòng. Bỏ đánh dấu **Giữ tên người nói** để bỏ tên." },
+    { "q": "Tôi có thể lấy văn bản từ tệp SRT không?", "a": "Hãy dùng [chuyển SRT sang TXT](/vi/srt-to-txt/), công cụ có cùng các tùy chọn bố cục. Với bản chép lời có mốc thời gian trong dòng như `[00:01:02]`, hãy dùng [Xóa mốc thời gian](/vi/remove-timestamps/)." }
+  ]
+}

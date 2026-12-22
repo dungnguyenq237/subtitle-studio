@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "Chuyển SBV sang SRT – Phụ đề YouTube sang SubRip",
+    "description": "Chuyển tệp phụ đề .sbv của YouTube sang SRT. Viết lại khoảng thời gian SBV ngăn cách bằng dấu phẩy thành mốc thời gian SRT và đánh số từng dòng. Không tải lên."
+  },
+  "h1": "Chuyển SBV (YouTube) sang SRT",
+  "intro": "Chuyển tệp SubViewer `.sbv`, định dạng phụ đề mà YouTube Studio từ lâu đã cho tải xuống, thành tệp `.srt` chuẩn dùng cho trình chỉnh sửa video, trình phát và các nền tảng khác.",
+  "ui": {
+    "options": "Tùy chọn",
+    "lineEnding": "Ký tự xuống dòng",
+    "lineEndingHint": "Chỉ dùng Windows (CRLF) cho đầu phát phần cứng đời cũ hoặc phần mềm bắt buộc kiểu này.",
+    "lineEndingLf": "Chuẩn (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Trước và sau",
+    "previewNote": "Những dòng đầu của tệp SBV đặt cạnh những dòng đầu của kết quả SRT.",
+    "wrongFormatTitle": "Đây không phải tệp SBV",
+    "wrongFormat": "Nội dung có vẻ là {detected}, không phải {expected}. Tệp vẫn được chuyển sang SRT, vì vậy hãy kiểm tra kết quả.",
+    "suggestTool": "Công cụ phù hợp hơn cho tệp này:",
+    "defaultFilename": "phu-de",
+    "sampleName": "repotting-video.sbv",
+    "sample": "0:00:00.600,0:00:03.200\nChào mọi người, mừng các bạn quay lại kênh.\n\n0:00:03.700,0:00:07.000\nHôm nay: thay chậu cho cây bàng Singapore\nmà không bày bừa.\n\n0:00:07.500,0:00:10.900\nBạn sẽ cần đất mới, một chậu to hơn,\nvà một tờ báo cũ.\n\n0:00:11.300,0:00:14.000\nXin chào các bạn xem từ Việt Nam!\n\n0:01:02.000,0:01:05.400\n[tiếng đất sột soạt]\nXong rồi – tưới thật đẫm và đợi một tuần.\n"
+  },
+  "steps": [
+    { "title": "Thêm tệp SBV", "body": "Thả tệp `.sbv` bạn đã tải từ YouTube Studio, chọn tệp hoặc dán nội dung." },
+    { "title": "Kiểm tra thời gian", "body": "Mỗi khoảng thời gian SBV được chuyển thành một dòng thời gian SRT. Số dòng phụ đề và tổng thời lượng hiện phía trên kết quả." },
+    { "title": "Chọn ký tự xuống dòng nếu cần", "body": "Ký tự xuống dòng chuẩn phù hợp với gần như mọi thứ. Chỉ chọn kiểu Windows cho thiết bị đời cũ bắt buộc kiểu này." },
+    { "title": "Tải xuống tệp .srt", "body": "Lưu tệp SRT, hoặc chuyển tiếp sang công cụ đồng bộ hay trình chỉnh sửa để điều chỉnh." }
+  ],
+  "example": {
+    "intro": "SBV đặt thời gian bắt đầu và kết thúc trên một dòng, ngăn cách bằng dấu phẩy, và không có số thứ tự. SRT cần số thứ tự, mũi tên giữa hai mốc thời gian, giờ có hai chữ số và dấu phẩy trước phần mili giây.",
+    "inputLabel": "Đầu vào SBV",
+    "input": "0:00:00.600,0:00:03.200\nChào mọi người, mừng các bạn quay lại kênh.\n\n0:00:03.700,0:00:07.000\nHôm nay: thay chậu cho cây bàng Singapore\nmà không bày bừa.",
+    "outputLabel": "Đầu ra SRT",
+    "output": "1\n00:00:00,600 --> 00:00:03,200\nChào mọi người, mừng các bạn quay lại kênh.\n\n2\n00:00:03,700 --> 00:00:07,000\nHôm nay: thay chậu cho cây bàng Singapore\nmà không bày bừa."
+  },
+  "sections": [
+    {
+      "heading": "Về định dạng SBV",
+      "body": "SBV (SubViewer) là định dạng văn bản tối giản: một khoảng thời gian, nội dung phụ đề và một dòng trống. YouTube Studio cho phép tải xuống ở định dạng này, nên nhiều nhà sáng tạo có tệp `.sbv` khi xuất phụ đề họ đã viết hoặc sửa trên YouTube.\n\nĐịnh dạng này không có số thứ tự, không có kiểu, không có vị trí và không có tiêu đề. Chính sự đơn giản đó khiến việc chuyển sang SRT không mất dữ liệu: mọi thông tin trong tệp SBV đều có chỗ trong SRT. Giờ được viết bằng một chữ số (`0:01:02.000`), nên định dạng này không tính đến tệp dài quá mười giờ."
+    },
+    {
+      "heading": "Vì sao nên chuyển SBV sang SRT",
+      "body": "Ngoài YouTube, SBV rất ít được hỗ trợ. Hầu hết trình chỉnh sửa video, trình phát, TV và các nền tảng video khác dùng SRT hoặc WebVTT. Những lý do phổ biến để chuyển đổi:\n\n- **Dùng lại phụ đề YouTube** trên Vimeo, nền tảng khóa học hoặc mạng xã hội video.\n- **Chỉnh sửa trong trình dựng video** nhập được SRT nhưng không nhập được SBV.\n- **Xem video đã tải về** có phụ đề trên VLC hoặc TV.\n- **Dịch thuật** bằng các công cụ chỉ nhận SRT.\n\nNếu phụ đề cần đưa lên trang web của riêng bạn, hãy chuyển sang SRT rồi chạy [chuyển SRT sang VTT](/vi/srt-to-vtt/), hoặc dùng [trình chuyển đổi phụ đề](/vi/subtitle-converter/) để sang WebVTT trong một bước. Bài hướng dẫn [thêm phụ đề lên YouTube](/guides/add-subtitles-to-youtube/) trình bày chiều ngược lại."
+    },
+    {
+      "heading": "Lỗi thường gặp với tệp SBV",
+      "body": "- **Dòng thời gian sai định dạng.** Tệp sửa tay đôi khi dùng gạch ngang hoặc mũi tên thay cho dấu phẩy giữa thời gian bắt đầu và kết thúc. Trình đọc linh hoạt nhận được các biến thể phổ biến và liệt kê mọi khối phải bỏ qua.\n- **Phụ đề chồng nhau.** Tính năng tự đồng bộ của YouTube có thể tạo phụ đề chồng lên nhau vài mili giây. Chúng được giữ nguyên khi chuyển đổi; hãy kiểm tra bằng [công cụ kiểm tra chất lượng](/vi/subtitle-quality-checker/).\n- **Thiếu dòng trống.** Nếu hai phụ đề dính liền mà không có dòng trống, dòng thời gian thứ hai sẽ bị coi là văn bản. Phần cảnh báo chỉ ra những khối trông không đúng."
+    }
+  ],
+  "limitations": [
+    "SBV không có định dạng kiểu, nên kết quả SRT cũng không có; hãy thêm in nghiêng sau trong [trình chỉnh sửa](/vi/subtitle-editor/) nếu cần.",
+    "Lỗi thời gian trong tệp nguồn, như phụ đề chồng nhau, được giữ nguyên khi chuyển đổi.",
+    "Mỗi lần một tệp, tối đa 10 MB, trên trình duyệt hiện đại có bật JavaScript."
+  ],
+  "faq": [
+    { "q": "Tệp phụ đề của tôi có bị tải lên không?", "a": "Không. Việc chuyển đổi chạy trên trình duyệt và phụ đề ở lại trên thiết bị của bạn." },
+    { "q": "Chuyển SBV sang SRT có mất gì không?", "a": "Không. SBV chỉ lưu thời gian và văn bản, và SRT chứa được chính xác cả hai, nên việc chuyển đổi không mất dữ liệu." },
+    { "q": "YouTube có dùng được tệp SRT không?", "a": "Có. YouTube Studio nhận tệp SRT tải lên cũng như SBV, nên bạn có thể tải lại tệp đã chuyển đổi nếu đã chỉnh sửa ở nơi khác." },
+    { "q": "Vì sao SRT có số thứ tự mà SBV thì không?", "a": "SRT yêu cầu số thứ tự trước mỗi dòng phụ đề; SBV thì không có. Công cụ đánh số các dòng phụ đề từ 1 theo thứ tự thời gian." },
+    { "q": "Làm sao để chuyển SRT về lại SBV?", "a": "Dùng công cụ [chuyển SRT sang SBV](/vi/srt-to-sbv/)." }
+  ]
+}

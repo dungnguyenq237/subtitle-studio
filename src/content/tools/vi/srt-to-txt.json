@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Chuyển SRT sang TXT – Lấy lời thoại sạch từ phụ đề",
+    "description": "Chuyển tệp phụ đề SRT thành văn bản thuần. Bỏ số thứ tự và mốc thời gian, có thể xóa thẻ, giữ tên người nói và nối dòng thành đoạn văn. Không tải lên."
+  },
+  "h1": "Chuyển SRT sang văn bản thuần (TXT)",
+  "intro": "Trích lời thoại từ tệp SubRip thành văn bản dễ đọc: không số thứ tự, không mốc thời gian, không thẻ. Dùng cho bản chép lời, ghi chú chương trình, dịch thuật hoặc soát lỗi.",
+  "ui": {
+    "options": "Tùy chọn",
+    "stripFormatting": "Xóa thẻ định dạng",
+    "stripFormattingHint": "Xóa <i>, <b>, <u>, <font> và các thẻ tương tự để chỉ còn lại chữ.",
+    "mergeParagraphs": "Nối dòng thành đoạn văn",
+    "mergeParagraphsHint": "Nối các dòng phụ đề thành câu liền mạch thay vì mỗi phụ đề một dòng. Phù hợp nhất để đọc và trích dẫn.",
+    "keepSpeakers": "Giữ tên người nói",
+    "keepSpeakersHint": "Giữ nhãn viết hoa như \"ANNA:\" ở đầu dòng. Tắt nếu muốn văn bản không có tên.",
+    "blankLineBetween": "Dòng trống giữa các phụ đề",
+    "blankLineBetweenHint": "Ngăn cách các phụ đề bằng một dòng trống. Bị bỏ qua khi nối dòng thành đoạn văn.",
+    "previewTitle": "Trước và sau",
+    "previewNote": "Những dòng đầu của tệp SRT đặt cạnh những dòng đầu của văn bản đã trích.",
+    "wrongFormatTitle": "Đây không phải tệp SRT",
+    "wrongFormat": "Nội dung có vẻ là {detected}, không phải {expected}. Văn bản vẫn được trích xuất, vì vậy hãy kiểm tra kết quả.",
+    "suggestTool": "Công cụ phù hợp hơn cho tệp này:",
+    "defaultFilename": "ban-chep-loi",
+    "sampleName": "planning-call.srt",
+    "sample": "1\n00:00:00,800 --> 00:00:03,400\nANNA: Cảm ơn mọi người đã tham gia buổi họp\nkế hoạch hằng tuần.\n\n2\n00:00:03,600 --> 00:00:06,900\nChúng ta sẽ bắt đầu với việc chuyển thư viện,\nrồi đến ngân sách.\n\n3\n00:00:09,300 --> 00:00:12,100\nTOM: Kệ sách sẽ đến vào <i>thứ Ba</i>,\nkhông phải thứ Hai.\n\n4\n00:00:12,400 --> 00:00:15,800\nANNA: Tốt. Vậy ta có thể dỡ\nkhu sách tham khảo trước.\n\n5\n00:00:18,200 --> 00:00:21,000\nLAN: Tôi sẽ gửi danh sách sách mới\ntrước thứ Sáu.\n"
+  },
+  "steps": [
+    {
+      "title": "Thêm tệp SRT",
+      "body": "Thả tệp phụ đề, chọn tệp hoặc dán văn bản SRT. Mã hóa ký tự được tự động nhận diện."
+    },
+    {
+      "title": "Chọn bố cục",
+      "body": "Giữ mỗi phụ đề một dòng để bảo toàn cách chia gốc, thêm dòng trống giữa các phụ đề để dễ dò, hoặc nối tất cả thành đoạn văn để đọc."
+    },
+    {
+      "title": "Chọn những gì cần giữ",
+      "body": "Thẻ định dạng được xóa theo mặc định. Nhãn người nói như `ANNA:` được giữ, trừ khi bạn bỏ đánh dấu **Giữ tên người nói**."
+    },
+    {
+      "title": "Tải xuống hoặc sao chép",
+      "body": "Lưu kết quả thành tệp `.txt` UTF-8 hoặc sao chép thẳng vào tài liệu, email hay công cụ dịch."
+    }
+  ],
+  "example": {
+    "intro": "Khi bật **Nối dòng thành đoạn văn**, những câu bị chia ra nhiều phụ đề sẽ được nối lại. Một đoạn mới bắt đầu khi câu kết thúc và phụ đề tiếp theo đến sau khoảng nghỉ dài hơn hai giây.",
+    "inputLabel": "Đầu vào SRT",
+    "input": "1\n00:00:00,800 --> 00:00:03,400\nANNA: Cảm ơn mọi người đã tham gia buổi họp\nkế hoạch hằng tuần.\n\n2\n00:00:03,600 --> 00:00:06,900\nChúng ta sẽ bắt đầu với việc chuyển thư viện,\nrồi đến ngân sách.\n\n3\n00:00:09,300 --> 00:00:12,100\nTOM: Kệ sách sẽ đến vào <i>thứ Ba</i>,\nkhông phải thứ Hai.",
+    "outputLabel": "Đầu ra văn bản",
+    "output": "ANNA: Cảm ơn mọi người đã tham gia buổi họp kế hoạch hằng tuần. Chúng ta sẽ bắt đầu với việc chuyển thư viện, rồi đến ngân sách.\n\nTOM: Kệ sách sẽ đến vào thứ Ba, không phải thứ Hai."
+  },
+  "sections": [
+    {
+      "heading": "Mỗi phụ đề một dòng hay đoạn văn liền mạch?",
+      "body": "Phụ đề được cắt thành từng mẩu ngắn cho vừa màn hình và tốc độ đọc, chứ không theo câu. Một câu thường trải dài qua hai, ba phụ đề, mỗi phụ đề lại ngắt thành hai dòng. Bạn muốn lấy lại theo cách nào tùy vào công việc:\n\n- **Mỗi phụ đề một dòng** giữ nguyên cách chia gốc. Hãy chọn khi văn bản sẽ được dịch rồi đưa trở lại sau, hoặc khi ai đó cần tìm lại một câu trong video.\n- **Dòng trống giữa các phụ đề** cũng vậy, nhưng có thêm khoảng trống để ghi chú hoặc duyệt bản in.\n- **Đoạn văn** dựng lại các câu. Hãy chọn cho bản chép lời, bài blog, biên bản họp hay bất cứ thứ gì người ta sẽ đọc như văn xuôi.\n\nCác chỗ ngắt dòng bên trong một phụ đề luôn được nối bằng dấu cách, vì chúng chỉ tồn tại để vừa màn hình."
+    },
+    {
+      "heading": "Điều gì xảy ra với thẻ và tên người nói",
+      "body": "Tệp SRT thường chứa thẻ kiểu HTML (`<i>`, `<b>`, `<font color=\"#ffff00\">`) và đôi khi có mã định vị như `{\\an8}`. Khi bật **Xóa thẻ định dạng**, tất cả đều bị xóa và chữ bên trong được giữ lại. Chỉ tắt tùy chọn này nếu bạn chuyển văn bản sang công cụ hiểu được các thẻ đó.\n\nPhụ đề cho người khiếm thính hoặc nghe kém thường bắt đầu dòng bằng nhãn người nói như `TOM:`. Nhãn này được giữ theo mặc định vì giúp bản chép lời dễ theo dõi hơn nhiều. Bỏ đánh dấu **Giữ tên người nói** khi bạn chỉ cần lời thoại, ví dụ để đếm từ hoặc nạp vào bộ nhớ dịch.\n\nMô tả âm thanh như `[tiếng đóng sầm cửa]` là một phần của văn bản và được giữ nguyên."
+    },
+    {
+      "heading": "Những cách dùng phổ biến cho bản chép lời SRT",
+      "body": "- **Dịch thuật.** Gửi văn bản cho người dịch, rồi đưa bản dịch trở lại khớp thời gian bằng [quy trình dịch phụ đề](/vi/subtitle-translator/).\n- **Soát lỗi.** Lỗi chính tả dễ phát hiện trong văn bản liền mạch hơn nhiều so với trong trình chỉnh sửa phụ đề.\n- **Trợ năng và SEO.** Bản chép lời đặt cạnh video giúp người không bật được âm thanh, và giúp nội dung có thể tìm kiếm được.\n- **Trích dẫn và ghi chú.** Sao chép một đoạn bài giảng hay phỏng vấn mà không vướng mốc thời gian.\n\nNếu tệp nguồn là WebVTT từ YouTube hoặc nền tảng khác, hãy dùng [chuyển VTT sang TXT](/vi/vtt-to-txt/), công cụ này còn xóa các dòng trùng lặp của phụ đề cuộn. Với văn bản có mốc thời gian viết lẫn trong dòng, như `[00:01:02]`, hãy dùng [Xóa mốc thời gian](/vi/remove-timestamps/)."
+    }
+  ],
+  "limitations": [
+    "Việc ngắt đoạn dựa trên dấu câu kết thúc câu và khoảng nghỉ giữa các phụ đề; phụ đề viết không có dấu chấm có thể tạo ra đoạn văn rất dài.",
+    "Chỉ xóa được nhãn người nói khi nhãn được viết hoa ở đầu dòng (ví dụ `TOM:`); các tên khác được giữ như văn bản thường.",
+    "Văn bản không bao gồm thời gian. Hãy giữ lại tệp SRT nếu sau này có thể cần đồng bộ lại.",
+    "Mỗi lần một tệp, tối đa 10 MB, trên trình duyệt hiện đại có bật JavaScript."
+  ],
+  "faq": [
+    {
+      "q": "Tệp của tôi có bị gửi lên máy chủ không?",
+      "a": "Không. Văn bản được trích xuất trên trình duyệt của bạn và không bao giờ được tải lên."
+    },
+    {
+      "q": "Tôi có thể giữ mốc thời gian trong văn bản không?",
+      "a": "Công cụ này được thiết kế để xóa chúng. Nếu muốn có bảng kèm thời gian, hãy chuyển sang CSV bằng [trình chuyển đổi phụ đề](/vi/subtitle-converter/)."
+    },
+    {
+      "q": "Vì sao một số câu vẫn bị tách?",
+      "a": "Khi không bật **Nối dòng thành đoạn văn**, mỗi phụ đề nằm trên một dòng riêng, nên câu trải qua hai phụ đề sẽ nằm trên hai dòng. Bật tùy chọn này để nối chúng lại."
+    },
+    {
+      "q": "Các con số trong lời thoại có bị xóa không?",
+      "a": "Không. Chỉ dòng số thứ tự và dòng thời gian của mỗi phụ đề bị xóa. Những con số được nói trong lời thoại vẫn được giữ."
+    },
+    {
+      "q": "Có xử lý được phụ đề không phải tiếng Anh không?",
+      "a": "Có. Đầu ra là UTF-8, nên tiếng Việt, tiếng Nhật, tiếng Ả Rập và các hệ chữ khác được giữ chính xác. Nếu chữ có dấu trong tệp gốc bị lỗi, hãy sửa trước bằng công cụ [sửa lỗi bảng mã](/vi/subtitle-encoding-fixer/)."
+    }
+  ]
+}

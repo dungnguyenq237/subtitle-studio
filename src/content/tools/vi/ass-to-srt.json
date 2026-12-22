@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Chuyển ASS sang SRT – SubStation Alpha sang SubRip",
+    "description": "Chuyển phụ đề ASS hoặc SSA sang SRT. Xử lý dấu phẩy trong lời thoại, ngắt dòng \\N và in nghiêng, đồng thời liệt kê kiểu, vị trí, hiệu ứng mà SRT không giữ được."
+  },
+  "h1": "Chuyển ASS / SSA sang SRT",
+  "intro": "Chuyển phụ đề Advanced SubStation Alpha (`.ass`) hoặc SubStation Alpha (`.ssa`) thành SubRip (`.srt`) thuần mà gần như mọi trình phát, trình chỉnh sửa và biểu mẫu tải lên đều nhận. Bạn thấy chính xác định dạng kiểu nào bị mất trước khi tải xuống.",
+  "ui": {
+    "options": "Tùy chọn",
+    "stripFormatting": "Xóa in nghiêng, in đậm và gạch chân",
+    "stripFormattingHint": "Theo mặc định, {\\i1}, {\\b1} và {\\u1} trở thành <i>, <b> và <u>. Đánh dấu ô này để có văn bản hoàn toàn thuần.",
+    "voicePrefix": "Thêm tên diễn viên làm nhãn người nói",
+    "voicePrefixHint": "Ghi trường Name của mỗi dòng thành \"Linh: \" trước văn bản. Để tắt nếu trường này chứa ghi chú sản xuất.",
+    "lineEnding": "Ký tự xuống dòng",
+    "lineEndingHint": "Chỉ dùng Windows (CRLF) cho đầu phát phần cứng đời cũ hoặc phần mềm bắt buộc kiểu này.",
+    "lineEndingLf": "Chuẩn (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Trước và sau",
+    "previewNote": "Phần đầu mục [Events] trong tệp của bạn đặt cạnh những dòng đầu của kết quả SRT.",
+    "wrongFormatTitle": "Đây không phải tệp ASS hoặc SSA",
+    "wrongFormat": "Nội dung có vẻ là {detected}, không phải {expected}. Tệp vẫn được chuyển sang SRT, vì vậy hãy kiểm tra kết quả.",
+    "suggestTool": "Công cụ phù hợp hơn cho tệp này:",
+    "defaultFilename": "phu-de",
+    "sampleName": "night-market.ass",
+    "sample": "[Script Info]\nTitle: Dạo chợ đêm\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\nWrapStyle: 0\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,Arial,64,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2,1,2,40,40,40,1\nStyle: Sign,Georgia,52,&H0000E5FF,&H000000FF,&H00202020,&H64000000,1,0,0,0,100,100,0,0,1,2,0,8,40,40,60,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nComment: 0,0:00:00.00,0:00:01.00,Default,,0,0,0,,Đã kiểm tra thời gian theo bản dựng thô v3\nDialogue: 0,0:00:01.20,0:00:04.00,Default,Linh,0,0,0,,Các sạp mở lúc sáu giờ, đóng lúc nửa đêm.\nDialogue: 0,0:00:04.50,0:00:07.80,Default,Linh,0,0,0,,Thử bắp nướng trước,\\Nrồi đến nước mía.\nDialogue: 0,0:00:08.20,0:00:11.00,Default,Sam,0,0,0,,{\\i1}Lúc nào cũng đông thế này à?{\\i0}\nDialogue: 1,0:00:08.20,0:00:11.00,Sign,,0,0,0,,{\\pos(960,120)}NIGHT MARKET – CHỢ ĐÊM\nDialogue: 0,0:00:11.50,0:00:15.00,Default,Linh,0,0,0,,Only on weekends.\\NChỉ vào cuối tuần thôi.\n"
+  },
+  "steps": [
+    {
+      "title": "Tải tệp ASS hoặc SSA",
+      "body": "Thả tệp `.ass` hoặc `.ssa`, chọn tệp hoặc dán nội dung script. Tệp từ Aegisub, các bản phát hành fansub và trình chỉnh sửa video đều dùng được."
+    },
+    {
+      "title": "Quyết định về định dạng và tên",
+      "body": "In nghiêng, in đậm và gạch chân được chuyển thành thẻ SRT theo mặc định. Bạn có thể ghi trường **Name** (tên diễn viên) thành nhãn người nói."
+    },
+    {
+      "title": "Đọc báo cáo mất mát",
+      "body": "Phông chữ, màu sắc, vị trí, karaoke và các hiệu ứng khác không thể tồn tại trong SRT. Phần cảnh báo liệt kê từng loại kèm số dòng bị ảnh hưởng."
+    },
+    {
+      "title": "Tải xuống tệp .srt",
+      "body": "Các dòng được sắp xếp theo thời gian bắt đầu, đánh số từ 1 và ghi mốc thời gian đến mili giây."
+    }
+  ],
+  "example": {
+    "intro": "Dấu phẩy trong lời thoại được giữ (chỉ chín dấu phẩy đầu tiên của một dòng ASS dùng để ngăn cách các trường), `\\N` trở thành ngắt dòng thật, `{\\i1}` trở thành `<i>`, còn lệnh `{\\pos}` bị xóa và được báo lại.",
+    "inputLabel": "Đầu vào ASS ([Events])",
+    "input": "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 0,0:00:01.20,0:00:04.00,Default,Linh,0,0,0,,Các sạp mở lúc sáu giờ, đóng lúc nửa đêm.\nDialogue: 0,0:00:04.50,0:00:07.80,Default,Linh,0,0,0,,Thử bắp nướng trước,\\Nrồi đến nước mía.\nDialogue: 0,0:00:08.20,0:00:11.00,Default,Sam,0,0,0,,{\\i1}Lúc nào cũng đông thế này à?{\\i0}\nDialogue: 1,0:00:08.20,0:00:11.00,Sign,,0,0,0,,{\\pos(960,120)}NIGHT MARKET",
+    "outputLabel": "Đầu ra SRT",
+    "output": "1\n00:00:01,200 --> 00:00:04,000\nCác sạp mở lúc sáu giờ, đóng lúc nửa đêm.\n\n2\n00:00:04,500 --> 00:00:07,800\nThử bắp nướng trước,\nrồi đến nước mía.\n\n3\n00:00:08,200 --> 00:00:11,000\n<i>Lúc nào cũng đông thế này à?</i>\n\n4\n00:00:08,200 --> 00:00:11,000\nNIGHT MARKET"
+  },
+  "sections": [
+    {
+      "heading": "Cách đọc các dòng thoại ASS",
+      "body": "Mỗi dòng trong mục `[Events]` có mười trường ngăn cách bằng dấu phẩy: layer, thời gian bắt đầu, thời gian kết thúc, style, name, ba lề, effect và text. Vì trường văn bản nằm cuối cùng, mọi thứ sau dấu phẩy thứ chín đều thuộc về lời thoại, nên một dòng như `Các sạp mở lúc sáu giờ, đóng lúc nửa đêm.` vẫn giữ được dấu phẩy.\n\nNhững chi tiết khác được xử lý khi chuyển đổi:\n\n- `\\N` (và `\\n` ít gặp hơn) trở thành ngắt dòng thật, còn `\\h` (dấu cách cứng) trở thành dấu cách thường.\n- Thời gian trong ASS dùng phần trăm giây (`0:00:04.50`). Chúng được ghi sang SRT thành `00:00:04,500` mà không làm tròn.\n- Các dòng `Comment:` bị bỏ qua; chỉ các dòng `Dialogue:` trở thành phụ đề.\n- Các dòng ở những layer khác nhau phát cùng lúc, như lời thoại kèm biển chữ, trở thành các dòng phụ đề SRT riêng biệt chồng lên nhau."
+    },
+    {
+      "heading": "Những gì SRT không giữ được",
+      "body": "ASS là định dạng dàn trang chữ; SRT là văn bản thuần với vài thẻ. Khi chuyển đổi, những thứ sau bị xóa và được báo lại:\n\n- **Kiểu (style)** định nghĩa trong `[V4+ Styles]`: phông chữ, cỡ chữ, màu, viền, bóng và lề. Kiểu phụ đề riêng của trình phát sẽ được dùng thay thế.\n- **Vị trí và chuyển động**: `{\\pos}`, `{\\move}`, lệnh căn chỉnh `{\\an}` và lề riêng của từng dòng.\n- **Hiệu ứng**: karaoke (`{\\k}`), mờ dần, xoay, làm nhòe, cắt xén và hình vẽ.\n- **Lệnh đổi màu** như `{\\c&H00E5FF&}`.\n\nĐược giữ: văn bản, ngắt dòng, thời gian và các thẻ nhấn mạnh cơ bản như in nghiêng, in đậm, gạch chân. Biển chữ và bản dịch chữ trên màn hình vẫn còn dưới dạng dòng phụ đề thường, nhưng chúng hiện ở phía dưới như lời thoại, nên bạn có thể muốn rút gọn hoặc xóa chúng trong [trình chỉnh sửa](/vi/subtitle-editor/)."
+    },
+    {
+      "heading": "Khi nào nên chuyển đổi, khi nào nên giữ ASS",
+      "body": "Hãy chuyển sang SRT khi phụ đề phải chạy ở mọi nơi: TV, điện thoại, trình chỉnh sửa video, nền tảng phát trực tuyến và các trình phát cũ bỏ qua định dạng kiểu ASS. Hãy giữ tệp `.ass` gốc khi bạn xem video bằng trình phát hiển thị ASS đúng cách, như VLC hoặc mpv, vì biển chữ được dàn trang và lời bài hát mất gần hết ý nghĩa khi ở dạng văn bản thuần.\n\nỞ chiều ngược lại, công cụ [chuyển SRT sang ASS](/vi/srt-to-ass/) thêm một kiểu gọn gàng duy nhất. Bài so sánh [SRT vs WebVTT vs ASS](/guides/srt-vs-webvtt-vs-ass/) giải thích định dạng nào hợp với việc nào."
+    }
+  ],
+  "limitations": [
+    "Phông chữ, màu sắc, vị trí, karaoke và hiệu ứng chuyển động bị xóa; báo cáo mất mát liệt kê chúng.",
+    "Biển chữ được dàn trang trở thành dòng phụ đề thường ở cuối màn hình và có thể làm kết quả rối mắt.",
+    "Lệnh vẽ (`{\\p1}`) bị xóa cùng với dữ liệu vector của chúng.",
+    "Mỗi lần một tệp, tối đa 10 MB, trên trình duyệt hiện đại có bật JavaScript."
+  ],
+  "faq": [
+    {
+      "q": "Tệp phụ đề của tôi có bị tải lên không?",
+      "a": "Không. Script được phân tích và chuyển đổi trên trình duyệt của bạn. Không có gì rời khỏi thiết bị."
+    },
+    {
+      "q": "Có dùng được với tệp SSA (v4) cũng như ASS (v4+) không?",
+      "a": "Có. Cả script `[V4 Styles]` lẫn `[V4+ Styles]` đều đọc được; các dòng thoại có cùng cấu trúc."
+    },
+    {
+      "q": "Vì sao một số dòng phụ đề bị chồng nhau trong SRT?",
+      "a": "ASS có thể hiện nhiều dòng cùng lúc, ví dụ lời thoại ở dưới và biển chữ ở trên. Chúng vẫn là các dòng phụ đề riêng với cùng thời gian. Hầu hết trình phát sẽ xếp chồng chúng; bạn có thể gộp hoặc xóa trong trình chỉnh sửa."
+    },
+    {
+      "q": "Thời gian karaoke được xử lý thế nào?",
+      "a": "Thẻ âm tiết karaoke (`{\\k}`) bị xóa và cả dòng được giữ thành một phụ đề. Báo cáo mất mát cho biết có bao nhiêu dòng chứa karaoke."
+    },
+    {
+      "q": "Tôi có giữ được màu sắc không?",
+      "a": "Không với SRT chuẩn. Nếu màu sắc quan trọng, hãy chuyển sang [WebVTT](/vi/srt-to-vtt/) và tạo kiểu bằng CSS, hoặc giữ tệp ASS."
+    }
+  ]
+}

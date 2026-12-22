@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "Subtitle Studio – Chỉnh sửa, chuyển đổi phụ đề miễn phí",
+    "description": "Chỉnh sửa, chuyển đổi, đồng bộ, sửa lỗi phụ đề SRT, VTT, ASS, SBV, TTML miễn phí trên trình duyệt. Xử lý cục bộ: không tải lên, không tài khoản, không watermark."
+  },
+  "hero": {
+    "eyebrow": "Góc hoàn thiện phụ đề riêng tư của bạn",
+    "h1": "Chỉnh sửa, chuyển đổi và đồng bộ phụ đề.",
+    "lead": "Công cụ phụ đề miễn phí, chạy trực tiếp trên trình duyệt của bạn.",
+    "formatsLabel": "Định dạng được hỗ trợ",
+    "dropTitle": "Thả tệp phụ đề vào để xem tệp cần sửa gì",
+    "workspaceLabel": "Kiểm tra tệp phụ đề",
+    "noscript": "Trình kiểm tra tệp cần JavaScript. Mọi công cụ đều được liệt kê bên dưới; trang của từng công cụ giải thích công cụ làm gì và cách sử dụng."
+  },
+  "retention": {
+    "label": "Công cụ của bạn"
+  },
+  "popular": {
+    "heading": "Công cụ phổ biến",
+    "intro": "Những công cụ được dùng nhiều nhất: chuyển đổi định dạng, sửa thời gian, sửa lỗi tệp và trình chỉnh sửa đầy đủ.",
+    "all": "Xem tất cả công cụ"
+  },
+  "categories": {
+    "heading": "Công cụ theo nhu cầu",
+    "intro": "Sáu nhóm, mỗi nhóm ứng với một bước hoàn thiện tệp phụ đề."
+  },
+  "demo": {
+    "heading": "Thử ngay với một ví dụ ngắn",
+    "intro": "Bốn dòng phụ đề này xuất hiện chậm hơn lời thoại 1,5 giây, và một dòng lướt qua quá nhanh. Hãy dịch chuyển thời gian, đổi định dạng đầu ra và sửa dòng quá nhanh. Mọi kết quả bên dưới đều được tính trực tiếp bằng cùng bộ xử lý mà các công cụ sử dụng.",
+    "cues": [
+      "Hạ đèn. Bật màn hình.",
+      "Mỗi câu phải khớp đúng với giọng nói.",
+      "Câu này lướt qua trước khi ai kịp\nđọc hết.",
+      "Đã kiểm tra, đã sửa, sẵn sàng xuất."
+    ],
+    "timingTitle": "1. Thời gian",
+    "offsetLabel": "Độ lệch thời gian",
+    "offsetHint": "Kéo thanh trượt hoặc dùng phím mũi tên. Giá trị âm giúp phụ đề hiện sớm hơn.",
+    "earlier": "Sớm hơn {value} giây",
+    "later": "Muộn hơn {value} giây",
+    "reset": "Đặt lại độ lệch",
+    "trackDialogue": "Lời thoại",
+    "trackSubtitles": "Phụ đề",
+    "formatTitle": "2. Định dạng",
+    "formatLabel": "Định dạng đầu ra",
+    "qualityTitle": "3. Chất lượng",
+    "fixLabel": "Sửa tốc độ đọc",
+    "fixHint": "Giữ dòng quá nhanh trên màn hình đủ lâu để đọc, mà không chồng lên dòng tiếp theo.",
+    "outputLabel": "Kết quả trực tiếp",
+    "staticCaption": "Tệp phụ đề mẫu (SRT)"
+  },
+  "why": {
+    "heading": "Vì sao chọn Subtitle Studio",
+    "intro": "Sự thật đơn giản về cách các công cụ hoạt động.",
+    "items": {
+      "browser": { "title": "Chạy trên trình duyệt", "body": "Việc chuyển đổi, đồng bộ và sửa lỗi diễn ra ngay trên thiết bị của bạn. Không cần cài đặt gì." },
+      "local": { "title": "Tệp ở lại trên máy bạn", "body": "Nội dung phụ đề được xử lý trong thẻ này và không được tải lên. Đóng thẻ là dữ liệu được xóa." },
+      "account": { "title": "Không cần tài khoản", "body": "Mọi công cụ chính đều dùng được mà không cần đăng ký, và không gắn watermark." },
+      "formats": { "title": "Các định dạng phổ biến", "body": "SRT, WebVTT, ASS/SSA, SBV, TTML/DFXP và văn bản thuần, kèm cảnh báo trước khi việc chuyển đổi làm mất định dạng kiểu." },
+      "accessible": { "title": "Điều khiển dễ tiếp cận", "body": "Dùng được bằng bàn phím, hiển thị rõ tiêu điểm, có nhãn cho trình đọc màn hình, có giao diện sáng và tối, tôn trọng chế độ giảm chuyển động." },
+      "free": { "title": "Công cụ chính miễn phí", "body": "Chuyển đổi, đồng bộ, sửa lỗi và kiểm tra phụ đề hoàn toàn miễn phí." },
+      "open": { "title": "Mã nguồn mở", "body": "Mã nguồn công khai, nên bạn có thể kiểm tra chính xác cách tệp của mình được xử lý.", "link": "Xem mã nguồn trên GitHub" }
+    }
+  },
+  "guides": {
+    "heading": "Hướng dẫn",
+    "intro": "Hướng dẫn từng bước cho những vấn đề hay gặp nhất.",
+    "all": "Tất cả hướng dẫn"
+  },
+  "faq": {
+    "heading": "Câu hỏi thường gặp",
+    "items": [
+      {
+        "q": "Tệp phụ đề của tôi có bị tải lên không?",
+        "a": "Không. Tệp được đọc và xử lý bằng JavaScript ngay trong thẻ trình duyệt của bạn, và nội dung không được gửi lên máy chủ. Như mọi trang web khác, máy chủ nhận nhật ký kết nối tiêu chuẩn khi bạn mở trang, nhưng không bao giờ nhận phụ đề của bạn. Đọc thêm về [cách xử lý tệp](page:privacy)."
+      },
+      {
+        "q": "Những định dạng phụ đề nào được hỗ trợ?",
+        "a": "SubRip (SRT), WebVTT (VTT), Advanced SubStation Alpha (ASS/SSA), YouTube SBV, TTML/DFXP và văn bản thuần. [Trình chuyển đổi phụ đề](tool:subtitle-converter) còn xuất được CSV và JSON. Mỗi định dạng lưu được những thông tin khác nhau: ví dụ, chuyển ASS sang SRT sẽ mất định dạng kiểu và vị trí, và công cụ sẽ báo cho bạn trước khi điều đó xảy ra."
+      },
+      {
+        "q": "Tôi có cần tải video lên không?",
+        "a": "Không. [Trình chỉnh sửa phụ đề](tool:subtitle-editor) phát tệp video từ thiết bị của bạn ngay trong trình duyệt để bạn kiểm tra thời gian theo hình ảnh. Video không bao giờ được tải lên. Video có phát được hay không tùy vào codec mà trình duyệt hỗ trợ; MP4 (H.264) và WebM chạy được gần như ở mọi nơi."
+      },
+      {
+        "q": "Phụ đề hiện sớm hoặc muộn. Tôi nên dùng công cụ nào?",
+        "a": "Nếu mọi dòng đều lệch cùng một khoảng, hãy dịch chuyển tất cả bằng [Đồng bộ phụ đề](tool:subtitle-sync). Nếu lúc đầu khớp rồi lệch dần khi video phát, hãy dùng [Sửa phụ đề lệch dần](tool:subtitle-drift-fixer) với hai điểm mốc. Lệch dần do sai tốc độ khung hình, ví dụ 23.976 so với 25 fps, sẽ được chỉnh chính xác bằng công cụ [Đổi tốc độ khung hình](tool:subtitle-frame-rate-converter)."
+      },
+      {
+        "q": "Có giới hạn dung lượng tệp không?",
+        "a": "Mỗi tệp phụ đề có thể lên tới {maxFile}, và một lần chuyển đổi hàng loạt có tổng dung lượng tối đa {maxBatch}. Phụ đề cho một bộ phim dài thường nhỏ hơn nhiều so với 1 MB, nên hầu hết các tệp đều còn rất xa giới hạn."
+      },
+      {
+        "q": "Có dùng được trên điện thoại và máy tính bảng không?",
+        "a": "Có. Các công cụ chạy trên trình duyệt di động hiện nay như Safari trên iOS và Chrome trên Android, với nút điều khiển vừa cỡ ngón tay. Những phiên chỉnh sửa dài sẽ thoải mái hơn trên màn hình lớn có bàn phím, nơi bạn dùng được phím tắt của trình chỉnh sửa."
+      },
+      {
+        "q": "Còn mã hóa ký tự thì sao?",
+        "a": "Tệp được đọc dưới dạng UTF-8 khi có thể; nếu không, bảng mã cũ có khả năng nhất, như Windows-1252, Windows-1258 hoặc Shift_JIS, sẽ được tự động nhận diện. Chữ bị lỗi kiểu “Ã©” hay “Tiáº¿ng” nghĩa là tệp đã được giải mã sai bảng mã. Công cụ [Sửa lỗi bảng mã](tool:subtitle-encoding-fixer) cho xem trước các bảng mã có khả năng đúng và lưu lại thành UTF-8 sạch."
+      },
+      {
+        "q": "Làm sao để lấy kết quả?",
+        "a": "Chọn **Tải xuống** để lưu tệp về thiết bị, hoặc **Sao chép** để đưa văn bản vào bộ nhớ tạm. Kết quả chuyển đổi hàng loạt được tải xuống thành một tệp ZIP duy nhất. Không có gì được lưu trên máy chủ, vì vậy hãy tải kết quả xuống trước khi đóng thẻ."
+      },
+      {
+        "q": "Những trình duyệt nào được hỗ trợ?",
+        "a": "Phiên bản hiện tại của Chrome, Edge, Firefox hoặc Safari có bật JavaScript. Trình duyệt quá cũ không được hỗ trợ. Việc xem trước video phụ thuộc vào codec của trình duyệt, nên video MKV hoặc HEVC có thể không phát được, dù bạn vẫn chỉnh sửa được phụ đề của nó."
+      }
+    ]
+  },
+  "toolsHub": {
+    "meta": {
+      "title": "Tất cả công cụ phụ đề – Chuyển đổi, đồng bộ, sửa lỗi",
+      "description": "Mọi công cụ miễn phí của Subtitle Studio ở một nơi: chuyển đổi, đồng bộ, sửa lệch dần, sửa lỗi, bảng mã, ghép, tách, song ngữ, kiểm tra chất lượng trên trình duyệt."
+    },
+    "h1": "Tất cả công cụ phụ đề",
+    "intro": "Mọi công cụ đều chạy trên trình duyệt và không cần tài khoản. Duyệt theo nhu cầu, hoặc tìm theo tên hay định dạng.",
+    "count": "{count} công cụ trong {categories} nhóm",
+    "searchLabel": "Tìm công cụ",
+    "searchPlaceholder": "Ví dụ: đồng bộ, SRT, bảng mã",
+    "jumpLabel": "Chuyển đến nhóm",
+    "helper": {
+      "heading": "Tôi cần công cụ nào?",
+      "intro": "Bắt đầu từ vấn đề bạn đang gặp.",
+      "items": {
+        "offset": "Mọi dòng đều sớm hoặc muộn cùng một khoảng",
+        "drift": "Lúc đầu khớp, sau đó ngày càng chậm hơn",
+        "fps": "Sai tốc độ khung hình, ví dụ PAL 25 fps so với 23.976",
+        "garbled": "Chữ có dấu bị lỗi, kiểu “Ã©” hay “Tiáº¿ng”",
+        "rejected": "Trình phát hoặc nền tảng không nhận tệp",
+        "format": "Bạn cần một định dạng khác",
+        "transcript": "Bạn chỉ cần lời thoại, không cần mốc thời gian",
+        "fast": "Các dòng lướt qua quá nhanh, không kịp đọc",
+        "bilingual": "Bạn muốn hiện hai ngôn ngữ cùng lúc",
+        "batch": "Bạn có cả một thư mục tệp cần chuyển đổi"
+      }
+    }
+  },
+  "ui": {
+    "summaryTitle": "Tổng quan về tệp của bạn",
+    "statFormat": "Định dạng",
+    "statCues": "Dòng phụ đề",
+    "statDuration": "Thời lượng",
+    "statIssues": "Lỗi cấu trúc",
+    "statWarnings": "Cảnh báo dễ đọc",
+    "statNone": "Không có",
+    "loaded": "Đã tải {name}.",
+    "parseError": "Không thể đọc tệp này dưới dạng phụ đề ({message}). Công cụ sửa lỗi hoặc trình chuyển đổi vẫn có thể khôi phục được.",
+    "actionsTitle": "Bước tiếp theo nên làm",
+    "actionsHint": "Công cụ sẽ mở với phụ đề của bạn đã được tải sẵn. Phụ đề chỉ được giữ trong thẻ trình duyệt này.",
+    "moreActions": "Bạn còn có thể",
+    "recommended": "Nên dùng",
+    "reasonIssues": "Số lỗi cấu trúc tìm thấy trong tệp: {count}.",
+    "reasonEncoding": "Một số ký tự trông bị lỗi, thường là do sai bảng mã.",
+    "reasonWarnings": "Số dòng phụ đề có thể quá nhanh hoặc quá dài để đọc: {count}.",
+    "reasonFormat": "Hầu hết trình phát và trình chỉnh sửa đều dùng SRT.",
+    "reasonText": "Văn bản thuần không có thời gian, nên bước tiếp theo thường là trích xuất hoặc dịch lời thoại.",
+    "reasonClean": "Không phát hiện vấn đề nào. Hãy chọn việc bạn muốn làm tiếp.",
+    "handoffFailed": "Không thể tự động chuyển tệp sang công cụ (có thể tệp quá lớn hoặc bộ nhớ trình duyệt đang tắt). Hãy chọn lại liên kết để mở công cụ, rồi chọn tệp ở đó.",
+    "actionConvertTo": "Chuyển sang {format}",
+    "actionConvertToDesc": "Đổi định dạng mà không cần gõ lại dòng nào.",
+    "actionConvert": "Chuyển sang định dạng khác",
+    "actionConvertDesc": "SRT, WebVTT, ASS, SBV, TTML, TXT, CSV hoặc JSON.",
+    "actionEdit": "Sửa dòng phụ đề và nội dung",
+    "actionEditDesc": "Sửa câu chữ, tách hoặc gộp dòng phụ đề và chỉnh thời gian từng dòng.",
+    "actionTiming": "Sửa thời gian",
+    "actionTimingDesc": "Dịch mọi dòng phụ đề sớm hơn hoặc muộn hơn một khoảng chính xác.",
+    "actionQuality": "Kiểm tra chất lượng",
+    "actionQualityDesc": "Tìm các dòng quá nhanh, quá dài hoặc chồng nhau.",
+    "actionRepair": "Sửa lỗi tệp",
+    "actionRepairDesc": "Sửa số thứ tự, mốc thời gian hỏng, dòng trống và dòng chồng nhau.",
+    "actionEncoding": "Sửa ký tự bị lỗi",
+    "actionEncodingDesc": "Xem trước các bảng mã có khả năng đúng và lưu thành UTF-8 sạch.",
+    "actionExtract": "Trích xuất văn bản",
+    "actionExtractDesc": "Lấy bản chép lời sạch, không có mốc thời gian hay số thứ tự.",
+    "actionTranslate": "Chuẩn bị bản dịch",
+    "actionTranslateDesc": "Xuất các dòng, dịch, rồi nhập lại với thời gian gốc.",
+    "actionMerge": "Ghép với tệp khác",
+    "actionMergeDesc": "Nối tệp này với phần thứ hai hoặc với một ngôn ngữ khác.",
+    "actionPreview": "Xem trước với video",
+    "actionPreviewDesc": "Xem phụ đề trên video từ thiết bị của bạn. Video không được tải lên.",
+    "demoOffset": "{value} giây",
+    "demoLate": "Phụ đề xuất hiện sau lời thoại {value} giây.",
+    "demoEarly": "Phụ đề xuất hiện trước lời thoại {value} giây.",
+    "demoInSync": "Đã khớp: mỗi dòng phụ đề bắt đầu cùng lúc với câu thoại của nó.",
+    "demoClamped": "Số dòng phụ đề được giữ ở 0:00 vì nếu không sẽ bắt đầu trước video: {count}.",
+    "demoQualityOk": "Không có cảnh báo dễ đọc.",
+    "demoFixed": "Đã sửa: dòng {cue} giờ hiển thị trong {seconds} giây.",
+    "demoIssueCps": "Dòng {cue}: {value} ký tự mỗi giây (giới hạn {limit}).",
+    "demoIssueWpm": "Dòng {cue}: {value} từ mỗi phút (giới hạn {limit}).",
+    "demoIssueCpl": "Dòng {cue}: một hàng có {value} ký tự (giới hạn {limit}).",
+    "demoIssueShort": "Dòng {cue}: chỉ hiển thị {value} giây.",
+    "demoIssueOther": "Dòng {cue}: {message}",
+    "demoUnavailable": "Không thể chạy bản xem trước trực tiếp trên trình duyệt này. Mẫu ở trên là tệp gốc.",
+    "hubResults": "Đang hiện {count}/{total} công cụ.",
+    "hubNone": "Không có công cụ nào khớp với “{query}”. Hãy thử một định dạng như SRT hoặc một việc như đồng bộ.",
+    "hubClear": "Xóa tìm kiếm"
+  }
+}

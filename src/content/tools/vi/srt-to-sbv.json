@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "Chuyển SRT sang SBV – SubRip sang định dạng YouTube",
+    "description": "Chuyển phụ đề SRT sang định dạng SBV mà YouTube Studio sử dụng. Xóa số thứ tự và thẻ, ghi khoảng thời gian theo kiểu SBV. Riêng tư, ngay trên trình duyệt."
+  },
+  "h1": "Chuyển SRT sang SBV",
+  "intro": "Chuyển tệp SubRip `.srt` thành tệp SubViewer `.sbv`, định dạng phụ đề thuần mà YouTube Studio đọc và ghi. Số thứ tự và thẻ định dạng bị xóa vì SBV không hỗ trợ.",
+  "ui": {
+    "options": "Tùy chọn",
+    "lineEnding": "Ký tự xuống dòng",
+    "lineEndingHint": "Ký tự xuống dòng chuẩn dùng được cho YouTube. Chỉ dùng Windows (CRLF) nếu công cụ khác bắt buộc.",
+    "lineEndingLf": "Chuẩn (LF)",
+    "lineEndingCrlf": "Windows (CRLF)",
+    "previewTitle": "Trước và sau",
+    "previewNote": "Những dòng đầu của tệp SRT đặt cạnh những dòng đầu của kết quả SBV.",
+    "wrongFormatTitle": "Đây không phải tệp SRT",
+    "wrongFormat": "Nội dung có vẻ là {detected}, không phải {expected}. Tệp vẫn được chuyển sang SBV, vì vậy hãy kiểm tra kết quả.",
+    "suggestTool": "Công cụ phù hợp hơn cho tệp này:",
+    "defaultFilename": "phu-de",
+    "sampleName": "bike-repair-tip.srt",
+    "sample": "1\n00:00:00,000 --> 00:00:02,800\nMột mẹo nhỏ trước khi bắt đầu.\n\n2\n00:00:03,100 --> 00:00:06,450\nNếu xích bị trượt, hãy kiểm tra <i>củ đề sau</i>\ntrước khi mua phụ tùng mới.\n\n3\n00:00:06,900 --> 00:00:10,200\nVặn ốc chỉnh cáp một phần tư vòng\nthường là đủ.\n\n4\n00:00:10,600 --> 00:00:13,900\n<b>Mẹo nhỏ:</b> vặn nhẹ từng chút một.\n"
+  },
+  "steps": [
+    { "title": "Thêm tệp SRT", "body": "Thả tệp `.srt`, chọn tệp hoặc dán văn bản SRT." },
+    { "title": "Xem cảnh báo", "body": "Thẻ in nghiêng, in đậm và các thẻ khác không thể lưu trong SBV. Nếu tệp của bạn có dùng, phần cảnh báo sẽ cho biết số dòng phụ đề bị ảnh hưởng." },
+    { "title": "Kiểm tra bản xem trước", "body": "Mỗi dòng phụ đề giờ bắt đầu bằng một dòng thời gian `start,end` duy nhất, không có số thứ tự." },
+    { "title": "Tải xuống và tải lên", "body": "Lưu tệp `.sbv` rồi tải lên trong mục Phụ đề của YouTube Studio, chọn tùy chọn tải lên tệp có thời gian." }
+  ],
+  "example": {
+    "intro": "Dòng số thứ tự biến mất, thời gian bắt đầu và kết thúc được nối bằng dấu phẩy, giờ viết một chữ số và dấu chấm đứng trước phần mili giây, còn thẻ thì bị xóa.",
+    "inputLabel": "Đầu vào SRT",
+    "input": "1\n00:00:00,000 --> 00:00:02,800\nMột mẹo nhỏ trước khi bắt đầu.\n\n2\n00:00:03,100 --> 00:00:06,450\nNếu xích bị trượt, hãy kiểm tra <i>củ đề sau</i>\ntrước khi mua phụ tùng mới.",
+    "outputLabel": "Đầu ra SBV",
+    "output": "0:00:00.000,0:00:02.800\nMột mẹo nhỏ trước khi bắt đầu.\n\n0:00:03.100,0:00:06.450\nNếu xích bị trượt, hãy kiểm tra củ đề sau\ntrước khi mua phụ tùng mới."
+  },
+  "sections": [
+    {
+      "heading": "Bạn có thực sự cần SBV?",
+      "body": "YouTube Studio nhận trực tiếp SRT, WebVTT và một số định dạng khác, nên với việc tải lên thông thường, bạn thường có thể bỏ qua bước chuyển đổi này. SBV vẫn hữu ích khi:\n\n- Quy trình làm việc hoặc đồng nghiệp cần đúng định dạng YouTube xuất ra, để so sánh hoặc gộp tệp theo từng dòng.\n- Bạn dùng một công cụ được xây dựng quanh tệp SBV xuất từ YouTube.\n- Bạn muốn phụ đề hoàn toàn không có thẻ, vì YouTube hiển thị thẻ định dạng không nhất quán.\n\nBài hướng dẫn [thêm phụ đề lên YouTube](/guides/add-subtitles-to-youtube/) so sánh các cách tải lên."
+    },
+    {
+      "heading": "Những gì thay đổi khi chuyển đổi",
+      "body": "- **Số thứ tự bị xóa.** SBV chỉ nhận diện phụ đề theo vị trí và thời gian.\n- **Dòng thời gian được viết lại.** `00:00:03,100 --> 00:00:06,450` trở thành `0:00:03.100,0:00:06.450`. Độ chính xác mili giây được giữ nguyên.\n- **Định dạng bị xóa.** SBV không có thẻ, nên `<i>`, `<b>`, `<u>` và `<font>` bị loại bỏ, văn bản bên trong được giữ. Mã định vị như `{\\an8}` cũng bị xóa.\n- **Ngắt dòng trong một phụ đề được giữ.** YouTube hiển thị chúng thành các dòng phụ đề riêng.\n\nCác dòng phụ đề được ghi theo thứ tự thời gian. Nếu tệp SRT của bạn có dòng sai thứ tự, kết quả sẽ được sắp xếp lại."
+    },
+    {
+      "heading": "Trước khi tải lên YouTube",
+      "body": "Cách YouTube hiển thị phụ đề có những giới hạn riêng. Vài bước kiểm tra giúp bạn đỡ một vòng sửa lỗi:\n\n- Giữ dòng ngắn; khoảng 42 ký tự mỗi dòng là dễ đọc trên điện thoại.\n- Tránh quá hai dòng cho mỗi phụ đề.\n- Đảm bảo không có phụ đề nào ngắn hơn khoảng một giây.\n\n[Công cụ kiểm tra chất lượng phụ đề](/vi/subtitle-quality-checker/) đánh dấu dòng quá dài, tốc độ đọc quá nhanh và phụ đề chồng nhau trước khi bạn tải lên."
+    }
+  ],
+  "limitations": [
+    "In nghiêng, in đậm, gạch chân, màu sắc và vị trí bị xóa vì SBV không lưu được; phần cảnh báo cho biết số dòng phụ đề bị ảnh hưởng.",
+    "Giọng người nói và mã định danh không được thể hiện; nhãn người nói viết trong văn bản vẫn được giữ.",
+    "Mỗi lần một tệp, tối đa 10 MB, trên trình duyệt hiện đại có bật JavaScript."
+  ],
+  "faq": [
+    { "q": "Tệp của tôi có bị tải lên để chuyển đổi không?", "a": "Không. Tệp SBV được tạo trên trình duyệt của bạn. Không có gì được gửi tới trang này hay tới YouTube cho đến khi bạn tự tải lên." },
+    { "q": "Vì sao chữ in nghiêng của tôi biến mất?", "a": "SBV là văn bản thuần và không có cách đánh dấu in nghiêng. Chữ được giữ; thẻ bị xóa và được báo lại." },
+    { "q": "Tôi có thể tải SRT lên YouTube luôn không?", "a": "Có. YouTube Studio nhận trực tiếp SRT. Chỉ chuyển sang SBV nếu quy trình của bạn cần riêng định dạng SBV." },
+    { "q": "Video dài hơn một giờ có dùng được không?", "a": "Có. SBV ghi giờ bằng một chữ số, đủ cho video dài đến mười giờ." },
+    { "q": "Làm sao để chuyển tệp SBV về lại SRT?", "a": "Dùng công cụ [chuyển SBV sang SRT](/vi/sbv-to-srt/)." }
+  ]
+}
