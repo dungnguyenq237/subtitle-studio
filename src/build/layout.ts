@@ -12,8 +12,10 @@ export interface AssetInfo {
   css: string[];
   /** Per-entry JS file and CSS bundle. */
   entries: Record<string, { js: string; css: string[] }>;
-  /** Font files to preload. */
+  /** Font files to preload on every page. */
   preload: string[];
+  /** Extra font files to preload per page locale (e.g. the Vietnamese subset on /vi/). */
+  preloadByLocale?: Record<string, string[]>;
   /** Worker script URLs by name (src/workers/<name>.worker.ts). */
   workers: Record<string, string>;
 }
@@ -176,7 +178,7 @@ ${altLocales.filter(l => l !== locale).map(l => html`<meta property="og:locale:a
 <link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-${assets.preload.map(f => html`<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>\n`)}<script>${raw(INLINE_HEAD_SCRIPT)}</script>
+${[...assets.preload, ...(assets.preloadByLocale?.[locale] ?? [])].map(f => html`<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>\n`)}<script>${raw(INLINE_HEAD_SCRIPT)}</script>
 ${css.map(href => html`<link rel="stylesheet" href="${href}">\n`)}<script type="application/ld+json">${jsonScript({ '@context': 'https://schema.org', '@graph': graph })}</script>
 <script type="application/json" id="page-data">${jsonScript(data)}</script>
 ${js.map(src => html`<script type="module" src="${src}"></script>\n`)}</head>

@@ -61,7 +61,8 @@
   .lang-select__control { max-width: 7.5rem; }
 }
 @media (max-width: 30rem) {
-  .brand__name { display: none; }
+  /* Visually hidden, still the link's accessible name. */
+  .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .lang-select__control { max-width: 6.5rem; }
 }
 @media (max-width: 24rem) {

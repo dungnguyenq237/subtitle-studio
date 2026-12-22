@@ -67,6 +67,7 @@ async function bundle(): Promise<AssetInfo> {
   }
   // Preload the Latin interface font only (other subsets load on demand via unicode-range).
   info.preload = walk(join(APP_DIR, 'fonts'), f => /inter-latin-wght-normal-.*\.woff2$/.test(f)).map(toUrl);
+  info.preloadByLocale = { vi: walk(join(APP_DIR, 'fonts'), f => /inter-vietnamese-wght-normal-.*\.woff2$/.test(f)).map(toUrl) };
   return info;
 }
 
