@@ -1,0 +1,19 @@
+1
+00:00:03,000 --> 00:00:08,400
+LINH: Good morning,
+and welcome back to the workshop.
+
+2
+00:00:09,000 --> 00:00:15,200
+LINH: Today we have 3 projects
+and about 45 minutes.
+
+3
+00:00:16,000 --> 00:00:23,500
+SAM: The hardware shop closes at 10:30,
+so let's be quick.
+
+4
+00:00:24,000 --> 00:00:30,000
+LINH: Grab the <i>12 mm</i> drill bit
+from shelf B.

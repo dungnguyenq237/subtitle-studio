@@ -1,0 +1,26 @@
+1
+00:00:01,000 --> 00:00:03,500
+Preheat the oven to 200 degrees.
+2
+00:00:04.000 --> 00:00:06,200
+Line the tray with baking paper.
+
+2
+0:00:07,000 -> 00:00:09,000
+Cut the squash into wedges.
+
+4
+00:00:09,500 --> 00:00:09,500
+
+
+5
+00:00:10,000 --> 00:00:13,000
+Toss them with oil and salt.
+
+6
+00:00:12,400 --> 00:00:15,800
+Roast for about 35 minutes.
+
+7
+00:00:18,000 --> 00:00:16,000
+Turn them once halfway through.

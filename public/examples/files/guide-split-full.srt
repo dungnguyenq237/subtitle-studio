@@ -1,0 +1,19 @@
+1
+00:00:01,000 --> 00:00:04,000
+Welcome to part one of the pottery course.
+
+2
+00:29:50,000 --> 00:29:53,500
+Let the bowl dry overnight.
+
+3
+00:29:54,200 --> 00:29:57,800
+In part two, we trim and glaze it.
+
+4
+00:30:02,400 --> 00:30:05,000
+Welcome back. The bowl is now leather-hard.
+
+5
+00:30:06,000 --> 00:30:09,100
+Trim the foot with a loop tool.

@@ -1,0 +1,19 @@
+1
+00:00:01,000 --> 00:00:03,400
+Warm the teapot with hot water first.
+<font color="#ffd75e">Tráng ấm bằng nước nóng trước.</font>
+
+2
+00:00:04,000 --> 00:00:06,500
+Pour it out, then add two spoons of leaves.
+<font color="#ffd75e">Đổ nước đi, rồi cho hai thìa trà vào.</font>
+
+3
+00:00:07,200 --> 00:00:10,800
+Fill it with water just off the boil and wait one minute.
+<font color="#ffd75e">Rót nước gần sôi vào ấm và đợi một phút.</font>
+
+4
+00:00:11,500 --> 00:00:13,500
+Now it's ready to serve.
+<font color="#ffd75e">Giờ thì có thể mời khách rồi.</font>

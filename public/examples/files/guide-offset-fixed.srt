@@ -1,0 +1,15 @@
+1
+00:00:02,000 --> 00:00:04,500
+Welcome to the old harbour district.
+
+2
+00:00:05,300 --> 00:00:08,400
+These warehouses once stored tea and spices.
+
+3
+00:00:10,000 --> 00:00:12,500
+Watch your step on the cobblestones.
+
+4
+00:00:13,700 --> 00:00:16,900
+The ferry to the island leaves every half hour.

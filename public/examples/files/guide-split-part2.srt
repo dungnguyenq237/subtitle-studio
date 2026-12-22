@@ -1,0 +1,7 @@
+1
+00:00:02,400 --> 00:00:05,000
+Welcome back. The bowl is now leather-hard.
+
+2
+00:00:06,000 --> 00:00:09,100
+Trim the foot with a loop tool.

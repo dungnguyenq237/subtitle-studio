@@ -1,0 +1,19 @@
+1
+00:00:01,000 --> 00:00:03,200
+- Excuse me, how much are these mangoes per kilo?
+
+2
+00:00:03,600 --> 00:00:05,800
+- Thirty thousand a kilo.
+
+3
+00:00:06,400 --> 00:00:08,600
+- Could you give me a little discount?
+
+4
+00:00:09,000 --> 00:00:11,400
+- All right, twenty-five thousand.
+
+5
+00:00:11,800 --> 00:00:13,600
+- OK, I'll take two kilos.

@@ -1,0 +1,16 @@
+1
+00:00:01,000 --> 00:00:03,400
+Warm the teapot with hot water first.
+
+2
+00:00:04,000 --> 00:00:06,500
+Pour it out, then add two spoons of leaves.
+
+3
+00:00:07,200 --> 00:00:10,800
+Fill it with water just off the boil
+and wait one minute.
+
+4
+00:00:11,500 --> 00:00:13,500
+Now it's ready to serve.

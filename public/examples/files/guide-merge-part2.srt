@@ -1,0 +1,7 @@
+1
+00:00:01,500 --> 00:00:04,800
+Day two starts with fog over the valley.
+
+2
+00:00:05,600 --> 00:00:09,000
+By nine, the terraces are bright green.
